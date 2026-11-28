@@ -403,6 +403,30 @@ La Landing Page presenta la propuesta de valor de AutoService y constituye el pu
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
+##### EC-01 y EC-05 — Seguimiento público del propietario
+
+**Objetivo del incremento**
+
+Mejorar la claridad y transparencia de la vista pública de seguimiento para los propietarios de vehículos, permitiendo que identifiquen sin ayuda la fecha estimada de entrega vigente y el motivo de un retraso (`EC-01`), y valoren la utilidad de esa información para confiar en el taller (`EC-05`).
+
+**Situación As-Is**
+
+La consulta de seguimiento mostraba el estado general o la información base de forma poco destacada frente a cambios de fecha o demoras, lo que dificultaba distinguir la fecha vigente, entender el motivo del retraso y percibir contexto suficiente sin contactar al taller.
+
+**Situación To-Be**
+
+Se actualizó la presentación del seguimiento público para exponer de manera diferenciada y legible:
+
+- El estado actual del servicio.
+- La fecha estimada de entrega vigente.
+- El motivo del retraso o justificación del cambio registrado.
+
+Ambos experimentos (`EC-01` y `EC-05`) comparten esta vista detallada para evaluar, respectivamente, la comprensión autónoma de fecha y motivo (`M-01`, `M-04`) y la utilidad percibida para confiar en el servicio (`M-07`).
+
+**Alcance y trazabilidad**
+
+La mejora visual y de organización informativa se orienta a la consulta pública del seguimiento por código de orden, apoyándose en los datos de estado, fecha estimada y motivo disponibles para la vista del cliente. Los resultados observados en el piloto exploratorio con propietarios y las decisiones derivadas se desarrollan en `8.4.1` y `8.5.1`.
+
 ##### EC-07 — Implementación de priorización de órdenes de trabajo
 
 **Objetivo del incremento**
