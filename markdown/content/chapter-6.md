@@ -51,7 +51,36 @@ Estas pruebas deben distinguirse de las pruebas de integración HTTP y aceptaci�
 
 Las evidencias específicas del Frontend Web se presentan en los apartados correspondientes, especialmente en 6.1.4, Core System Tests.
 
-No se establece aquí una cifra consolidada para Web, debido a que las evidencias disponibles corresponden a diferentes grupos de pruebas y no presentan un total único verificable.
+En la ejecución local del 27 de noviembre de 2026 sobre la rama de trabajo del formulario se obtuvieron los siguientes resultados con Vitest y Happy DOM:
+
+| Tipo de prueba | Comando | Aprobadas |
+|---|---|---:|
+| Unitarias | `npm run test:unit` | 80 |
+| Integración | `npm run test:integration` | 5 |
+| BDD | `npm run test:bdd` | 12 |
+| **Total** | **`npm test`** | **97** |
+
+Las 97 pruebas finalizaron sin fallos. El total corresponde a las suites existentes de Vitest y no incluye las pruebas E2E ni las pruebas de sistema con Selenium. Estas ejecuciones no constituyen por sí solas una verificación del flujo completo del formulario contra el Backend desplegado.
+
+Las siguientes capturas muestran el comando utilizado y el resultado de una ejecución adicional de la suite web, en la que se aprobaron 25 archivos de pruebas y 97 pruebas individuales.
+
+![Comando de ejecución de las pruebas web](../assets/images/chapter-6/web-vitest-comando.png)
+
+*Comando utilizado para ejecutar las pruebas automatizadas del Frontend Web.*
+
+![Resultado de las pruebas web con Vitest](../assets/images/chapter-6/web-vitest-resultados.png)
+
+*Resultado de la ejecución: 25 archivos de pruebas y 97 pruebas aprobadas.*
+
+**Pruebas E2E con Selenium**
+
+Las pruebas de extremo a extremo se ejecutan por separado con Selenium y Vitest mediante `npm run test:e2e`.
+
+El pipeline inicia la aplicación web y utiliza una API simulada para ejecutar estos recorridos en un entorno controlado. Por ello, el resultado comprueba los escenarios automatizados bajo esas condiciones y no equivale a una ejecución contra el Backend desplegado o una base de datos real.
+
+![Resultados de las pruebas web y E2E en GitHub Actions](../assets/images/chapter-6/web-e2e-github-actions.png)
+
+*Ejecución en GitHub Actions: 97 pruebas unitarias, de integración y BDD, y 16 pruebas E2E aprobadas en suites separadas.*
 
 ### Resultados documentados de Native Mobile Android
 
@@ -348,6 +377,12 @@ La tarea `:app:testDebugUnitTest` ejecutó **109 pruebas locales**, incluyendo p
 *Figura 6.29. Ejecución de 109 pruebas locales de AutoService Mobile, con 0 fallidas y 0 omitidas.*
 
 
+#### Frontend Web — Pruebas unitarias
+
+Las pruebas unitarias de la aplicación web verifican comportamientos de entidades, stores y componentes de interfaz. Entre ellas, `work-order.store.spec.js` comprueba la carga de órdenes y la preparación de los datos enviados al crear una orden, incluyendo la conversión de identificadores y el formato de la fecha. Para estos casos se simulan las respuestas de los servicios, de modo que la prueba se concentra en el comportamiento del store.
+
+La suite ejecutada con Vitest registró **80 pruebas unitarias aprobadas**. Sus resultados corresponden a los casos existentes en la ejecución local y no equivalen a una prueba de navegación completa del formulario.
+
 ### 6.1.2. Core Integration Tests
 
 Las pruebas de integración fueron utilizadas para verificar la interacción entre la interfaz HTTP y el servicio de autenticación de la aplicación.
@@ -568,6 +603,12 @@ Se implementaron pruebas de integración para cuatro Bounded Contexts, con tres 
 
 Las doce pruebas finalizaron satisfactoriamente. Estas verificaciones forman parte de las 109 pruebas locales y permiten comprobar la integración del código Android con las interfaces HTTP simuladas.
 
+
+#### Frontend Web — Pruebas de integración
+
+Las pruebas de integración del Frontend Web revisan la colaboración entre componentes de distintos dominios. Por ejemplo, se comprueba la relación entre un vehículo, sus órdenes activas y las tareas asociadas; también se evalúan la interacción entre el espacio del mecánico y las tareas, y el uso de precios de inventario en el cálculo de costos.
+
+La ejecución local registró **5 pruebas de integración aprobadas**. Estas verificaciones utilizan datos controlados y, según el caso, servicios o respuestas simuladas; no representan por sí mismas una prueba contra el Backend desplegado.
 
 ### 6.1.3. Core Behavior-Driven Development
 
@@ -828,9 +869,15 @@ El reporte general registró **15 pruebas instrumentadas aprobadas, 0 fallidas y
 Estas verificaciones complementan las pruebas locales y permiten comprobar los comportamientos seleccionados en el entorno de ejecución Android. No constituyen pruebas de navegación de interfaz de usuario de extremo a extremo.
 
 
+#### Frontend Web — Escenarios BDD
+
+Los escenarios BDD del Frontend Web expresan comportamientos esperados en archivos `.feature` y los ejecutan con definiciones de pasos mediante Vitest. En Workshop Operations se incluyen, entre otros, el registro de una tarea de mantenimiento, la consulta del progreso de una orden y la validación de una reparación antes de la entrega.
+
+La ejecución local de la suite BDD registró **12 pruebas aprobadas**. Estos escenarios complementan las verificaciones unitarias y de integración; sus resultados no deben sumarse nuevamente al total de 97 pruebas web informado en el resumen.
+
 ### 6.1.4. Core System Tests
 
-La validación actual a nivel de sistema se concentra en los flujos de autenticación y autorización expuestos por la RESTful API de AutoService.
+Las pruebas de sistema y aceptación incluyen flujos de autenticación y autorización de la RESTful API, así como recorridos de la aplicación web verificados mediante Selenium.
 
 Se implementaron dos Acceptance Tests que ejecutan flujos compuestos por múltiples pasos utilizando ASP.NET Core `TestServer`, autenticación JWT, middleware de autorización, REST controllers y el servicio de aplicación correspondiente al módulo IAM.
 
@@ -877,7 +924,7 @@ El mecánico realiza correctamente el inicio de sesión y obtiene un JWT válido
 
 La prueba también verifica que el método `AddAsync()` del repositorio no sea ejecutado después del rechazo de autorización. De esta manera se comprueba que una solicitud prohibida no genere efectos secundarios sobre la persistencia.
 
-Para el módulo de Workshop-Operations y Mechanic se utilizó Selenium para realizar las pruebas a nivel de sistema.
+Para los módulos de Workshop Operations y Mechanic se utilizaron Selenium y Vitest para automatizar recorridos en el navegador.
 
 **Instalar dependencias de Selenium**
 ![](/markdown/assets/images/chapter-6/selenium-dependencies.png)
@@ -894,9 +941,9 @@ Para el módulo de Workshop-Operations y Mechanic se utilizó Selenium para real
 
 *Figura 6.52 instalar vitest*
 
-Contemplando el escenario en donde un Administrador del taller se dirige a la pestada de work orders,según el fujo debería poer acceder al forumlario para crear una nueva order de trabajo dado el vehiculo asignado y el mecánico responsable de esta ordén.
+En Workshop Operations se verificaron el inicio de sesión del administrador, el acceso al listado de órdenes y la interacción con el formulario de creación. En Mechanic se evaluaron el ingreso al panel del mecánico y el recorrido hacia el detalle de una orden para proponer una tarea.
 
-Por otro lado, para el modulo de mechanic se comporbó el flujo de un mecanico desde que inicia sesión en la app web, se dirige a ver las tareas de su orden de trabajo asignada y finalmente accede al formulario para crear una nuea tarea para esa orden de trabajo.
+La captura registra una ejecución anterior en la que se aprobaron cinco pruebas: tres de Workshop Operations y dos de Mechanic. Este resultado corresponde a los casos mostrados en la evidencia y no representa una ejecución de todos los archivos E2E existentes en la versión actual.
 
 **Captura de la prueba realizada para estos dos contextos**
 ![](/markdown/assets/images/chapter-6/workshop-mechanic-selenium.png)
@@ -1167,6 +1214,14 @@ Durante esta revisión pueden evaluarse aspectos como la organización de los m�
 El análisis automático de SonarQube Cloud complementa esta revisión mediante reglas que permiten identificar problemas potenciales de calidad, seguridad y mantenibilidad.
 
 La aplicación de convenciones de programación y herramientas de análisis estático proporciona criterios para evaluar la estructura del código del Backend. Los resultados específicos obtenidos mediante SonarQube Cloud se presentan en el apartado **6.2.1.2. Code Quality & Code Security**.
+
+##### Convenciones de la aplicación web
+
+La aplicación web organiza su código por dominios funcionales y separa la presentación, el estado de aplicación, el dominio y la infraestructura. Los componentes de interfaz utilizan Vue con `<script setup>`, mientras que las acciones de estado se agrupan en stores de Pinia y el acceso a los servicios se mantiene en la capa de infraestructura.
+
+En JavaScript se emplean nombres descriptivos en `camelCase` para variables y funciones, como `vehicleId` y `handleVehicleChange`. Los componentes de PrimeVue se importan con nombres en `PascalCase`, como `DatePicker` e `InputText`. Los textos de interfaz se mantienen en los archivos de traducción de español e inglés para permitir su presentación según el idioma seleccionado.
+
+En el formulario de creación de órdenes, las etiquetas se asocian con sus controles y los mensajes de validación identifican los datos que requieren atención. Estas prácticas facilitan el uso de la interfaz y la revisión de sus cambios.
 
 #### 6.2.1.2. Code Quality & Code Security
 
