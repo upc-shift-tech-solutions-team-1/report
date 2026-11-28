@@ -309,9 +309,9 @@ La experimentación se organiza en siete tarjetas, cinco incrementos funcionales
 | ID | Card / Pregunta | Historia de usuario To-Be | Criterio de aceptación (Gherkin) |
 |---|---|---|---|
 | **EXP-US-01** | `EC-01` / `Q-01` | Como **Propietario de vehículo**, quiero consultar de forma destacada la fecha estimada vigente y el motivo de un retraso en el seguimiento para comprender cuándo se espera la entrega de mi vehículo sin solicitar ayuda. | **Given** que una orden de trabajo cuenta con fecha estimada y un motivo de retraso registrado,<br>**When** el propietario consulta el código de seguimiento,<br>**Then** el sistema presenta la fecha estimada vigente, el estado actual y el motivo del retraso de forma comprensible y diferenciada. |
-| **EXP-US-02** | `EC-02` / `Q-02` | Como **Administrador del taller**, quiero registrar una orden de trabajo en la aplicación web con campos obligatorios identificados y validaciones claras para completar el servicio sin omitir información clave. | **Given** que el administrador inicia el registro de una nueva orden de trabajo,<br>**When** ingresa o envía los datos del servicio,<br>**Then** el sistema identifica los campos obligatorios requeridos y confirma el registro únicamente cuando la información cumple las reglas de validación. |
+| **EXP-US-02** | `EC-02` / `Q-02` | Como **administrador del taller**, quiero registrar una orden de trabajo con los datos necesarios claramente identificados para documentar la recepción del vehículo sin omitir información clave. | **Given** que el administrador dispone de un vehículo con cliente asociado, un mecánico, una fecha estimada válida y una descripción del problema,<br>**When** solicita el registro de la orden con dichos datos y el servidor acepta la solicitud,<br>**Then** la orden queda registrada con la información proporcionada. |
 | **EXP-US-03** | `EC-04` / `Q-03` | Como **Administrador del taller**, quiero visualizar en Android si la cantidad disponible de un repuesto alcanza frente a la cantidad requerida para una tarea para anticipar faltantes antes de iniciar la reparación. | **Given** que una tarea de reparación requiere una cantidad específica de un repuesto registrado en inventario,<br>**When** el usuario consulta la disponibilidad del repuesto para dicha tarea,<br>**Then** el sistema compara la cantidad disponible con la requerida e indica explícitamente si el stock es suficiente o insuficiente. |
-| **EXP-US-04** | `EC-06` / `Q-05` | Como **Administrador del taller**, quiero recibir mensajes específicos ante datos inválidos en los formularios operativos web para corregir los errores de entrada de forma autónoma y continuar la operación. | **Given** que el usuario ingresa un dato inválido u omite un campo obligatorio en un formulario operativo,<br>**When** el sistema evalúa las reglas de validación del formulario,<br>**Then** informa de manera específica qué dato requiere atención y qué corrección debe aplicarse para habilitar el envío. |
+| **EXP-US-04** | `EC-06` / `Q-05` | Como **administrador del taller**, quiero recibir mensajes específicos cuando falten datos en el formulario de órdenes para corregirlos y continuar con el registro. | **Given** que el administrador omite uno o más datos obligatorios de la orden,<br>**When** solicita su registro,<br>**Then** la aplicación impide el envío e informa qué datos requieren corrección para continuar. |
 | **EXP-US-06** | `EC-05` / `Q-04` | Como **Propietario de vehículo**, quiero consultar información detallada sobre el estado, la fecha estimada y el motivo de posibles cambios en el seguimiento para valorar la confiabilidad del servicio del taller. | **Given** que existe una orden de trabajo con seguimiento activo,<br>**When** el propietario consulta el detalle del servicio,<br>**Then** el sistema proporciona estado actual, fecha estimada vigente y justificación de cambios registrados como soporte informativo del servicio. |
 | **EXP-US-07** | `EC-07` / `Q-06` | Como **Administrador del taller**, quiero consultar las órdenes activas con un criterio explícito de prioridad para localizar de forma inmediata los servicios que requieren atención urgente. | **Given** que existen múltiples órdenes de trabajo activas con distintas fechas comprometidas, estados y tareas pendientes,<br>**When** el administrador consulta el listado de órdenes,<br>**Then** la interfaz Web clasifica las órdenes utilizando su estado y fecha estimada, muestra el motivo de la prioridad, ordena los servicios por urgencia y permite filtrar las órdenes que requieren atención inmediata. |
 | **EXP-US-08** | `EC-08` / `Q-08` | Como **Mecánico**, quiero visualizar con claridad mis tareas asignadas priorizadas y ejecutar la actualización de su estado en Android para identificar mi siguiente actividad y mantener actualizado el progreso de la reparación. | **Given** que el mecánico tiene tareas asignadas en diferentes estados dentro de órdenes activas,<br>**When** consulta su lista de tareas asignadas y selecciona actualizar el progreso de una actividad,<br>**Then** el sistema destaca la prioridad y el estado vigente de cada tarea y registra la transición de estado solicitada manteniendo la trazabilidad de la orden. |
@@ -321,9 +321,9 @@ La experimentación se organiza en siete tarjetas, cinco incrementos funcionales
 | Prioridad | Historia | Card vinculada | Incremento funcional To-Be | Valor esperado | Referencia de implementación |
 |---:|---|---|---|---|---|
 | 1 | `EXP-US-01` | `EC-01` | Seguimiento To-Be (compartido con `EC-05`) | Mejorar la comprensión de fecha vigente y retraso. | `8.3.3.3` |
-| 2 | `EXP-US-02` | `EC-02` | Formulario web de órdenes (compartido con `EC-06`) | Reducir errores y tiempo en creación de órdenes web. | `8.3.3.3` |
+| 2 | `EXP-US-02` | `EC-02` | Formulario web de órdenes (compartido con `EC-06`) | Reducir errores y tiempo en creación de órdenes web. | `8.3.3.3` y PR Web #30 |
 | 3 | `EXP-US-03` | `EC-04` | Consulta de suficiencia en inventario Android | Anticipar faltantes frente a tareas de reparación. | `8.3.3.4` y PR Mobile #23 |
-| 4 | `EXP-US-04` | `EC-06` | Formulario web de órdenes (compartido con `EC-02`) | Facilitar recuperación autónoma ante errores de entrada. | `8.3.3.3` |
+| 4 | `EXP-US-04` | `EC-06` | Formulario web de órdenes (compartido con `EC-02`) | Facilitar recuperación autónoma ante errores de entrada. | `8.3.3.3` y PR Web #30 |
 | 5 | `EXP-US-08` | `EC-08` | Vista y actualización de tareas en Android Mechanic | Mejorar identificación y registro de avance del mecánico. | `8.3.3.4` |
 | 6 | `EXP-US-07` | `EC-07` | Clasificación de prioridades, ordenamiento y filtro de atención inmediata en Frontend Web | Facilitar la identificación de órdenes urgentes para organizar el trabajo del taller. | `8.3.3.3` y PR Web #29 |
 | 7 | `EXP-US-06` | `EC-05` | Seguimiento To-Be (compartido con `EC-01`) | Evaluar utilidad percibida del detalle para confiar. | `8.3.3.3` |
@@ -362,6 +362,31 @@ El Sprint Backlog contempla cinco incrementos funcionales agrupados a partir de 
 | Identificación y actualización de tareas | `EC-08` | Android Mechanic | `8.3.3.4` |
 
 Los incrementos se desarrollan en los apartados correspondientes a cada plataforma, con trazabilidad hacia el backlog y las tarjetas de experimento.
+
+**Desglose del Sprint Backlog correspondiente a EC-02**
+
+La mejora del registro de órdenes se relaciona con `Q-02` y `EXP-US-02`. Su implementación utiliza el mismo formulario que la mejora de corrección de errores de `EC-06`.
+
+| Tarea | Responsable | Estado | Evidencia |
+|---|---|---|---|
+| Conservar el formulario anterior al cambio | Ángel Flores | Completada | Captura As-Is |
+| Identificar los campos obligatorios y validar los datos antes del registro | Ángel Flores | Integrada | Formulario web To-Be; PR Web #30 |
+| Verificar el registro de una orden con datos de prueba | Ángel Flores | Completada | Recorrido de demostración To-Be |
+| Ejecutar las pruebas web existentes y la compilación de producción | Ángel Flores | Completada | Ejecución local compartida de `npm test` y `npm run build` |
+| Integrar el formulario mejorado en el repositorio web | Ángel Flores | Integrada | [PR Web #30](https://github.com/upc-shift-tech-solutions-team-1/autoservice-web/pull/30), compartido con `EC-06` |
+
+**Desglose del Sprint Backlog correspondiente a EC-06**
+
+La mejora de los mensajes de validación se relaciona con `Q-05` y `EXP-US-04`. Las tareas se centran en la identificación y corrección de datos faltantes durante el registro de una orden.
+
+| Tarea | Responsable | Estado | Evidencia |
+|---|---|---|---|
+| Conservar el mensaje de validación anterior al cambio | Ángel Flores | Completada | Captura As-Is |
+| Mostrar mensajes específicos y actualizarlos al corregir los datos | Ángel Flores | Integrada | Captura To-Be del formulario; PR Web #30 |
+| Incorporar los textos de validación en español e inglés | Ángel Flores | Integrada | Archivos de traducción de la aplicación web; PR Web #30 |
+| Verificar el flujo de error y corrección con datos de prueba | Ángel Flores | Completada | Recorrido de demostración To-Be |
+| Ejecutar las pruebas web existentes y la compilación de producción | Ángel Flores | Completada | Ejecución local compartida de `npm test` y `npm run build` |
+| Integrar las validaciones en el repositorio web | Ángel Flores | Integrada | [PR Web #30](https://github.com/upc-shift-tech-solutions-team-1/autoservice-web/pull/30), compartido con `EC-02` |
 
 **Desglose del Sprint Backlog correspondiente a EC-04**
 
@@ -484,8 +509,91 @@ Las capturas As-Is y To-Be permiten documentar el cambio visual y funcional, mie
 
 Las métricas `M-09` y `M-04` definen la evaluación de localización autónoma y solicitudes de asistencia, respectivamente. El análisis técnico del incremento se desarrolla en `8.4.1`.
 
-##### EC-02 y EC-06 — Formulario Web de órdenes
+##### EC-02 — Work Order Registration
 
+**Objetivo del incremento**
+
+El registro de una orden de trabajo reúne los datos necesarios para organizar la atención del vehículo. La mejora busca facilitar que el responsable del taller identifique esa información y complete el registro de la orden.
+
+**Situación As-Is**
+
+En la versión anterior, el formulario no señalaba cuáles eran los campos obligatorios. La fecha estimada y la descripción podían omitirse: la aplicación enviaba valores predeterminados para esos datos.
+
+![Formulario de registro de órdenes antes de la mejora](../assets/images/chapter-8/ec-02-formulario-asis.png)
+
+*Figura 8.4. Formulario As-Is de recepción de vehículo, sin indicaciones visibles de obligatoriedad.*
+
+**Situación To-Be**
+
+El formulario identifica con un asterisco los campos que el responsable debe completar: vehículo, mecánico, fecha estimada de entrega y descripción del problema. El cliente continúa asociándose automáticamente al vehículo seleccionado. La fecha y la descripción pasan a ser obligatorias en este formulario web.
+
+![Formulario mejorado con los datos de una orden de prueba](../assets/images/chapter-8/ec-02-formulario-tobe.png)
+
+*Figura 8.5. Formulario To-Be con los campos obligatorios identificados y los datos de prueba completados.*
+
+**Implementación técnica**
+
+El formulario de creación de órdenes utiliza Vue y componentes de PrimeVue. Antes de enviar la solicitud, comprueba que la orden incluya un vehículo con cliente asociado, un mecánico, una fecha válida y una descripción que no esté vacía. Una vez completados los datos, utiliza el flujo existente para registrar la orden y regresar al listado.
+
+La obligatoriedad de la fecha y la descripción se incorporó en el Frontend Web. El Backend no se modificó para aplicar esta regla a solicitudes realizadas desde otros clientes.
+
+Los cambios se realizaron en los siguientes archivos:
+
+- `src/domains/workshop-operations/presentation/create-work-order.vue`: identificación de campos obligatorios y validación de los datos antes del envío.
+- `src/locales/es.json` y `src/locales/en.json`: textos en español e inglés que indican la obligatoriedad de los campos.
+
+La mejora se integró en `main` mediante el [Pull Request #30](https://github.com/upc-shift-tech-solutions-team-1/autoservice-web/pull/30), junto con las validaciones de corrección de errores de `EC-06`.
+
+**Alcance de la evidencia**
+
+En el recorrido de demostración se completó y envió una orden con datos de prueba. Al regresar al listado, el total visible pasó de 12 a 13 órdenes. La compilación de producción y las 97 pruebas automatizadas existentes finalizaron satisfactoriamente; estas últimas no verifican por sí solas toda la interacción del formulario con el Backend desplegado.
+
+Esta evidencia acredita el recorrido observado, pero no permite determinar si los responsables de taller completan el registro con mayor autonomía o en menos tiempo. La evaluación de estos aspectos se basa en las mediciones obtenidas con los participantes del experimento.
+
+##### EC-06 — Form Comprehension and Error Correction
+
+**Objetivo del incremento**
+
+La mejora de los mensajes busca orientar al responsable del taller cuando intenta registrar una orden con datos incompletos. Esta tarjeta se centra en la identificación y corrección de la información pendiente.
+
+**Situación As-Is**
+
+Si se intentaba guardar sin seleccionar un mecánico, el formulario mostraba un mensaje general en la parte superior, incluso cuando el vehículo y el cliente ya estaban seleccionados.
+
+![Formulario anterior con mensaje general de validación](../assets/images/chapter-8/ec-02-06-asis-error.png)
+
+*Figura 8.6. Formulario As-Is después de seleccionar un vehículo e intentar guardar sin asignar un mecánico.*
+
+**Situación To-Be**
+
+Cuando se intenta guardar con información incompleta, la interfaz señala los campos que requieren atención y presenta un mensaje junto a cada uno. Al corregirlos, los mensajes correspondientes desaparecen y el usuario puede continuar con el registro.
+
+![Formulario mejorado con mensajes específicos por campo](../assets/images/chapter-8/ec-02-06-tobe-validacion.png)
+
+*Figura 8.7. Formulario To-Be con indicaciones para completar el mecánico, la fecha estimada y la descripción.*
+
+**Verificación funcional**
+
+En el recorrido de demostración se seleccionó un vehículo de prueba y se intentó guardar sin completar los demás datos. El formulario indicó por separado que faltaban el mecánico, la fecha y la descripción. Al completar cada campo, su mensaje dejó de mostrarse y fue posible continuar con el registro.
+
+**Implementación técnica**
+
+La validación se incorporó en el formulario web de Vue. Al intentar guardar, la interfaz detiene el envío si falta información y muestra una indicación para cada dato que necesita corrección. Los mensajes se actualizan cuando el usuario modifica los valores.
+
+Las etiquetas están vinculadas con sus controles y los textos de validación se encuentran disponibles en español e inglés.
+
+Los cambios se realizaron en los siguientes archivos:
+
+- `src/domains/workshop-operations/presentation/create-work-order.vue`: validación de los datos y presentación de mensajes junto a los campos correspondientes.
+- `src/locales/es.json` y `src/locales/en.json`: mensajes de validación en español e inglés.
+
+Las validaciones se integraron en `main` como parte del [Pull Request #30](https://github.com/upc-shift-tech-solutions-team-1/autoservice-web/pull/30).
+
+**Alcance de la evidencia**
+
+Las capturas muestran el mensaje general del formulario anterior y las indicaciones específicas de la versión mejorada. El recorrido de demostración registra la aparición de estos mensajes y la continuación del flujo después de completar los datos.
+
+La evidencia muestra la respuesta de la interfaz en el caso probado, pero no permite concluir que los responsables de taller comprendan o corrijan los errores con menor asistencia. La evaluación de estos aspectos se basa en las observaciones de los participantes.
 
 ##### EC-01 y EC-05 — Seguimiento público del propietario
 
