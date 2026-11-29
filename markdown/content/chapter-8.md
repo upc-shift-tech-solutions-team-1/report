@@ -320,13 +320,13 @@ La experimentación se organiza en siete tarjetas, cinco incrementos funcionales
 
 | Prioridad | Historia | Card vinculada | Incremento funcional To-Be | Valor esperado | Referencia de implementación |
 |---:|---|---|---|---|---|
-| 1 | `EXP-US-01` | `EC-01` | Seguimiento To-Be (compartido con `EC-05`) | Mejorar la comprensión de fecha vigente y retraso. | `8.3.3.3` |
+| 1 | `EXP-US-01` | `EC-01` | Seguimiento To-Be (compartido con `EC-05`) | Mejorar la comprensión de fecha vigente y retraso. | `8.3.3.3` y PR Web #32|
 | 2 | `EXP-US-02` | `EC-02` | Formulario web de órdenes (compartido con `EC-06`) | Reducir errores y tiempo en creación de órdenes web. | `8.3.3.3` y PR Web #30 |
 | 3 | `EXP-US-03` | `EC-04` | Consulta de suficiencia en inventario Android | Anticipar faltantes frente a tareas de reparación. | `8.3.3.4` y PR Mobile #23 |
 | 4 | `EXP-US-04` | `EC-06` | Formulario web de órdenes (compartido con `EC-02`) | Facilitar recuperación autónoma ante errores de entrada. | `8.3.3.3` y PR Web #30 |
 | 5 | `EXP-US-08` | `EC-08` | Vista y actualización de tareas en Android Mechanic | Mejorar identificación y registro de avance del mecánico. | `8.3.3.4` |
 | 6 | `EXP-US-07` | `EC-07` | Clasificación de prioridades, ordenamiento y filtro de atención inmediata en Frontend Web | Facilitar la identificación de órdenes urgentes para organizar el trabajo del taller. | `8.3.3.3` y PR Web #29 |
-| 7 | `EXP-US-06` | `EC-05` | Seguimiento To-Be (compartido con `EC-01`) | Evaluar utilidad percibida del detalle para confiar. | `8.3.3.3` |
+| 7 | `EXP-US-06` | `EC-05` | Seguimiento To-Be (compartido con `EC-01`) | Evaluar utilidad percibida del detalle para confiar. | `8.3.3.3` y PR Web #32 |
 
 
 #### To-Be Impact Mapping — Trazabilidad de outcomes y backlog
@@ -421,6 +421,18 @@ El incremento Web de `EC-07`, relacionado con `Q-06` y `EXP-US-07`, introduce cl
 
 La implementación se integró en la rama `main` del repositorio Frontend Web mediante el Pull Request #29. No requirió modificaciones al Backend.
 
+**Desglose del Sprint Backlog correspondiente a EC-01 y EC-05**
+
+El incremento Web de `EC-01` y `EC-05`, vinculado con `Q-01`, `Q-04`, `EXP-US-01` y `EXP-US-06`, actualiza la vista pública de seguimiento para destacar la fecha estimada vigente, el aviso con el motivo del retraso y el historial de fechas de entrega.
+
+| Tarea | Responsable | Estado | Evidencia |
+|---|---|---|---|
+| Registrar la vista de seguimiento anterior al cambio | Brandon Soto | Completada | Captura As-Is (`ec01-ec05-01-tracking-as-is.png`) |
+| Destacar la fecha vigente y el aviso de motivo de retraso | Brandon Soto | Integrada | Rama `Feature/ec 1 5 implement`; PR Web #32 |
+| Incorporar el historial de cambios de fecha en el detalle | Brandon Soto | Integrada | Captura To-Be (`ec05-03-tracking-to-be-detail.png`); PR Web #32 |
+| Comprobar la presentación con datos ficticios de prueba | Brandon Soto | Completada | Capturas To-Be (`ec01-02-tracking-to-be-delay-reason.jpg` y `ec05-03-tracking-to-be-detail.png`) |
+
+La implementación se integró en el Frontend Web mediante el  [Pull Request #32](https://github.com/upc-shift-tech-solutions-team-1/autoservice-web/pull/32).
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
@@ -597,6 +609,50 @@ La evidencia muestra la respuesta de la interfaz en el caso probado, pero no per
 
 ##### EC-01 y EC-05 — Seguimiento público del propietario
 
+**Objetivo del incremento**
+
+Mejorar la claridad y transparencia de la vista pública de seguimiento para los propietarios de vehículos, permitiendo que identifiquen sin ayuda la fecha estimada de entrega vigente y el motivo de un retraso (`EC-01`), y valoren la utilidad de esa información para confiar en el taller (`EC-05`).
+
+**Situación As-Is**
+
+La consulta de seguimiento mostraba el estado general o la información base de forma poco destacada frente a cambios de fecha o demoras, lo que dificultaba distinguir la fecha vigente, entender el motivo del retraso y percibir contexto suficiente sin contactar al taller.
+
+La vista de seguimiento anterior presentaba la información de forma resumida o con menor destaque sobre cambios de fecha y demoras, lo que dificultaba identificar rápidamente la fecha vigente, el motivo del retraso y el contexto del avance sin consultar al taller.
+
+![Seguimiento público As-Is](../assets/images/chapter-8/ec01-ec05-01-tracking-as-is.png)
+
+*Figura 8.5. Estado previo As-Is de la vista pública de seguimiento con datos de prueba equivalentes.*
+
+**Situación To-Be**
+
+Se actualizó la presentación del seguimiento público para exponer de manera diferenciada y legible:
+
+- El estado actual del servicio.
+- La fecha estimada de entrega vigente.
+- El motivo del retraso o justificación del cambio registrado.
+
+Ambos experimentos (`EC-01` y `EC-05`) comparten esta vista detallada para evaluar, respectivamente, la comprensión autónoma de fecha y motivo (`M-01`, `M-04`) y la utilidad percibida para confiar en el servicio (`M-07`).
+
+**Alcance y trazabilidad**
+
+La mejora visual y de organización informativa se orienta a la consulta pública del seguimiento por código de orden, apoyándose en los datos de estado, fecha estimada y motivo disponibles para la vista del cliente. Los resultados observados en el piloto exploratorio con propietarios y las decisiones derivadas se desarrollan en `8.4.1` y `8.5.1`.
+
+**Evidencia de la implementación To-Be**
+
+La vista funcional To-Be se verificó con casos ficticios de seguimiento, sin exponer información interna del taller ni datos reales de clientes.
+
+![Vista To-Be de fecha vigente y motivo de retraso](../assets/images/chapter-8/ec01-02-tracking-to-be-delay-reason.png)
+
+*Figura 8.6. Vista To-Be del seguimiento destacando la fecha estimada vigente y el motivo del retraso (`EC-01`).*
+
+![Detalle informativo del seguimiento To-Be](../assets/images/chapter-8/ec05-03-tracking-to-be-detail.png)
+
+*Figura 8.7. Presentación detallada del estado, fecha vigente y motivo en la vista To-Be (`EC-05`).*
+
+**Implementación y alcance**
+
+- **Integración:** implementado en la rama `Feature/ec-1-5-implement` e integrado mediante el Pull Request **#32** en el Frontend Web.
+- **Alcance:** documenta la presentación visual y funcional implementada para `EC-01` y `EC-05`. Las métricas `M-01`, `M-04` y `M-07`, junto con el análisis de resultados y decisiones de producto, se detallan en `8.4.1` y `8.5.1`.
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
@@ -1197,7 +1253,7 @@ Ampliar la evaluación en un ciclo posterior con una muestra más diversa de pro
 
 **Conclusión**
 
-EC-01 mostró mejoras consistentes en la comprensión autónoma del seguimiento durante el piloto (`M-01` pasó de 33,3 % a 100 % y `M-04` bajó a 0 %), por lo que la solución implementada se conserva en la solución implementada.
+EC-01 mostró mejoras consistentes en la comprensión autónoma del seguimiento durante el piloto (`M-01` pasó de 0 % a 100 % y `M-04` bajó a 0 %), por lo que la solución implementada se conserva en la plataforma.
 
 ---
 
@@ -1267,11 +1323,11 @@ Los principales aprendizajes fueron:
 
 **Decisión de producto**
 
-Se decidió conservar la vista detallada compartida con `EC-01` y evaluar a futuro la inclusión de un historial breve de cambios de fecha sin saturar la pantalla en dispositivos móviles.
+Se decidió conservar la vista detallada compartida con `EC-01` —incluyendo la fecha vigente, el aviso de retraso y el historial de fechas de entrega (`Delivery date history`)— y revisar en futuras iteraciones su legibilidad y disposición en pantallas móviles o con mayor número de actualizaciones.
 
 **Próximas acciones**
 
-Explorar en una siguiente iteración si mostrar un registro cronológico de actualizaciones aporta valor adicional a `M-07` o si resulta suficiente con el motivo vigente.
+Explorar en una siguiente iteración cómo se comporta el historial cronológico de fechas (`Delivery date history`) ante múltiples cambios en la misma orden y evaluar su impacto en `M-07` en dispositivos móviles.
 
 **Conclusión**
 
