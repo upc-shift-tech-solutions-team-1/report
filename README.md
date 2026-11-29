@@ -69,7 +69,7 @@ AutoService es una aplicacion web orientada a mejorar la eficiencia de talleres 
 </div>
 
 <h3 align="center"><strong>Periodo 202620</strong></h3>
-<h3 align="center"><strong>Octubre 2026</strong></h3>
+<h3 align="center"><strong>Noviembre 2026</strong></h3>
 
 
 # Registro de Versiones del Informe
@@ -91,6 +91,11 @@ AutoService es una aplicacion web orientada a mejorar la eficiencia de talleres 
 | 3 | 09/11/26 | Soto Palacios, Brandon Wilder | **AV2:** Participación en la documentación de entrevistas de validación, evaluación de necesidades de los usuarios y revisión de los hallazgos relacionados con la experiencia de uso de AutoService. |
 | 3 | 09/11/26 | Aquino Solorzano, Daniel Jonatan | **AV2:** Revisión de las pruebas unitarias, de integración, BDD y de sistema del capítulo VI; documentación de entrevistas de validación y evaluaciones heurísticas; y estructuración de preguntas, hipótesis y criterios para los experimentos del capítulo VIII. |
 | 3 | 09/11/26 | Fernandez Seer, Mario Alonso | **AV2:** Revisión de las pruebas y validaciones de Work Orders & Tasks, evaluación de la consistencia de los procesos operativos y revisión de historias de usuario y funcionalidades propuestas para el capítulo VIII. |
+| 4 | 28/11/26 | Sanchez Cuadrado, Juan Antonio | **TB2:** Implementación de `EC-07` (priorización visible de órdenes de trabajo en Web), reorganización de las secciones 6.1 y 7, documentación de `8.3.3.5` y `8.3.3.6`, y consolidación general del informe. |
+| 4 | 28/11/26 | Flores Eusebio, Angel Thyago | **TB2:** Implementación de `EC-02` y `EC-06` en el formulario web de órdenes, actualización de User Stories y Product Backlog To-Be (`8.3.1` y `8.3.2`), documentación de evidencias Web (`8.3.3.3`) y co-redacción de `8.4.2`. |
+| 4 | 28/11/26 | Soto Palacios, Brandon Wilder | **TB2:** Implementación de `EC-01` y `EC-05` en la vista de seguimiento, revisión de `6.3` y `6.4`, documentación de entrevistas de validación To-Be (`8.3.4`), elaboración de la Matriz de Evaluación Ética y de Impacto y actualización de `8.6.1`. |
+| 4 | 28/11/26 | Aquino Solorzano, Daniel Jonatan | **TB2:** Implementación de `EC-08` en el módulo Mechanic de Android, actualización de `8.1` y `8.2`, elaboración del análisis de resultados (`8.4.1`), re-priorización del Question Backlog (`8.4.2`), documentación de Continuous Learning (`8.5.1`), actualización de `Conclusiones.md` y revisión de formato y coherencia del informe. |
+| 4 | 28/11/26 | Fernandez Seer, Mario Alonso | **TB2:** Implementación de `EC-04` en inventario Android (suficiencia de repuestos por tarea), documentación de To-Be Sprint Backlogs (`8.3.3.1`) y evidencias móviles (`8.3.3.4`), y elaboración del resumen bajo el marco GEES (`8.6.2`). |
 
 
 # Project Report Collaboration Insights
@@ -344,6 +349,9 @@ El uso de GitHub permitió mantener la trazabilidad de los cambios y consultar l
       - [7.4.2. Monitoring Pipeline Components](./markdown/content/chapter-7.md#742-monitoring-pipeline-components)
       - [7.4.3. Alerting Pipeline Components](./markdown/content/chapter-7.md#743-alerting-pipeline-components)
       - [7.4.4. Notification Pipeline Components.](./markdown/content/chapter-7.md#744-notification-pipeline-components)
+
+- [Part III: Experiment-Driven Lifecycle](./markdown/content/chapter-8.md)
+
   - [Capítulo VIII: Experiment-Driven Development](./markdown/content/chapter-8.md)
     - [8.1. Experiment Planning](./markdown/content/chapter-8.md#81-experiment-planning)
       - [8.1.1. As-Is Summary.](./markdown/content/chapter-8.md#811-as-is-summary)
@@ -363,7 +371,27 @@ El uso de GitHub permitió mantener la trazabilidad de los cambios y consultar l
     - [8.3. Experimentation](./markdown/content/chapter-8.md#83-experimentation)
       - [8.3.1. To-Be User Stories.](./markdown/content/chapter-8.md#831-to-be-user-stories)
       - [8.3.2. To-Be Product Backlog](./markdown/content/chapter-8.md#832-to-be-product-backlog)
-- [Conclusiones](./markdown/content/Conclusiones.md)
+      - [8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle](./markdown/content/chapter-8.md#833-pipeline-supported-experiment-driven-to-be-software-platform-lifecycle)
+        - [8.3.3.1. To-Be Sprint Backlogs](./markdown/content/chapter-8.md#8331-to-be-sprint-backlogs)
+        - [8.3.3.2. Implemented To-Be Landing Page Evidence](./markdown/content/chapter-8.md#8332-implemented-to-be-landing-page-evidence)
+        - [8.3.3.3. Implemented To-Be Frontend-Web Application Evidence](./markdown/content/chapter-8.md#8333-implemented-to-be-frontend-web-application-evidence)
+        - [8.3.3.4. Implemented To-Be Native-Mobile Application Evidence](./markdown/content/chapter-8.md#8334-implemented-to-be-native-mobile-application-evidence)
+        - [8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence](./markdown/content/chapter-8.md#8335-implemented-to-be-restful-api-andor-serverless-backend-evidence)
+        - [8.3.3.6. Team Collaboration Insights](./markdown/content/chapter-8.md#8336-team-collaboration-insights)
+      - [8.3.4. To-Be Validation Interviews](./markdown/content/chapter-8.md#834-to-be-validation-interviews)
+        - [8.3.4.1. Diseño de Entrevistas](./markdown/content/chapter-8.md#8341-diseño-de-entrevistas)
+        - [8.3.4.2. Registro de Entrevistas](./markdown/content/chapter-8.md#8342-registro-de-entrevistas)
+    - [8.4. Experiment Aftermath & Analysis](./markdown/content/chapter-8.md#84-experiment-aftermath--analysis)
+      - [8.4.1. Analysis and Interpretation of Results](./markdown/content/chapter-8.md#841-analysis-and-interpretation-of-results)
+      - [8.4.2. Re-scored and Re-prioritized Question Backlog](./markdown/content/chapter-8.md#842-re-scored-and-re-prioritized-question-backlog)
+    - [8.5. Continuous Learning](./markdown/content/chapter-8.md#85-continuous-learning)
+      - [8.5.1. Shareback Session Artifacts: Learning Workflow](./markdown/content/chapter-8.md#851-shareback-session-artifacts-learning-workflow)
+    - [8.6. To-Be Software Platform Pre-launch](./markdown/content/chapter-8.md#86-to-be-software-platform-pre-launch)
+      - [8.6.1. About-the-Product Intro Video](./markdown/content/chapter-8.md#861-about-the-product-intro-video)
+      - [8.6.2. Resumen usando GEES Framework](./markdown/content/chapter-8.md#862-resumen-usando-gees-framework)      
+- [Conclusiones y Recomendaciones](./markdown/content/Conclusiones.md)
+  - [Conclusiones](./markdown/content/Conclusiones.md#conclusiones)
+  - [Recomendaciones](./markdown/content/Conclusiones.md#recomendaciones)
 - [Bibliografía](./markdown/content/Bibliografía.md)
 - [Anexos](./markdown/content/Anexos.md)
 
