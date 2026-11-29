@@ -423,56 +423,56 @@ Para AutoService, se han implementado diversos sistemas de organización que res
 **1. Header / Navbar**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/header-navbar-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/header-navbar-landing-wireframe.png)
 
 **2. Hero Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/hero-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/hero-section-landing-wireframe.png)
 
 **3. Key Features**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/key-features-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/key-features-landing-wireframe.png)
 
 **4. Problem + Solution Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/problem+solution-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/problem+solution-section-landing-wireframe.png)
 
 **5. Tools Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/tools-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/tools-section-landing-wireframe.png)
 
 **6. How it works Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/how-it-works-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/how-it-works-landing-wireframe.png)
 
 **7. Additional Features/ Simplicity Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/simplicity-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/simplicity-section-landing-wireframe.png)
 
 **8. Pricing Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/pricing-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/pricing-section-landing-wireframe.png)
 
 **9. Final Call To Action Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/final-call-to-action-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/final-call-to-action-landing-wireframe.png)
 
 **10. Footer Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/footer-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/footer-section-landing-wireframe.png)
 
 **Mobile Web Browser**
 
-![alt text](/markdown/assets/images/chapter-4/Mobile%20Web%20Browser%20Wireframe.png)
+![alt text](../assets/images/chapter-4/Mobile%20Web%20Browser%20Wireframe.png)
 
 
 ## 4.3.2. Landing Page Mock-up
@@ -480,56 +480,56 @@ Para AutoService, se han implementado diversos sistemas de organización que res
 **1. Header / Navbar**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/header-landing-mockup.png)
+![alt text](../assets/images/chapter-4/header-landing-mockup.png)
 
 **2. Hero Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/hero-section-mockup.png)
+![alt text](../assets/images/chapter-4/hero-section-mockup.png)
 
 **3. Key Features**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/key-features-mockup.png)
+![alt text](../assets/images/chapter-4/key-features-mockup.png)
 
 **4. Problem + Solution Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/problem+solution-section-mockup.png)
+![alt text](../assets/images/chapter-4/problem+solution-section-mockup.png)
 
 **5. Tools Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/tools-section-mockup.png)
+![alt text](../assets/images/chapter-4/tools-section-mockup.png)
 
 **6. How it works Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/how-it-works-mockup.png)
+![alt text](../assets/images/chapter-4/how-it-works-mockup.png)
 
 **7. Additional Features/ Simplicity Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/simplicity-section-mockup.png)
+![alt text](../assets/images/chapter-4/simplicity-section-mockup.png)
 
 **8. Pricing Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/pricing-section-mockup.png)
+![alt text](../assets/images/chapter-4/pricing-section-mockup.png)
 
 **9. Final Call To Action Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/final-call-to-action-mockup.png)
+![alt text](../assets/images/chapter-4/final-call-to-action-mockup.png)
 
 **10. Footer Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/footer-section-mockup.png)
+![alt text](../assets/images/chapter-4/footer-section-mockup.png)
 
 **-Mobile Web Browser**
 
-![alt text](/markdown/assets/images/chapter-4/Mobile%20Web%20Browser%20Mockup.png)
+![alt text](../assets/images/chapter-4/Mobile%20Web%20Browser%20Mockup.png)
 
 # 4.4. Mobile Applications UX/UI Design
 
@@ -558,21 +558,21 @@ Se aplicaron los siguientes criterios de diseño:
 - Uso de listas, formularios, tarjetas, barras de progreso, indicadores, timelines y diálogos según la naturaleza de cada funcionalidad.
 - Navegación y contenido diferenciados de acuerdo con el rol del usuario.
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-1.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-1.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-2.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-2.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-3.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-3.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-4.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-4.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-5.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-5.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-6.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-6.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-7.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-7.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-8.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-8.png)
 
 Los wireframes fueron desarrollados en la plataforma [Figma](https://www.figma.com/design/KkLYmg0BnHdfFEopVka0Yy/AutoService-UX-UI?node-id=0-1&t=bOzvaRNnahGhcVqK-1).
 
@@ -728,21 +728,21 @@ Para transformar las estructuras monocromáticas de los wireframes en interfaces
 
 Los mock-ups mantienen una jerarquía clara entre información, estado y acción principal. También representan visualmente situaciones como carga, ausencia de datos, error y confirmación en las pantallas donde son pertinentes. Los estados se comunican mediante texto e iconografía además del color. Estas representaciones permiten evaluar la claridad de la interfaz, pero no constituyen todavía un prototipo interactivo ni demuestran que las funcionalidades estén implementadas.
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-1.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-1.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-2.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-2.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-3.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-3.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-4.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-4.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-5.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-5.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-6.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-6.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-7.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-7.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-8.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-8.png)
 
 Los mock-ups fueron desarrollados en [Figma](https://www.figma.com/design/KkLYmg0BnHdfFEopVka0Yy/AutoService-UX-UI?node-id=95-2&t=Q03gDvYFOia2LWX1-1).
 
@@ -991,7 +991,7 @@ Con esta información, el usuario obtiene visibilidad clara y en tiempo real sob
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-1.png)
+![alt text](../assets/images/chapter-4/wireflow-1.png)
 Wireflow Diagram - 1<br><br>
 <img src="../assets/images/chapter-4/wireflow-diagram-1.png" width="600px">
 </div>
@@ -1025,7 +1025,7 @@ Finalmente, el sistema procesa la solicitud y muestra una pantalla de confirmaci
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-2.png)
+![alt text](../assets/images/chapter-4/wireflow-2.png)
 Wireflow Diagram - 2<br><br>
 <img src="../assets/images/chapter-4/wireflow-diagram-2.png" width="600px">
 </div>
@@ -1136,7 +1136,7 @@ Volver al listado de vehículos</li>
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-4.png)
+![alt text](../assets/images/chapter-4/wireflow-4.png)
 Wireflow Diagram - 4<br><br>
 <img src="../assets/images/chapter-4/wireflow-diagram-4.png" width="800px">
 </div>
@@ -1186,7 +1186,7 @@ La lista de tareas se actualiza automáticamente, reflejando la eliminación sin
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-5.png)
+![alt text](../assets/images/chapter-4/wireflow-5.png)
 Wireflow Diagram - 5<br><br>
 <img src="../assets/images/chapter-4/wireflow-diagram-5.png" width="800px">
 </div>
@@ -1219,7 +1219,7 @@ Finalmente, el administrador es redirigido nuevamente al listado de personal, do
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-6.png)
+![alt text](../assets/images/chapter-4/wireflow-6.png)
 Wireflow Diagram - 6<br><br>
 <img src="../assets/images/chapter-4/wireflow-diagram-6.png" width="800px">
 </div>
@@ -1251,7 +1251,7 @@ El flujo finaliza cuando el administrador obtiene la información necesaria y re
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-7.png)
+![alt text](../assets/images/chapter-4/wireflow-7.png)
 <p>Wireflow Diagram - 7</p><br><br>
 <img src="../assets/images/chapter-4/wireflow-diagram-7.png" width="800px">
 </div>
@@ -1263,7 +1263,7 @@ El diseño de la aplicación se ha desarrollado bajo un enfoque desktop, conside
 Asimismo, se han diferenciado claramente dos tipos de usuarios: Administrador (staff del taller): enfocado en gestión operativa y el cliente: enfocado en consulta rápida y acciones simples.
 Esta segmentación permitió diseñar experiencias específicas según las necesidades de cada tipo de usuario.
 
-![alt text](/markdown/assets/images/chapter-4/mockups-web.png)
+![alt text](../assets/images/chapter-4/mockups-web.png)
 URL del trabajo en Figma: 
 [Link del trabajo](https://www.figma.com/design/rOJ6k8HLfI85lI8Xsik6TN/AUTOSERVICE-AW?node-id=2084-72&t=apoFHJV5bqtx999h-1)
 
@@ -1733,7 +1733,7 @@ En esta fase inicial, realizamos una lluvia de ideas para identificar todos los 
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/event_storming_s1.png)
+![alt text](../assets/images/chapter-4/event_storming_s1.png)
 </div>
 
 <b>Step 2: Refine Domain Events</b>
@@ -1743,7 +1743,7 @@ Organizamos los eventos identificados en una línea de tiempo horizontal para es
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/event_storming_s2.png)
+![alt text](../assets/images/chapter-4/event_storming_s2.png)
 </div>
 
 <b>Step 3: Track Causes (Process Modelling)</b>
@@ -1753,7 +1753,7 @@ En este paso, modelamos la causalidad de cada evento introduciendo <b>Actors</b>
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/event_storming_s3.png)
+![alt text](../assets/images/chapter-4/event_storming_s3.png)
 </div>
 
 <b>Step 4: Find Aggregates & Bounded Contexts (Software Modelling)</b>
@@ -1763,7 +1763,7 @@ Finalmente, agrupamos los comandos y eventos alrededor de sus <b>Aggregates</b> 
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/event_storming_s4.png)
+![alt text](../assets/images/chapter-4/event_storming_s4.png)
 </div>
 
 ## 4.8.1. Software Architecture Context Diagram
@@ -1774,7 +1774,7 @@ El diagrama de contexto representa el nivel más alto de abstracción de la solu
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/context_diagram_os.png)
+![alt text](../assets/images/chapter-4/context_diagram_os.png)
 </div>
 
 ## 4.8.2. Software Architecture Container Diagrams
@@ -1792,7 +1792,7 @@ A nivel de contenedores, la solución se descompone en aplicaciones independient
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/containers_diagram_os.png)
+![alt text](../assets/images/chapter-4/containers_diagram_os.png)
 </div>
 
 ## 4.8.3. Software Architecture Components Diagrams
@@ -1811,7 +1811,7 @@ Este diagrama profundiza en el contenedor API RESTful para exponer los bloques e
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/components_diagram_os.png)
+![alt text](../assets/images/chapter-4/components_diagram_os.png)
 </div>
 
 # 4.9. Software Object-Oriented Design
