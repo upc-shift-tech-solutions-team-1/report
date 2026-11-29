@@ -24,9 +24,9 @@
   <tr>
     <th colspan="2"></th>
     <th style="text-align: center;"><img src="../assets/images/AutoService.jpeg" alt="Logo" style="width: 150px;"></th>
-    <th style="text-align: center;"><img src="/markdown/assets/images/chapter-2/shopmonkey.png" alt="Competidor 1" style="width: 150px;"></th>
-    <th style="text-align: center;"><img src="/markdown/assets/images/chapter-2/appTallerMecanico.jpg" alt="Competidor 2" style="width: 150px;"></th>
-    <th style="text-align: center;"><img src="/markdown/assets/images/chapter-2/AutoLeap.png" alt="Competidor 3" style="width: 150px;"></th>
+    <th style="text-align: center;"><img src="../assets/images/chapter-2/shopmonkey.png" alt="Competidor 1" style="width: 150px;"></th>
+    <th style="text-align: center;"><img src="../assets/images/chapter-2/appTallerMecanico.jpg" alt="Competidor 2" style="width: 150px;"></th>
+    <th style="text-align: center;"><img src="../assets/images/chapter-2/AutoLeap.png" alt="Competidor 3" style="width: 150px;"></th>
   </tr>
   <tr>
     <td rowspan="2" style="vertical-align: middle; font-weight: bold;">Perfil</td>

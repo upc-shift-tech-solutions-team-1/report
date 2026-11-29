@@ -1,35 +1,32 @@
-
 # 6. Product Verification & Validation
 
 ## 6.1. Testing Suites & Validation
 
 La estrategia de verificación y validación de AutoService comprende pruebas unitarias, de integración, Behavior-Driven Development (BDD), aceptación y sistema. Estas actividades permiten evaluar el comportamiento de los componentes implementados, verificar las reglas de negocio y comprobar los principales flujos de funcionamiento de la plataforma.
 
-AutoService está conformado por tres productos técnicos principales: Backend RESTful API, Frontend Web y Native Mobile Android. Debido a que cada producto utiliza herramientas y entornos de ejecución diferentes, sus pruebas se presentan de manera diferenciada para facilitar la interpretación de los resultados y evitar duplicidades.
+AutoService está conformado por tres productos técnicos principales: **Backend RESTful API**, **Frontend Web** y **Native Mobile Android**. Debido a que cada producto utiliza herramientas y entornos de ejecución distintos, las pruebas se organizan en cuatro niveles (`6.1.1` a `6.1.4`) y, dentro de cada nivel, se separan por producto para evitar duplicidades o mezclas en los conteos.
 
 ### Organización de las pruebas por producto
 
-| Producto | Tecnologías y herramientas | Alcance de las pruebas |
+| Producto | Tecnologías y herramientas | Alcance general documentado |
 |---|---|---|
-| **Backend RESTful API** | C#, .NET 10, MSTest, Moq, ASP.NET Core TestServer y Reqnroll | Pruebas unitarias de entidades y servicios, integración HTTP, escenarios BDD, aceptación, autenticación, autorización y reglas de negocio. |
-| **Frontend Web** | Vue.js, Vitest, Selenium y herramientas de automatización web | Verificación de componentes y flujos de navegación, gestión de órdenes de trabajo, interacción con formularios y seguimiento de servicios. |
-| **Native Mobile Android** | Kotlin, JUnit, Mockito, Kotlin Coroutines Test, Retrofit, MockWebServer y pruebas instrumentadas | Pruebas locales de lógica y componentes, integración HTTP simulada y escenarios de comportamiento ejecutados en un emulador Android. |
+| **Backend RESTful API** | C#, .NET 10, MSTest, Moq, ASP.NET Core TestServer y Reqnroll | **98 pruebas aprobadas** en la ejecución más reciente (unitarias, integración HTTP, BDD y aceptación). |
+| **Frontend Web** | Vue.js, Vitest, Happy DOM y Selenium | **97 pruebas aprobadas** en Vitest (80 unitarias, 5 integración, 12 BDD) y **16 pruebas E2E** con Selenium en pipeline separado. |
+| **Native Mobile Android** | Kotlin, JUnit, Mockito, Coroutines Test, Retrofit y MockWebServer | **124 pruebas aprobadas** (109 locales JVM entre unitarias e integración HTTP + 15 instrumentadas en emulador). |
 
-Los resultados de cada producto se contabilizan por separado. Asimismo, algunas pruebas especializadas forman parte de una suite general y no representan ejecuciones adicionales que deban sumarse nuevamente.
+Los resultados de cada producto se contabilizan por separado. Asimismo, los subtotales por categoría o por Bounded Context forman parte de la suite de su respectivo producto y no representan ejecuciones adicionales que deban sumarse al total.
 
-### Resultados documentados del Backend
+#### Resumen histórico y vigente del Backend RESTful API
 
-La solución Backend cuenta con evidencias correspondientes a distintas etapas de desarrollo. Durante estas etapas se amplió progresivamente el alcance de las pruebas automatizadas.
+La solución Backend cuenta con evidencias de distintas etapas de desarrollo en las que se amplió progresivamente el alcance de la suite:
 
-| Evidencia registrada | Pruebas aprobadas | Interpretación |
+| Etapa documentada | Pruebas aprobadas | Interpretación |
 |---|---:|---|
-| Ejecución inicial documentada | 31 | Resultado histórico de una versión anterior de la suite. |
-| Ejecución ampliada | 92 | Resultado de una suite posterior que incorporó más pruebas y escenarios BDD. |
-| Ejecución más reciente documentada | 98 | Resultado registrado después de incorporar verificaciones adicionales de seguridad y aislamiento entre talleres. |
+| Ejecución inicial | 31 | Resultado histórico de una versión anterior de la suite. |
+| Ejecución ampliada | 92 | Resultado de una versión posterior tras incorporar más pruebas y escenarios BDD. |
+| **Ejecución más reciente vigente** | **98** | **Resultado actual tras añadir verificaciones de seguridad y aislamiento entre talleres (0 fallidas).** |
 
-La ejecución más reciente consignada en el informe corresponde a **98 pruebas aprobadas y 0 fallidas**, según las evidencias de integración continua y seguridad presentadas en el apartado 6.2.
-
-Los resultados de 31 y 92 pruebas se conservan como antecedentes de la evolución del proceso de verificación, pero no deben interpretarse como el total vigente ni sumarse a las 98 pruebas.
+Los resultados de 31 y 92 pruebas se conservan como antecedentes de evolución, pero no deben sumarse a las 98 pruebas vigentes. Las pruebas HTTP del Backend utilizan ASP.NET Core `TestServer` y dependencias simuladas mediante `Moq`, por lo que validan contratos y lógica seleccionada sin requerir una base de datos MySQL real.
 
 ![Resumen de una ejecución anterior de la suite de pruebas de AutoService](../assets/images/chapter-6/chapter-6-test-suite-execution-summary.png)
 
@@ -39,478 +36,56 @@ Los resultados de 31 y 92 pruebas se conservan como antecedentes de la evolució
 
 *Figura 6.2. Evidencia de una ejecución posterior con 92 pruebas automatizadas aprobadas.*
 
-Las pruebas HTTP del Backend utilizan ASP.NET Core TestServer y, según el caso evaluado, dependencias simuladas mediante Moq. Por esta razón, los resultados verifican los comportamientos y contratos seleccionados, pero no equivalen a una validación completa con una base de datos MySQL real.
+#### Resumen vigente del Frontend Web
 
-### Pruebas del Frontend Web
+La verificación del Frontend Web se orienta al comportamiento de stores, componentes e interacciones en navegador. En la ejecución local del 27 de noviembre de 2026 con Vitest y Happy DOM se registraron **97 pruebas aprobadas** distribuidas en 25 archivos (`npm test`): 80 unitarias (`npm run test:unit`), 5 de integración (`npm run test:integration`) y 12 BDD (`npm run test:bdd`).
 
-La verificación del Frontend Web se orienta al comportamiento de la interfaz y a los flujos utilizados por los responsables del taller y los clientes.
-
-Las evidencias incluyen verificaciones con Vitest y pruebas de sistema con Selenium, particularmente en los procesos de órdenes de trabajo, tareas y seguimiento público de reparaciones.
-
-Estas pruebas deben distinguirse de las pruebas de integración HTTP y aceptación del Backend. Una prueba que utiliza TestServer para verificar un endpoint no constituye por sí misma una prueba visual o de navegación de la aplicación Web.
-
-Las evidencias específicas del Frontend Web se presentan en los apartados correspondientes, especialmente en 6.1.4, Core System Tests.
-
-En la ejecución local del 27 de noviembre de 2026 sobre la rama de trabajo del formulario se obtuvieron los siguientes resultados con Vitest y Happy DOM:
-
-| Tipo de prueba | Comando | Aprobadas |
+| Tipo de prueba (Vitest) | Comando | Aprobadas |
 |---|---|---:|
 | Unitarias | `npm run test:unit` | 80 |
 | Integración | `npm run test:integration` | 5 |
 | BDD | `npm run test:bdd` | 12 |
-| **Total** | **`npm test`** | **97** |
+| **Total Vitest** | **`npm test`** | **97** |
 
-Las 97 pruebas finalizaron sin fallos. El total corresponde a las suites existentes de Vitest y no incluye las pruebas E2E ni las pruebas de sistema con Selenium. Estas ejecuciones no constituyen por sí solas una verificación del flujo completo del formulario contra el Backend desplegado.
-
-Las siguientes capturas muestran el comando utilizado y el resultado de una ejecución adicional de la suite web, en la que se aprobaron 25 archivos de pruebas y 97 pruebas individuales.
+Por separado, las pruebas de extremo a extremo (E2E) se ejecutan con Selenium y Vitest mediante `npm run test:e2e` en GitHub Actions contra una API simulada, aprobando **16 pruebas E2E**. Estas ejecuciones deben distinguirse de las pruebas de integración HTTP del Backend.
 
 ![Comando de ejecución de las pruebas web](../assets/images/chapter-6/web-vitest-comando.png)
 
-*Comando utilizado para ejecutar las pruebas automatizadas del Frontend Web.*
+*Figura 6.3. Comando utilizado para ejecutar las pruebas automatizadas del Frontend Web.*
 
 ![Resultado de las pruebas web con Vitest](../assets/images/chapter-6/web-vitest-resultados.png)
 
-*Resultado de la ejecución: 25 archivos de pruebas y 97 pruebas aprobadas.*
-
-**Pruebas E2E con Selenium**
-
-Las pruebas de extremo a extremo se ejecutan por separado con Selenium y Vitest mediante `npm run test:e2e`.
-
-El pipeline inicia la aplicación web y utiliza una API simulada para ejecutar estos recorridos en un entorno controlado. Por ello, el resultado comprueba los escenarios automatizados bajo esas condiciones y no equivale a una ejecución contra el Backend desplegado o una base de datos real.
+*Figura 6.4. Resultado de la ejecución web: 25 archivos de pruebas y 97 pruebas aprobadas.*
 
 ![Resultados de las pruebas web y E2E en GitHub Actions](../assets/images/chapter-6/web-e2e-github-actions.png)
 
-*Ejecución en GitHub Actions: 97 pruebas unitarias, de integración y BDD, y 16 pruebas E2E aprobadas en suites separadas.*
+*Figura 6.5. Ejecución en GitHub Actions: 97 pruebas Vitest y 16 pruebas E2E aprobadas en suites separadas.*
 
-### Resultados documentados de Native Mobile Android
+#### Resumen vigente de Native Mobile Android
 
-La aplicación Native Mobile Android se verificó mediante pruebas locales JVM y pruebas instrumentadas ejecutadas en un emulador Android.
-
-Las pruebas utilizaron Kotlin, JUnit, Mockito y Kotlin Coroutines Test. Para las verificaciones de integración HTTP también se utilizaron Retrofit y MockWebServer.
-
-Los resultados documentados son los siguientes:
+La aplicación móvil se verificó mediante pruebas locales JVM (`:app:testDebugUnitTest`) y pruebas instrumentadas en emulador Android (`:app:connectedDebugAndroidTest`), utilizando Kotlin, JUnit, Mockito, Coroutines Test, Retrofit y MockWebServer.
 
 | Suite Mobile | Pruebas aprobadas | Fallidas | Omitidas |
 |---|---:|---:|---:|
-| Pruebas locales JVM | 109 | 0 | 0 |
-| Pruebas instrumentadas Android | 15 | 0 | 0 |
+| Pruebas locales JVM (unitarias e integración HTTP) | 109 | 0 | 0 |
+| Pruebas instrumentadas Android (BDD y ejemplo) | 15 | 0 | 0 |
 | **Total documentado** | **124** | **0** | **0** |
-
-Las 109 pruebas locales incluyen verificaciones unitarias y de integración ejecutadas en la JVM. Las 15 pruebas instrumentadas incluyen 14 escenarios de comportamiento y una prueba instrumentada de ejemplo.
-
-Por consiguiente, las pruebas de integración Mobile y sus escenarios BDD se describen en los apartados correspondientes, pero no deben sumarse nuevamente al total de 124.
 
 ![Resultado general de las pruebas instrumentadas de Mobile](../assets/images/chapter-6/mobile-instrumented-test-summary.png)
 
-*Figura 6.3. Evidencia de las 15 pruebas instrumentadas aprobadas de AutoService Mobile.*
+*Figura 6.6. Evidencia de las 15 pruebas instrumentadas aprobadas de AutoService Mobile.*
 
-Las pruebas de integración HTTP con MockWebServer utilizan respuestas simuladas, por lo que sus resultados no representan una validación contra el Backend desplegado ni contra una base de datos real.
-
-### Criterio de presentación de evidencias
-
-En los siguientes apartados, las pruebas se organizan según su nivel de verificación: pruebas unitarias (6.1.1), pruebas de integración (6.1.2), Behavior-Driven Development (6.1.3) y pruebas de sistema y aceptación (6.1.4).
-
-Dentro de cada nivel se diferencian las evidencias de Backend, Frontend Web y Native Mobile Android cuando corresponde. Se conserva el material existente, indicando el alcance real de cada prueba y evitando presentar resultados históricos como resultados actuales.
+---
 
 ### 6.1.1. Core Entities Unit Tests
 
-Las pruebas unitarias de AutoService permiten verificar de manera aislada las reglas de negocio implementadas en las entidades, agregados y servicios de aplicación.
+Las pruebas unitarias verifican de forma aislada las reglas de negocio en entidades, agregados, stores y servicios de aplicación, siguiendo el patrón Arrange, Act, Assert (AAA).
 
-Para su organización se utiliza el patrón Arrange, Act, Assert (AAA), que distingue la preparación de los datos, la ejecución del comportamiento y la comprobación de los resultados esperados.
+#### Backend RESTful API — Pruebas unitarias de entidades, agregados y servicios
 
-Las evidencias se presentan separando las pruebas del dominio de las pruebas correspondientes a los servicios de aplicación. Esta distinción evita mezclar los resultados de entidades y agregados con aquellos obtenidos mediante dependencias simuladas.
+Las pruebas unitarias del Backend se dividen en verificaciones de dominio (entidades y agregados) y verificaciones de servicios de aplicación con dependencias simuladas mediante `Moq`.
 
-#### Backend — Pruebas de entidades y agregados
-
-En una etapa anterior del desarrollo se documentó la ejecución de 26 pruebas automatizadas del proyecto `AutoServiceAW.Tests`, organizadas en pruebas unitarias y verificaciones del comportamiento de agregados.
-
-![Evidencia histórica de pruebas unitarias del Backend](../assets/images/chapter-6/chapter-6-core-entities-unit-tests-evidence.png)
-
-*Figura 6.4. Evidencia de una ejecución anterior de pruebas de entidades y agregados.*
-
-Los principales comportamientos evaluados incluyeron la creación y actualización de clientes y vehículos, la modificación de información de usuarios, las operaciones de inventario, el cálculo de costos y los cambios de estado de las órdenes de trabajo.
-
-![Listado histórico de pruebas unitarias del Backend](../assets/images/chapter-6/chapter-6-core-entities-unit-tests-list.png)
-
-*Figura 6.5. Listado de pruebas de entidades y agregados documentadas en una etapa anterior.*
-
-Posteriormente, el informe incorporó una distribución ampliada de 28 pruebas unitarias de entidades y agregados. Estas se detallan más adelante en esta misma sección, junto con sus clases de prueba, Bounded Contexts y evidencias de ejecución.
-
-Las cifras de 26 y 28 corresponden a evidencias documentadas en distintas etapas y no deben sumarse como si se tratara de conjuntos independientes.
-
-#### Backend — Pruebas unitarias de servicios de aplicación
-
-Las pruebas de servicios de aplicación verifican las operaciones realizadas por los componentes encargados de coordinar las reglas de negocio y las dependencias del sistema.
-
-En IAM se implementaron pruebas unitarias para `AuthService`, utilizando Moq para sustituir `IUserRepository` e `IUnitOfWork`. Esto permite comprobar los comportamientos del servicio de autenticación sin requerir una conexión real a la base de datos.
-
-| Prueba unitaria | Componente | Comportamiento verificado |
-|---|---|---|
-| `SignUpAsync_WithValidData_ShouldCreateUserWithHashedPassword` | `AuthService.SignUpAsync()` | Normalización del correo y del rol, asociación con un taller, generación del hash de contraseña mediante BCrypt y registro del usuario. |
-| `SignInAsync_WithValidCredentials_ShouldReturnUserAndJwtToken` | `AuthService.SignInAsync()` | Validación de credenciales y generación de un JWT con los datos de autenticación esperados. |
-
-La prueba de registro verifica que la contraseña no se almacene directamente en texto plano. La prueba de inicio de sesión comprueba que el JWT contenga los datos necesarios para identificar al usuario autenticado, su rol y su taller.
-
-Estas dos pruebas forman parte de las verificaciones de servicios de aplicación. Por lo tanto, no se suman nuevamente al conteo de pruebas de entidades y agregados.
-
-Las pruebas correspondientes a Workshop Operations, Fleet Management y Public Tracking se describen en los siguientes apartados, conservando sus respectivas evidencias.
-
-Para el módulo de Workshop-Operations se realizaron 2 tipos de pruebas, las que se enfocan en probar los aggregates en solitario y las que se enfocan en probar los servicios del modulo para comprar la conexión y guardado exitoso de datos en la base de datos, usando como referencia los respositories.
-
-![domain workshop unit test](/markdown/assets/images/chapter-6/workshop-domain-unit-test.png)
-
-*Figura 6.6. Pruebas unitarias de agregados al modulo de workshop operations*
-
-**Aggregates Tests**
-
-TaskPartTest:
-
-- Verificar que el artículo conserve sus detalles de inventario y que los costos, el precio de venta y la ganancia se calculen a partir de la cantidad y los precios.
-
-![](/markdown/assets/images/chapter-6/task-part-test-1.png)
-
-*Figura 6.7. prueba unitaria 1 de task part*
-
-- Verificar los valores predeterminados de los campos opcionales y los totales cuando no se proporciona un precio de compra.
-
-![](/markdown/assets/images/chapter-6/task-part-test-2.png)
-
-*Figura 6.8 prueba unitaria 2 de task part*
-
-- Verificar que el constructor rechace cantidades cero o negativas, ya que no representan una asignación de piezas válida.
-
-![](/markdown/assets/images/chapter-6/task-part-test-3.png)
-
-*Figura 6.9 prueba unitaria 3 de task part*
-
-- Verificar que una marca nula se normalice a una cadena vacía y un nivel de calidad en blanco se reemplace por el valor estándar.
-
-![](/markdown/assets/images/chapter-6/task-part-test-4.png)
-
-*Figura 6.10 prueba unitaria 4 de task part*
-
-TaskTests:
-
-- Verificar que una tarea se inicialice correctamente y que el costo de mano de obra se establezca por defecto en el 50 % del precio de mano de obra cuando no se proporciona un costo explícito.
-
-![](/markdown/assets/images/chapter-6/task-test-1.png)
-
-*Figura 6.11 prueba unitaria 1 de task*
-
-- Verificar que se utilice un coste de mano de obra proporcionado explícitamente y que se pueda crear una tarea sin un mecánico asignado.
-
-![](/markdown/assets/images/chapter-6/task-test-2.png)
-
-*Figura 6.12 prueba unitaria 2 de task*
-
-- Verificar que Update reemplace los detalles de la tarea y recalcule el coste de mano de obra cuando no se proporciona un coste explícito.
-
-![](/markdown/assets/images/chapter-6/task-test-3.png)
-
-*Figura 6.13 prueba unitaria 3 de task*
-
-- Verificar que un estado vacío preserve el estado actual mientras se actualizan los campos técnicos con la información suministrada.
-
-![](/markdown/assets/images/chapter-6/task-test-4.png)
-
-*Figura 6.14 prueba unitaria 4 de task*
-
-- Verificar que los costes de materiales y una pieza añadida se incluyan en los totales de la tarea, el beneficio bruto y el margen.
-
-![](/markdown/assets/images/chapter-6/task-test-5.png)
-
-*Figura 6.15 prueba unitaria 5 de task*
-
-WorkOrderTests:
-
-- Verificar que la orden de trabajo inicialice sus datos, genere un código de seguimiento válido y comience con la fecha de hoy y una lista de comprobación incompleta.
-
-![](/markdown/assets/images/chapter-6/work-order-test-1.png)
-
-*Figura 6.16 prueba unitaria 1 de work order*
-
-- Verificar que Update modifique la descripción, la fecha estimada y el precio sin cambiar el código de seguimiento ni la fecha de inicio.
-
-![](/markdown/assets/images/chapter-6/work-order-test-2.png)
-
-*Figura 6.17 prueba unitaria 2 de work order*
-
-- Verificar que UpdateChecklist actualice cada indicador de la lista de comprobación de la orden de trabajo.
-
-![](/markdown/assets/images/chapter-6/work-order-test-3.png)
-
-*Figura 6.18 prueba unitaria 3 de work order*
-
-- Verificar que los estados nulos y vacíos se ignoren y no reemplacen el último estado válido de la orden de trabajo.
-
-![](/markdown/assets/images/chapter-6/work-order-test-4.png)
-
-*Figura 6.19 prueba unitaria 4 de work order*
-
-- Verificar que un estado no vacío reemplace el estado actual de la orden de trabajo.
-
-![](/markdown/assets/images/chapter-6/work-order-test-5.png)
-
-*Figura 6.20 prueba unitaria 5 de work order*
-
-**Service Tests**
-
-![](/markdown/assets/images/chapter-6/task-service-test.png)
-
-*Figura 6.21 evidencia de prueba de task service exitosa*
-
-TaskServiceTest:
-
-- Verificar que la creación de una tarea la persista a través del repositorio, complete la unidad de trabajo y devuelva la instancia creada.
-
-![](/markdown/assets/images/chapter-6/task-service-test-1.png)
-
-*Figura 6.22 prueba de task service 1*
-
-- Verifica que la aplicación de parches a los datos técnicos de una tarea actualice la tarea, persista los cambios y complete la unidad de trabajo.
-
-![](/markdown/assets/images/chapter-6/task-service-test-2.png)
-
-*Figura 6.23 prueba de task service 2*
-
-#### Work Orders & Tasks — Service Unit Tests
-
-Se incorporaron dos pruebas unitarias en `WorkshopOperationsServiceTests`, utilizando MSTest y Moq. Los repositorios y la unidad de trabajo se sustituyen mediante mocks para evaluar los servicios sin depender de una base de datos.
-
-| Prueba | Comportamiento verificado |
-|---|---|
-| `PatchTaskStatus_WithDiagnosisAndEvidence_ShouldPersistTechnicalProgress` | Actualización del estado, diagnóstico técnico, evidencia y aprobación de una tarea, junto con las llamadas de actualización al repositorio y confirmación de la unidad de trabajo. |
-| `UpdateWorkOrder_WithValidatedChecklist_ShouldPersistClosedOrder` | Actualización de una orden con estado `COMPLETED`, precio y cinco indicadores del checklist, junto con las llamadas al repositorio y a la unidad de trabajo. |
-
-El alcance de estas pruebas comprende la actualización de datos y las llamadas a las dependencias simuladas. No incluye persistencia en una base de datos real ni demuestra que se impida cerrar una orden con un checklist incompleto.
-
-**Archivo:** `AutoServiceAW.API.Tests/WorkshopOperations/Application/Internal/WorkshopOperationsServiceTests.cs`.
-
-![Resultados de las pruebas de Work Orders y Tasks](../assets/images/chapter-6/work-orders-tasks-tests-passed.png)
-
-*Evidencia de ejecución: las dos pruebas de WorkshopOperationsServiceTests aparecen con resultado Success.*
-
-#### Public Tracking — Summary Unit Tests
-
-Se incorporaron cuatro métodos de prueba unitaria en `TrackingSummaryFactoryTests`, utilizando MSTest. Estos verifican el cálculo del progreso de la orden, los costos que se muestran al cliente, el registro de cambios de estado y la selección de los datos públicos de las tareas.
-
-| Prueba Unitaria | Comportamiento verificado |
-| --- | --- |
-| `CalculateProgress_ShouldUseCompletedTasksAndHandleEmptyOrders` | Calcula el progreso según la proporción de tareas completadas y contempla órdenes sin tareas. |
-| `Create_ShouldCalculateCustomerCostsWithoutInternalCosts` | Calcula los subtotales de mano de obra y materiales, y el total del cliente, sin incorporar los costos internos de compra. |
-| `UpdateStatus_ShouldRecordOnlyActualStatusChangesWithUtcTimestamps` | Registra los cambios reales de estado con marcas de tiempo UTC y evita registrar como cambio la repetición del mismo estado. |
-| `Create_ShouldExposeCustomerTaskDetailsAndOmitInternalFields` | Incluye información útil para el cliente —como diagnóstico, explicación, evidencia y piezas— y excluye campos internos del taller. |
-
-Estas pruebas son relevantes para que el cliente reciba información clara sobre el avance, los costos y el trabajo realizado, mientras se preserva la información operativa interna del taller. Evalúan lógica unitaria; no comprueban la comunicación HTTP ni la persistencia en una base de datos real.
-
-**Archivo:** `AutoServiceAW.API.Tests/PublicTracking/Application/Internal/TrackingSummaryFactoryTests.cs`.
-
-![](/markdown/assets/images/chapter-6/tracking-test-1.png)
-
-*Figura 6.24 prueba unitaria 1 de public tracking service*
-
-![](/markdown/assets/images/chapter-6/tracking-test-2.png)
-
-*Figura 6.25 prueba unitaria 2 de public tracking service*
-
-![](/markdown/assets/images/chapter-6/tracking-test-3.png)
-
-*Figura 6.26 prueba unitaria 3 de public tracking service*
-
-![](/markdown/assets/images/chapter-6/tracking-test-4.png)
-
-*Figura 6.27 prueba unitaria 4 de public tracking service*
-
-
-#### Backend — Consolidación de pruebas de integración HTTP
-
-Las pruebas de integración del Backend permiten verificar la comunicación entre los controladores REST y los servicios de aplicación de AutoService.
-
-Para estas verificaciones se utilizó ASP.NET Core `TestServer`, que permite procesar solicitudes HTTP en un entorno controlado. Cuando corresponde, se emplean dependencias simuladas mediante Moq, evitando conexiones a una base de datos MySQL real.
-
-**Resultados de ejecución**
-
-La evidencia disponible registra **15 pruebas de integración seleccionadas mediante el filtro `IntegrationTests`**, con 15 aprobadas, 0 fallidas y 0 omitidas.
-
-![Ejecución de las pruebas de integración HTTP del Backend](../assets/images/chapter-6/chapter-6-backend-integration-tests.png)
-
-*Figura 6.41. Ejecución satisfactoria de 15 pruebas de integración HTTP del Backend de AutoService.*
-
-Las verificaciones abarcan los siguientes Bounded Contexts:
-
-| Bounded Context | Funcionalidades verificadas |
-|---|---|
-| IAM | Autenticación mediante solicitudes HTTP y devolución de los datos de acceso. |
-| Fleet Management | Operaciones de gestión de vehículos mediante la API REST. |
-| Workshop Operations | Registro y actualización de tareas, operaciones sobre órdenes de trabajo e interacción con los servicios correspondientes. |
-| Inventory Management | Recepción de materiales, actualización de existencias y restricciones de acceso según el rol. |
-| Public Tracking | Consulta de información de seguimiento mediante el código público de una orden. |
-
-**Alcance de las verificaciones**
-
-En Workshop Operations se evaluaron las operaciones relacionadas con el registro de tareas, la administración de órdenes de trabajo y el consumo de materiales asociado al mantenimiento.
-
-En Inventory Management se documentaron dos verificaciones de recepción de materiales. Una comprueba el registro autorizado de una entrada de cinco unidades, aumentando el stock preparado para el caso de 10 a 15. La otra verifica que un usuario con rol de mecánico reciba una respuesta `403 Forbidden` al intentar realizar una operación reservada para administradores.
-
-Las pruebas también comprueban las respuestas HTTP esperadas en los escenarios seleccionados, incluyendo `200 OK`, `201 Created`, `403 Forbidden` y `404 Not Found`.
-
-**Interpretación de los resultados**
-
-Las 15 pruebas de integración forman parte de las verificaciones automatizadas del Backend y no deben sumarse nuevamente al resultado general de la suite.
-
-Las evidencias individuales de IAM, Workshop Operations y Public Tracking presentadas anteriormente permiten identificar los casos específicos que se ejecutaron.
-
-Debido al uso de dependencias simuladas, estas pruebas verifican la integración HTTP y los comportamientos de aplicación seleccionados, pero no constituyen una validación completa de la persistencia en MySQL ni del sistema desplegado en producción.
-
-**Mobile — AutoService Android**
-
-Las pruebas locales de la aplicación móvil se desarrollaron con Kotlin y JUnit. Para verificar componentes con dependencias externas se utilizaron Mockito y Kotlin Coroutines Test, siguiendo una organización basada en Arrange, Act, Assert (AAA).
-
-Se evaluaron las reglas de negocio relacionadas con el registro de vehículos, el control de existencias, el cálculo del progreso de mantenimiento y la disponibilidad de los mecánicos. Asimismo, se verificaron los estados y las respuestas de los ViewModels ante operaciones satisfactorias y errores.
-
-Entre los comportamientos evaluados destacan la prevención de placas duplicadas en Fleet Management, el rechazo de salidas con stock insuficiente en Inventory Management, el tratamiento de códigos de seguimiento inexistentes en Customer Tracking y la disponibilidad de mecánicos según sus tareas activas en Staff Management.
-
-La tarea `:app:testDebugUnitTest` ejecutó **109 pruebas locales**, incluyendo pruebas unitarias y pruebas de integración basadas en JVM. Todas finalizaron satisfactoriamente.
-
-![Resultados de las pruebas locales de AutoService Mobile](../assets/images/chapter-6/mobile-unit-test-summary.png)
-
-*Figura 6.29. Ejecución de 109 pruebas locales de AutoService Mobile, con 0 fallidas y 0 omitidas.*
-
-
-#### Frontend Web — Pruebas unitarias
-
-Las pruebas unitarias de la aplicación web verifican comportamientos de entidades, stores y componentes de interfaz. Entre ellas, `work-order.store.spec.js` comprueba la carga de órdenes y la preparación de los datos enviados al crear una orden, incluyendo la conversión de identificadores y el formato de la fecha. Para estos casos se simulan las respuestas de los servicios, de modo que la prueba se concentra en el comportamiento del store.
-
-La suite ejecutada con Vitest registró **80 pruebas unitarias aprobadas**. Sus resultados corresponden a los casos existentes en la ejecución local y no equivalen a una prueba de navegación completa del formulario.
-
-### 6.1.2. Core Integration Tests
-
-Las pruebas de integración fueron utilizadas para verificar la interacción entre la interfaz HTTP y el servicio de autenticación de la aplicación.
-
-La clase `AuthIntegrationTests` utiliza la infraestructura `TestServer` de ASP.NET Core para crear una aplicación web en memoria. Durante la prueba se registran los controllers reales de AutoService y la implementación de `AuthService` dentro del contenedor de dependency injection, mientras que las dependencias externas relacionadas con repositorios y servicios de taller son sustituidas mediante mocks controlados.
-
-Este enfoque permite validar el procesamiento de una solicitud HTTP a través de los principales componentes involucrados sin requerir un servidor externo ni una base de datos de producción.
-
-La prueba de integración implementada se resume a continuación.
-
-| Prueba de integración | Endpoint | Resultado esperado | Verificación principal |
-|---|---|---|---|
-| `SignIn_WithValidCredentials_ShouldReturnOkAndAuthenticationData` | `POST /api/v1/auth/sign-in` | `200 OK` | Retorno del correo, rol, identificador del taller y un JWT no vacío |
-
-La prueba envía una solicitud HTTP utilizando el cliente proporcionado por ASP.NET Core `TestServer`:
-
-```csharp
-var response = await client.PostAsJsonAsync(
-    "/api/v1/auth/sign-in",
-    request
-);
-```
-
-La solicitud es procesada por el controller REST y posteriormente por el servicio de autenticación. La respuesta resultante es deserializada y evaluada para comprobar que contenga la información de autenticación esperada.
-
-El flujo de integración validado puede representarse de la siguiente manera:
-
-```text
-HTTP Request
-    |
-    v
-AuthController
-    |
-    v
-AuthService
-    |
-    v
-Authentication and JWT generation
-    |
-    v
-HTTP 200 response
-```
-
-Aunque las dependencias orientadas a persistencia son sustituidas mediante mocks, dentro de la misma prueba participan el routing HTTP, el descubrimiento de controllers, dependency injection, la ejecución del servicio de aplicación, la generación del JWT y la serialización de la respuesta REST.
-
-Las pruebas automatizadas correspondientes al módulo IAM, incluyendo los niveles unitario, de integración y de aceptación, se muestran en la siguiente evidencia.
-
-![Pruebas de integración y aceptación de la API](../assets/images/chapter-6/chapter-6-api-integration-acceptance-tests-list.png)
-
-*Figura 6.30. Pruebas unitarias, de integración y de aceptación del módulo IAM ejecutadas satisfactoriamente.*
-
-
-
-Por el lado del modulo de Workshop Operations, se contó con 2 pruebas de integración, una sobre el funcionamineto de la api y la segunda sobre la comunicación con el modulo de inventory.
-
-![](/markdown/assets/images/chapter-6/task-api-integration-test.png)
-
-*Figura 6.31. evidencia de pruebas de integracion exitosas*
-
-**TaskApiIntegrationTests:**
-
-- Verificar que la publicación de una solicitud de tarea válida devuelva HTTP 201, persiste la tarea con los valores esperados y completa la unidad de trabajo.
-
-![](/markdown/assets/images/chapter-6/task-api-test-1a.png)
-*Figura 6.32. prueba de integración 1a*
-
-![](/markdown/assets/images/chapter-6/task-api-test-1b.png)
-*Figura 6.33. prueba de integración 1b*
-
-![](/markdown/assets/images/chapter-6/task-api-test-1c.png)
-*Figura 6.34. prueba de integración 1c*
-
-- Verifica que el inicio de una tarea aprobada consuma las existencias asignadas a través del servicio de aplicación de gestión de inventario.
-
-![](/markdown/assets/images/chapter-6/task-api-test-2a.png)
-*Figura 6.35. prueba de integración 2a*
-
-![](/markdown/assets/images/chapter-6/task-api-test-2b.png)
-*Figura 6.36. prueba de integración 2b*
-
-![](/markdown/assets/images/chapter-6/task-api-test-2c.png)
-*Figura 6.37. prueba de integración 2c*
-
-![](/markdown/assets/images/chapter-6/task-api-test-2d.png)
-*Figura 6.38. prueba de integración 2d*
-
-#### Work Orders — HTTP Integration Test
-
-La clase `WorkOrdersIntegrationTests` incorpora la prueba `CreateThenListWorkOrder_ShouldKeepAuthenticatedWorkshopBoundary`.
-
-La prueba utiliza ASP.NET Core `TestServer`, el controller real, una identidad de prueba y un mock de `IWorkOrderService`. Crea una orden mediante `POST /api/v1/workorders` y consulta el listado mediante `GET /api/v1/workorders`.
-
-Se comprueban las respuestas `201 Created` y `200 OK`, la asociación de la orden con el taller autenticado `WS-01` y la descripción registrada en la respuesta. También se verifica que el servicio consulte las órdenes del taller esperado.
-
-La prueba evalúa routing, autenticación de prueba, controller y serialización HTTP con el servicio sustituido. No incluye persistencia real ni demuestra por sí sola el aislamiento completo entre distintos talleres.
-
-**Archivo:** `AutoServiceAW.API.Tests/WorkshopOperations/Interfaces/REST/WorkOrdersIntegrationTests.cs`.
-
-![Resultados de las pruebas de Work Orders y Tasks](../assets/images/chapter-6/work-orders-tasks-tests-passed.png)
-
-*Evidencia de ejecución: CreateThenListWorkOrder_ShouldKeepAuthenticatedWorkshopBoundary aparece con resultado Success.*
-
-#### Public Tracking — Integration Test
-
-Se implementó una prueba de integración para el endpoint de seguimiento público mediante ASP.NET Core `TestServer`. Las dependencias se sustituyen con mocks para validar las respuestas HTTP y la estructura de los datos sin conectarse a una base de datos real.
-
-| Prueba de Integracion | Comportamiento verificado |
-| --- | --- |
-| `GetSummaryByTrackingCodeShouldReturnSafeOrderDataAndRejectIdOnlyTaskAccess` | Comprueba que un código válido permita consultar el resumen, que un código desconocido devuelva `404 Not Found` y que no se puedan consultar tareas usando únicamente el identificador interno de la orden. También verifica que las respuestas omitan datos internos, como costos de compra e identificadores internos. |
-
-Esta prueba es relevante porque verifica que el cliente pueda consultar el estado de su servicio mediante el código de seguimiento y reciba únicamente la información prevista para la vista pública.
-
-Archivo: `AutoServiceAW.API.Tests/PublicTracking/Interfaces/REST/TrackingIntegrationTests.cs`
-
-![](/markdown/assets/images/chapter-6/tracking-test-integration-1.1.png)
-*Figura 6.39. prueba de integración de public tracking service*
-
-![](/markdown/assets/images/chapter-6/tracking-test-integration-1.2.png)
-*Figura 6.40. prueba de integración de public tracking service*
-
-
-#### Backend — Consolidación de pruebas unitarias
-
-Las pruebas unitarias del Backend de AutoService se distribuyen entre las entidades y agregados del dominio y los servicios de aplicación. Esta clasificación permite identificar qué reglas de negocio se verifican de forma aislada y qué operaciones requieren dependencias simuladas.
-
-**Pruebas de entidades y agregados**
-
-La documentación ampliada registra 28 pruebas unitarias de entidades y agregados, distribuidas entre los Bounded Contexts del Backend.
+**Consolidación de pruebas de entidades y agregados (28 pruebas)**
 
 | Clase de prueba | Bounded Context | Cantidad | Comportamientos verificados |
 |---|---|---:|---|
@@ -525,102 +100,381 @@ La documentación ampliada registra 28 pruebas unitarias de entidades y agregado
 | `WorkOrderTests` | Workshop Operations | 5 | Creación de órdenes, actualización del checklist y control de cambios de estado. |
 | **Total** | | **28** | **Pruebas unitarias de entidades y agregados documentadas.** |
 
-En Workshop Operations se verifican las reglas relacionadas con órdenes de trabajo, tareas de mantenimiento, costos y materiales. Estas pruebas permiten comprobar el comportamiento de los agregados sin depender de los controladores REST.
-
-En Inventory Management se incluyen verificaciones sobre el aumento y la disminución de existencias, así como el rechazo de operaciones cuando la cantidad solicitada supera el stock disponible.
-
 ![Pruebas unitarias de dominio del Backend](../assets/images/chapter-6/chapter-6-backend-unit-tests.png)
 
-*Figura 6.28. Evidencia de ejecución de 28 pruebas unitarias de entidades y agregados del Backend.*
+*Figura 6.7. Evidencia de ejecución de 28 pruebas unitarias de entidades y agregados del Backend.*
 
-**Pruebas de servicios de aplicación**
+En una etapa previa del proyecto se había documentado un conjunto inicial de 26 pruebas de `AutoServiceAW.Tests` (que evolucionó posteriormente a las 28 pruebas mostradas arriba y no debe sumarse al total vigente):
 
-Además de las pruebas del dominio, se documentan verificaciones de los servicios de aplicación responsables de coordinar operaciones de autenticación, gestión de vehículos, mantenimiento y seguimiento público.
+![Evidencia histórica de pruebas unitarias del Backend](../assets/images/chapter-6/chapter-6-core-entities-unit-tests-evidence.png)
 
-Estas pruebas utilizan Moq cuando es necesario reemplazar repositorios y otras dependencias, por lo que no requieren establecer una conexión real con MySQL.
+*Figura 6.8. Evidencia histórica de una ejecución anterior de 26 pruebas de entidades y agregados.*
 
-| Bounded Context | Clases de prueba | Cantidad |
-|---|---|---:|
-| IAM | `AuthServiceTests` | 2 |
-| Fleet Management | `VehicleServiceTests` | 4 |
-| Workshop Operations | `TaskServiceTests`, `WorkshopOperationsServiceTests` | 9 |
-| Public Tracking | `TrackingSummaryFactoryTests` | 8 |
-| **Total** | | **23** |
+![Listado histórico de pruebas unitarias del Backend](../assets/images/chapter-6/chapter-6-core-entities-unit-tests-list.png)
 
-En IAM se verifican el registro y el inicio de sesión, incluyendo la protección de contraseñas y la generación de tokens JWT.
+*Figura 6.9. Listado histórico de pruebas de entidades y agregados de una etapa anterior.*
 
-En Fleet Management se evalúan las operaciones de gestión de vehículos realizadas mediante servicios de aplicación.
+**Consolidación de pruebas de servicios de aplicación (23 pruebas)**
 
-En Workshop Operations se comprueban los procesos de creación y actualización de tareas y órdenes de trabajo, utilizando repositorios simulados.
+| Bounded Context | Clases de prueba | Cantidad | Comportamientos principales |
+|---|---|---:|---|
+| IAM | `AuthServiceTests` | 2 | Registro con hash BCrypt y generación de JWT al iniciar sesión. |
+| Fleet Management | `VehicleServiceTests` | 4 | Operaciones de gestión de vehículos en servicios de aplicación. |
+| Workshop Operations | `TaskServiceTests`, `WorkshopOperationsServiceTests` | 9 | Creación, actualización técnica de tareas y cierre de órdenes con repositorios simulados. |
+| Public Tracking | `TrackingSummaryFactoryTests` | 8 | Cálculo de progreso, costos públicos e historial sin exponer datos internos del taller. |
+| **Total** | | **23** | **Pruebas unitarias de servicios de aplicación (con Moq).** |
 
-En Public Tracking se verifican los cálculos y la construcción de la información de seguimiento presentada al cliente, evitando exponer información operativa interna del taller.
+**Detalle por Bounded Context:**
 
-**Interpretación de los resultados**
+- **IAM (`AuthServiceTests`):**
 
-Las 28 pruebas de entidades y agregados y las 23 pruebas de servicios corresponden a la distribución documentada de pruebas unitarias en una etapa del desarrollo. No deben interpretarse como pruebas adicionales a la suite general del Backend.
+| Prueba unitaria | Componente | Comportamiento verificado |
+|---|---|---|
+| `SignUpAsync_WithValidData_ShouldCreateUserWithHashedPassword` | `AuthService.SignUpAsync()` | Normalización del correo y del rol, asociación con un taller, hash de contraseña mediante BCrypt y registro del usuario. |
+| `SignInAsync_WithValidCredentials_ShouldReturnUserAndJwtToken` | `AuthService.SignInAsync()` | Validación de credenciales y generación de un JWT con identificador, rol y taller. |
 
-Asimismo, las pruebas de autenticación, Workshop Operations y Public Tracking descritas previamente en esta sección forman parte de los grupos anteriores. Sus capturas individuales se conservaron para mostrar los comportamientos concretos evaluados.
+- **Workshop Operations — Aggregates y Services:**
 
-La ejecución general más reciente consignada en el informe corresponde a 98 pruebas automatizadas aprobadas, incluyendo diferentes niveles de verificación. Por tanto, el resultado general no debe compararse directamente con el subtotal de una categoría de pruebas.
+Para Workshop Operations se validaron tanto los agregados en solitario (`TaskPartTest`, `TaskTests`, `WorkOrderTests`) como los servicios (`TaskServiceTest`, `WorkshopOperationsServiceTests`).
 
-**Mobile — AutoService Android**
+![Pruebas unitarias de agregados de Workshop Operations](../assets/images/chapter-6/workshop-domain-unit-test.png)
 
-Para las pruebas de integración HTTP de la aplicación móvil se utilizaron Retrofit, Gson y MockWebServer. Esta configuración permitió ejecutar los repositorios reales y comprobar las solicitudes HTTP y el procesamiento de sus respuestas, sin depender de un servidor externo.
+*Figura 6.10. Pruebas unitarias de agregados del módulo de Workshop Operations.*
 
-Se implementaron pruebas de integración para cuatro Bounded Contexts, con tres casos por cada uno:
+*`TaskPartTest`:*
+
+- Verificar que el artículo conserve sus detalles de inventario y que los costos, el precio de venta y la ganancia se calculen a partir de la cantidad y los precios.
+
+![Prueba unitaria 1 de TaskPartTest](../assets/images/chapter-6/task-part-test-1.png)
+
+*Figura 6.11. Prueba unitaria 1 de TaskPart.*
+
+- Verificar los valores predeterminados de los campos opcionales y los totales cuando no se proporciona un precio de compra.
+
+![Prueba unitaria 2 de TaskPartTest](../assets/images/chapter-6/task-part-test-2.png)
+
+*Figura 6.12. Prueba unitaria 2 de TaskPart.*
+
+- Verificar que el constructor rechace cantidades cero o negativas, ya que no representan una asignación de piezas válida.
+
+![Prueba unitaria 3 de TaskPartTest](../assets/images/chapter-6/task-part-test-3.png)
+
+*Figura 6.13. Prueba unitaria 3 de TaskPart.*
+
+- Verificar que una marca nula se normalice a una cadena vacía y un nivel de calidad en blanco se reemplace por el valor estándar.
+
+![Prueba unitaria 4 de TaskPartTest](../assets/images/chapter-6/task-part-test-4.png)
+
+*Figura 6.14. Prueba unitaria 4 de TaskPart.*
+
+*`TaskTests`:*
+
+- Verificar que una tarea se inicialice correctamente y que el costo de mano de obra se establezca por defecto en el 50 % del precio de mano de obra cuando no se proporciona un costo explícito.
+
+![Prueba unitaria 1 de TaskTests](../assets/images/chapter-6/task-test-1.png)
+
+*Figura 6.15. Prueba unitaria 1 de Task.*
+
+- Verificar que se utilice un costo de mano de obra proporcionado explícitamente y que se pueda crear una tarea sin un mecánico asignado.
+
+![Prueba unitaria 2 de TaskTests](../assets/images/chapter-6/task-test-2.png)
+
+*Figura 6.16. Prueba unitaria 2 de Task.*
+
+- Verificar que `Update` reemplace los detalles de la tarea y recalcule el costo de mano de obra cuando no se proporciona un costo explícito.
+
+![Prueba unitaria 3 de TaskTests](../assets/images/chapter-6/task-test-3.png)
+
+*Figura 6.17. Prueba unitaria 3 de Task.*
+
+- Verificar que un estado vacío preserve el estado actual mientras se actualizan los campos técnicos con la información suministrada.
+
+![Prueba unitaria 4 de TaskTests](../assets/images/chapter-6/task-test-4.png)
+
+*Figura 6.18. Prueba unitaria 4 de Task.*
+
+- Verificar que los costos de materiales y una pieza añadida se incluyan en los totales de la tarea, el beneficio bruto y el margen.
+
+![Prueba unitaria 5 de TaskTests](../assets/images/chapter-6/task-test-5.png)
+
+*Figura 6.19. Prueba unitaria 5 de Task.*
+
+*`WorkOrderTests`:*
+
+- Verificar que la orden de trabajo inicialice sus datos, genere un código de seguimiento válido y comience con la fecha de hoy y una lista de comprobación incompleta.
+
+![Prueba unitaria 1 de WorkOrderTests](../assets/images/chapter-6/work-order-test-1.png)
+
+*Figura 6.20. Prueba unitaria 1 de WorkOrder.*
+
+- Verificar que `Update` modifique la descripción, la fecha estimada y el precio sin cambiar el código de seguimiento ni la fecha de inicio.
+
+![Prueba unitaria 2 de WorkOrderTests](../assets/images/chapter-6/work-order-test-2.png)
+
+*Figura 6.21. Prueba unitaria 2 de WorkOrder.*
+
+- Verificar que `UpdateChecklist` actualice cada indicador de la lista de comprobación de la orden de trabajo.
+
+![Prueba unitaria 3 de WorkOrderTests](../assets/images/chapter-6/work-order-test-3.png)
+
+*Figura 6.22. Prueba unitaria 3 de WorkOrder.*
+
+- Verificar que los estados nulos y vacíos se ignoren y no reemplacen el último estado válido de la orden de trabajo.
+
+![Prueba unitaria 4 de WorkOrderTests](../assets/images/chapter-6/work-order-test-4.png)
+
+*Figura 6.23. Prueba unitaria 4 de WorkOrder.*
+
+- Verificar que un estado no vacío reemplace el estado actual de la orden de trabajo.
+
+![Prueba unitaria 5 de WorkOrderTests](../assets/images/chapter-6/work-order-test-5.png)
+
+*Figura 6.24. Prueba unitaria 5 de WorkOrder.*
+
+*`TaskServiceTest` y `WorkshopOperationsServiceTests`:*
+
+![Evidencia de pruebas de TaskService](../assets/images/chapter-6/task-service-test.png)
+
+*Figura 6.25. Evidencia de ejecución exitosa de TaskService.*
+
+- Verificar que la creación de una tarea la persista a través del repositorio, complete la unidad de trabajo y devuelva la instancia creada.
+
+![Prueba unitaria 1 de TaskService](../assets/images/chapter-6/task-service-test-1.png)
+
+*Figura 6.26. Prueba unitaria 1 de TaskService.*
+
+- Verificar que la aplicación de parches a los datos técnicos de una tarea la actualice, persista los cambios y complete la unidad de trabajo.
+
+![Prueba unitaria 2 de TaskService](../assets/images/chapter-6/task-service-test-2.png)
+
+*Figura 6.27. Prueba unitaria 2 de TaskService.*
+
+En `WorkshopOperationsServiceTests` (`AutoServiceAW.API.Tests/WorkshopOperations/Application/Internal/WorkshopOperationsServiceTests.cs`) se incorporaron dos pruebas con `Moq`:
+
+| Prueba | Comportamiento verificado |
+|---|---|
+| `PatchTaskStatus_WithDiagnosisAndEvidence_ShouldPersistTechnicalProgress` | Actualización del estado, diagnóstico técnico, evidencia y aprobación de una tarea, junto con las llamadas al repositorio y unidad de trabajo. |
+| `UpdateWorkOrder_WithValidatedChecklist_ShouldPersistClosedOrder` | Actualización de una orden con estado `COMPLETED`, precio y cinco indicadores del checklist. |
+
+![Resultados de las pruebas de Work Orders y Tasks](../assets/images/chapter-6/work-orders-tasks-tests-passed.png)
+
+*Figura 6.28. Evidencia de ejecución: pruebas de WorkshopOperationsServiceTests, WorkOrdersIntegrationTests y WorkOrderTaskFlowAcceptanceTests aprobadas.*
+
+- **Public Tracking (`TrackingSummaryFactoryTests`):**
+
+Ubicadas en `AutoServiceAW.API.Tests/PublicTracking/Application/Internal/TrackingSummaryFactoryTests.cs`, verifican el cálculo de progreso, costos públicos, historial de estados y selección de datos para el cliente:
+
+| Prueba Unitaria | Comportamiento verificado |
+|---|---|
+| `CalculateProgress_ShouldUseCompletedTasksAndHandleEmptyOrders` | Calcula el progreso según la proporción de tareas completadas y contempla órdenes sin tareas. |
+| `Create_ShouldCalculateCustomerCostsWithoutInternalCosts` | Calcula los subtotales de mano de obra y materiales, y el total del cliente, sin incorporar los costos internos de compra. |
+| `UpdateStatus_ShouldRecordOnlyActualStatusChangesWithUtcTimestamps` | Registra los cambios reales de estado con marcas de tiempo UTC y evita registrar como cambio la repetición del mismo estado. |
+| `Create_ShouldExposeCustomerTaskDetailsAndOmitInternalFields` | Incluye diagnóstico, explicación, evidencia y piezas para el cliente y excluye campos internos del taller. |
+
+![Prueba unitaria 1 de Public Tracking](../assets/images/chapter-6/tracking-test-1.png)
+
+*Figura 6.29. Prueba unitaria 1 de Public Tracking.*
+
+![Prueba unitaria 2 de Public Tracking](../assets/images/chapter-6/tracking-test-2.png)
+
+*Figura 6.30. Prueba unitaria 2 de Public Tracking.*
+
+![Prueba unitaria 3 de Public Tracking](../assets/images/chapter-6/tracking-test-3.png)
+
+*Figura 6.31. Prueba unitaria 3 de Public Tracking.*
+
+![Prueba unitaria 4 de Public Tracking](../assets/images/chapter-6/tracking-test-4.png)
+
+*Figura 6.32. Prueba unitaria 4 de Public Tracking.*
+
+#### Frontend Web — Pruebas unitarias
+
+Las pruebas unitarias de la aplicación web verifican entidades, stores y componentes de interfaz. Entre ellas, `work-order.store.spec.js` comprueba la carga de órdenes y la preparación de los datos enviados al crear una orden (conversión de identificadores y formato de fecha) simulando las respuestas de los servicios.
+
+La suite ejecutada con Vitest registró **80 pruebas unitarias aprobadas**, las cuales no equivalen a una prueba de navegación completa en navegador.
+
+#### Native Mobile Android — Pruebas locales JVM
+
+Las pruebas locales de la aplicación móvil se desarrollaron con Kotlin, JUnit, Mockito y Kotlin Coroutines Test bajo el patrón AAA. Evaluaron reglas de negocio como la prevención de placas duplicadas (Fleet Management), el rechazo de salidas con stock insuficiente (Inventory Management), el tratamiento de códigos inexistentes (Customer Tracking) y la disponibilidad de mecánicos según tareas activas (Staff Management), además de los estados de los ViewModels.
+
+La tarea `:app:testDebugUnitTest` ejecutó **109 pruebas locales** (incluyendo unitarias y de integración HTTP en JVM) con 0 fallidas y 0 omitidas.
+
+![Resultados de las pruebas locales de AutoService Mobile](../assets/images/chapter-6/mobile-unit-test-summary.png)
+
+*Figura 6.33. Ejecución de 109 pruebas locales de AutoService Mobile, con 0 fallidas y 0 omitidas.*
+
+---
+
+### 6.1.2. Core Integration Tests
+
+Las pruebas de integración verifican la comunicación entre controladores REST, repositorios, stores y servicios de aplicación en un entorno controlado.
+
+#### Backend RESTful API — Pruebas de integración HTTP
+
+Para estas verificaciones se utilizó ASP.NET Core `TestServer` procesando solicitudes HTTP en memoria, sustituyendo cuando corresponde la persistencia real con `Moq`. La ejecución filtrada por `IntegrationTests` registró **15 pruebas de integración aprobadas, 0 fallidas y 0 omitidas** (incluidas dentro de las 98 pruebas totales del Backend).
+
+| Bounded Context | Funcionalidades verificadas |
+|---|---|
+| IAM | Autenticación mediante solicitudes HTTP y devolución de los datos de acceso y JWT. |
+| Fleet Management | Operaciones de gestión de vehículos mediante la API REST. |
+| Workshop Operations | Registro y actualización de tareas, operaciones sobre órdenes de trabajo y consumo de inventario. |
+| Inventory Management | Recepción de materiales (`10` a `15` unidades) y restricción `403 Forbidden` para mecánicos. |
+| Public Tracking | Consulta de seguimiento mediante código público y respuesta `404 Not Found` ante códigos inexistentes. |
+
+![Ejecución de las pruebas de integración HTTP del Backend](../assets/images/chapter-6/chapter-6-backend-integration-tests.png)
+
+*Figura 6.34. Ejecución satisfactoria de 15 pruebas de integración HTTP del Backend de AutoService.*
+
+**Detalle por Bounded Context:**
+
+- **IAM (`AuthIntegrationTests`):**
+
+| Prueba de integración | Endpoint | Resultado esperado | Verificación principal |
+|---|---|---|---|
+| `SignIn_WithValidCredentials_ShouldReturnOkAndAuthenticationData` | `POST /api/v1/auth/sign-in` | `200 OK` | Retorno del correo, rol, identificador del taller y un JWT no vacío. |
+
+```csharp
+var response = await client.PostAsJsonAsync(
+    "/api/v1/auth/sign-in",
+    request
+);
+```
+
+```text
+HTTP Request -> AuthController -> AuthService -> Authentication & JWT -> HTTP 200 response
+```
+
+![Pruebas de integración y aceptación de la API IAM](../assets/images/chapter-6/chapter-6-api-integration-acceptance-tests-list.png)
+
+*Figura 6.35. Pruebas unitarias, de integración y de aceptación del módulo IAM ejecutadas satisfactoriamente.*
+
+- **Workshop Operations (`TaskApiIntegrationTests` y `WorkOrdersIntegrationTests`):**
+
+`TaskApiIntegrationTests` verifica la creación de tareas vía API (`HTTP 201`) y el consumo de existencias mediante el servicio de inventario al iniciar una tarea aprobada.
+
+![Evidencia de pruebas de integración de Task API](../assets/images/chapter-6/task-api-integration-test.png)
+
+*Figura 6.36. Evidencia de pruebas de integración exitosas de Task API.*
+
+- Publicación de tarea válida (`HTTP 201`, persistencia y confirmación de unidad de trabajo):
+
+![Prueba de integración 1a de TaskApiIntegrationTests](../assets/images/chapter-6/task-api-test-1a.png)
+
+*Figura 6.37. Prueba de integración 1a de TaskApiIntegrationTests.*
+
+![Prueba de integración 1b de TaskApiIntegrationTests](../assets/images/chapter-6/task-api-test-1b.png)
+
+*Figura 6.38. Prueba de integración 1b de TaskApiIntegrationTests.*
+
+![Prueba de integración 1c de TaskApiIntegrationTests](../assets/images/chapter-6/task-api-test-1c.png)
+
+*Figura 6.39. Prueba de integración 1c de TaskApiIntegrationTests.*
+
+- Inicio de tarea aprobada y consumo de inventario:
+
+![Prueba de integración 2a de TaskApiIntegrationTests](../assets/images/chapter-6/task-api-test-2a.png)
+
+*Figura 6.40. Prueba de integración 2a de TaskApiIntegrationTests.*
+
+![Prueba de integración 2b de TaskApiIntegrationTests](../assets/images/chapter-6/task-api-test-2b.png)
+
+*Figura 6.41. Prueba de integración 2b de TaskApiIntegrationTests.*
+
+![Prueba de integración 2c de TaskApiIntegrationTests](../assets/images/chapter-6/task-api-test-2c.png)
+
+*Figura 6.42. Prueba de integración 2c de TaskApiIntegrationTests.*
+
+![Prueba de integración 2d de TaskApiIntegrationTests](../assets/images/chapter-6/task-api-test-2d.png)
+
+*Figura 6.43. Prueba de integración 2d de TaskApiIntegrationTests.*
+
+Por su parte, `WorkOrdersIntegrationTests` (`AutoServiceAW.API.Tests/WorkshopOperations/Interfaces/REST/WorkOrdersIntegrationTests.cs`) ejecuta `CreateThenListWorkOrder_ShouldKeepAuthenticatedWorkshopBoundary`, comprobando las respuestas `201 Created` y `200 OK` al crear y listar órdenes asociadas al taller autenticado `WS-01` (evidencia mostrada en la Figura 6.28).
+
+- **Public Tracking (`TrackingIntegrationTests`):**
+
+Ubicada en `AutoServiceAW.API.Tests/PublicTracking/Interfaces/REST/TrackingIntegrationTests.cs`, valida el endpoint público de seguimiento con `TestServer` y mocks:
+
+| Prueba de Integración | Comportamiento verificado |
+|---|---|
+| `GetSummaryByTrackingCodeShouldReturnSafeOrderDataAndRejectIdOnlyTaskAccess` | Comprueba que un código válido retorne el resumen seguro (sin costos internos ni IDs internos), un código desconocido retorne `404 Not Found` y no se puedan consultar tareas solo con el identificador interno de la orden. |
+
+![Prueba de integración de Public Tracking parte 1](../assets/images/chapter-6/tracking-test-integration-1.1.png)
+
+*Figura 6.44. Prueba de integración de Public Tracking (parte 1).*
+
+![Prueba de integración de Public Tracking parte 2](../assets/images/chapter-6/tracking-test-integration-1.2.png)
+
+*Figura 6.45. Prueba de integración de Public Tracking (parte 2).*
+
+#### Frontend Web — Pruebas de integración
+
+Las pruebas de integración del Frontend Web revisan la colaboración entre componentes y stores de distintos dominios (relación entre vehículo, órdenes activas y tareas; interacción entre el espacio del mecánico y las tareas; y uso de precios de inventario en cálculos). La ejecución local con Vitest registró **5 pruebas de integración aprobadas** utilizando datos controlados y respuestas simuladas.
+
+#### Native Mobile Android — Pruebas de integración HTTP
+
+Para las pruebas de integración HTTP de la aplicación móvil se utilizaron Retrofit, Gson y `MockWebServer`, ejecutando los repositorios reales contra respuestas HTTP simuladas (estas **12 pruebas** forman parte del total de 109 pruebas locales JVM).
 
 | Bounded Context | Pruebas | Comportamientos verificados |
 |---|---:|---|
 | Fleet Management | 3 | Consulta de vehículos, normalización de datos durante el registro y propagación de errores del servidor. |
 | Inventory Management | 3 | Consulta del catálogo, registro de recepciones de materiales y manejo de respuestas HTTP de error. |
-| Customer Tracking | 3 | Consulta completa de órdenes, tratamiento de códigos inexistentes y recuperación ante fallas de servicios complementarios. |
+| Customer Tracking | 3 | Consulta completa de órdenes, tratamiento de códigos inexistentes y recuperación ante fallas complementarias. |
 | Staff Management | 3 | Consulta de tareas y disponibilidad de mecánicos, identificación de capacidad máxima y registro de mecánicos. |
 | **Total** | **12** | **Pruebas de integración HTTP con API simulada.** |
 
-**Fleet Management**
-
 ![Resultados de integración HTTP de Fleet Management en Mobile](../assets/images/chapter-6/mobile-fleet-integration.png)
 
-*Figura 6.42. Ejecución satisfactoria de tres pruebas de integración HTTP de Fleet Management.*
-
-**Inventory Management**
+*Figura 6.46. Ejecución satisfactoria de tres pruebas de integración HTTP de Fleet Management.*
 
 ![Resultados de integración HTTP de Inventory Management en Mobile](../assets/images/chapter-6/mobile-inventory-integration.png)
 
-*Figura 6.43. Ejecución satisfactoria de tres pruebas de integración HTTP de Inventory Management.*
-
-**Customer Tracking**
+*Figura 6.47. Ejecución satisfactoria de tres pruebas de integración HTTP de Inventory Management.*
 
 ![Resultados de integración HTTP de Customer Tracking en Mobile](../assets/images/chapter-6/mobile-tracking-integration.png)
 
-*Figura 6.44. Ejecución satisfactoria de tres pruebas de integración HTTP de Customer Tracking.*
-
-**Staff Management**
+*Figura 6.48. Ejecución satisfactoria de tres pruebas de integración HTTP de Customer Tracking.*
 
 ![Resultados de integración HTTP de Staff Management en Mobile](../assets/images/chapter-6/mobile-staff-integration.png)
 
-*Figura 6.45. Ejecución satisfactoria de tres pruebas de integración HTTP de Staff Management.*
+*Figura 6.49. Ejecución satisfactoria de tres pruebas de integración HTTP de Staff Management.*
 
-Las doce pruebas finalizaron satisfactoriamente. Estas verificaciones forman parte de las 109 pruebas locales y permiten comprobar la integración del código Android con las interfaces HTTP simuladas.
-
-
-#### Frontend Web — Pruebas de integración
-
-Las pruebas de integración del Frontend Web revisan la colaboración entre componentes de distintos dominios. Por ejemplo, se comprueba la relación entre un vehículo, sus órdenes activas y las tareas asociadas; también se evalúan la interacción entre el espacio del mecánico y las tareas, y el uso de precios de inventario en el cálculo de costos.
-
-La ejecución local registró **5 pruebas de integración aprobadas**. Estas verificaciones utilizan datos controlados y, según el caso, servicios o respuestas simuladas; no representan por sí mismas una prueba contra el Backend desplegado.
+---
 
 ### 6.1.3. Core Behavior-Driven Development
 
-Behavior-Driven Development (BDD) fue utilizado para representar los requisitos de autenticación desde la perspectiva del usuario mediante escenarios escritos en lenguaje Gherkin.
+El enfoque Behavior-Driven Development (BDD) describe comportamientos esperados desde la perspectiva del usuario mediante escenarios en lenguaje Gherkin (`Given-When-Then`).
 
-La especificación BDD se encuentra ubicada en:
+#### Backend RESTful API — Escenarios BDD automatizados (Reqnroll + MSTest)
 
-```text
-AutoServiceAW.API.Tests/IAM/BDD/Features/Authentication.feature
-```
+Los escenarios del Backend se implementaron en archivos `.feature` junto con sus clases de *Step Definitions* utilizando **Reqnroll** y **MSTest** dentro de `AutoServiceAW.API.Tests`. Se automatizaron **9 escenarios BDD aprobados, 0 fallidos y 0 omitidos** (incluidos en el total de 98 pruebas del Backend):
 
-La feature describe el comportamiento esperado para la autenticación y el acceso según roles:
+| Bounded Context | Escenarios BDD | Funcionalidades verificadas |
+|---|---:|---|
+| Workshop Operations | 4 | Registro y actualización de tareas, avance de órdenes y validación de tareas no aprobadas. |
+| Fleet Management | 3 | Registro, actualización y consulta de vehículos. |
+| IAM | 2 | Inicio de sesión con credenciales válidas e inválidas. |
+| **Total** | **9** | **Escenarios automatizados mediante Reqnroll.** |
+
+![Estructura BDD de Fleet Management e IAM](../assets/images/chapter-6/chapter-6-backend-bdd-structure-fleet-iam.png)
+
+*Figura 6.50. Organización de los archivos Gherkin y Step Definitions de Fleet Management e IAM.*
+
+![Estructura BDD de Workshop Operations](../assets/images/chapter-6/chapter-6-backend-bdd-structure-workshop.png)
+
+*Figura 6.51. Organización de los archivos Gherkin y Step Definitions de Workshop Operations.*
+
+![Resultados de los escenarios BDD automatizados](../assets/images/chapter-6/chapter-6-backend-bdd-results.png)
+
+*Figura 6.52. Ejecución satisfactoria de los nueve escenarios BDD automatizados del Backend de AutoService.*
+
+**Escenarios Gherkin documentados en el Backend:**
+
+- **IAM (`AutoServiceAW.API.Tests/IAM/BDD/Features/Authentication.feature`):**
+
+| Scenario | Propósito |
+|---|---|
+| `Administrator signs in with valid credentials` | Validar la autenticación satisfactoria de un administrador, su rol, la generación del JWT y su acceso al área administrativa. |
+| `User signs in with invalid credentials` | Validar el rechazo de credenciales incorrectas y comprobar que no se genere un JWT. |
 
 ```gherkin
 Feature: Authentication and role-based access
@@ -628,73 +482,42 @@ Feature: Authentication and role-based access
   As an AutoService user
   I want to authenticate with my registered credentials
   So that I can access the application according to my assigned role
+
+  Scenario: Administrator signs in with valid credentials
+    Given an administrator with email "admin@autoservice.com" is registered
+    And the administrator has password "SecurePassword123"
+    When the administrator signs in with valid credentials
+    Then the authentication request should be successful
+    And the response should contain the role "admin"
+    And the response should contain a JWT access token
+    And the administrator should have access to the administration area
+
+  Scenario: User signs in with invalid credentials
+    Given a user with email "admin@autoservice.com" is registered
+    When the user signs in with an incorrect password
+    Then the authentication request should be rejected
+    And the response should not contain a JWT access token
 ```
 
-Actualmente se han definido dos escenarios.
+- **Workshop Operations (`WorkshopOperations.feature` y `WorkOrderTaskLifecycle.feature`):**
 
-| Scenario | Propósito |
-|---|---|
-| `Administrator signs in with valid credentials` | Validar la autenticación satisfactoria de un administrador, su rol, la generación del JWT y su acceso al área administrativa |
-| `User signs in with invalid credentials` | Validar el rechazo de credenciales incorrectas y comprobar que no se genere un JWT |
-
-El escenario positivo de autenticación se encuentra especificado de la siguiente manera:
-
-```gherkin
-Scenario: Administrator signs in with valid credentials
-  Given an administrator with email "admin@autoservice.com" is registered
-  And the administrator has password "SecurePassword123"
-  When the administrator signs in with valid credentials
-  Then the authentication request should be successful
-  And the response should contain the role "admin"
-  And the response should contain a JWT access token
-  And the administrator should have access to the administration area
-```
-
-Por otro lado, el escenario negativo verifica el comportamiento esperado cuando el usuario proporciona una contraseña incorrecta:
-
-```gherkin
-Scenario: User signs in with invalid credentials
-  Given a user with email "admin@autoservice.com" is registered
-  When the user signs in with an incorrect password
-  Then the authentication request should be rejected
-  And the response should not contain a JWT access token
-```
-
-Estos escenarios representan los comportamientos esperados de autenticación y control de acceso utilizados posteriormente por las aplicaciones Web y Native Mobile de AutoService.
-
-
-Los dos escenarios de IAM se documentaron inicialmente como especificaciones Gherkin. Posteriormente, se incorporó su automatización mediante Reqnroll y MSTest, utilizando Step Definitions para ejecutar los pasos `Given`, `When` y `Then`.
-
-De acuerdo con las evidencias posteriores de este apartado, ambos escenarios forman parte de los nueve escenarios BDD automatizados del Backend. Por tanto, ya no corresponde describirlos como especificaciones pendientes de automatización.
-
-Estos escenarios están incluidos en los resultados generales de la suite Backend y no deben contabilizarse como pruebas adicionales.
-
-
-Para el modulo de Workshop Operations se tiene la siguiente ruta donde está el archivo .feature que le corresponse
-
-```text
-AutoServiceAW.API.Tests/WorkshopOperations/BDD/Features/WorkshopOperations.feature
-```
+En `AutoServiceAW.API.Tests/WorkshopOperations/BDD/Features/WorkshopOperations.feature`:
 
 ```gherkin
 Scenario: Register a maintenance task for an active work order
-    Given an active work order exists
-    When an administrator registers a task with its description, mechanic, status, and estimated time
-    Then the task is associated with the work order
-    And the task is saved with its assigned mechanic and estimated time
-```
+  Given an active work order exists
+  When an administrator registers a task with its description, mechanic, status, and estimated time
+  Then the task is associated with the work order
+  And the task is saved with its assigned mechanic and estimated time
 
-```gherkin
 Scenario: Update a task's status and estimated time
-    Given a maintenance task belongs to an active work order
-    When an administrator or mechanic updates the task status and estimated time
-    Then the task reflects the new status and estimated time
-    And the task remains associated with the same work order
+  Given a maintenance task belongs to an active work order
+  When an administrator or mechanic updates the task status and estimated time
+  Then the task reflects the new status and estimated time
+  And the task remains associated with the same work order
 ```
 
-#### Work Orders & Tasks — Lifecycle Specification
-
-El archivo `AutoServiceAW.API.Tests/WorkshopOperations/BDD/Features/WorkOrderTaskLifecycle.feature` especifica dos escenarios del ciclo de vida de órdenes y tareas:
+Y en `AutoServiceAW.API.Tests/WorkshopOperations/BDD/Features/WorkOrderTaskLifecycle.feature`:
 
 ```gherkin
 Feature: Work order and task lifecycle
@@ -718,135 +541,42 @@ Feature: Work order and task lifecycle
     And no inventory material should be consumed
 ```
 
+#### Frontend Web — Escenarios BDD y especificaciones Gherkin
 
-Estos escenarios especifican los comportamientos esperados durante el ciclo de vida de las órdenes de trabajo y sus tareas asociadas. La documentación posterior registra cuatro escenarios BDD automatizados de Workshop Operations mediante Reqnroll y MSTest, incluyendo la actualización del progreso y la restricción sobre tareas no aprobadas.
+Los escenarios BDD automatizados del Frontend Web se ejecutan mediante Vitest, registrando **12 pruebas aprobadas** (incluidas en el total de 97 pruebas de Vitest) sobre flujos como el registro de tareas de mantenimiento, la consulta de progreso de una orden y la validación previa a la entrega.
 
-Su ejecución se presenta dentro de las evidencias consolidadas del Backend, por lo que no deben describirse como escenarios pendientes de automatización ni contabilizarse por separado.
+Adicionalmente, se conserva como especificación Gherkin de referencia el archivo `tests/bdd/features/customer-tracking.feature` para **Public Tracking** (no contabilizado dentro de los 9 escenarios automatizados con Reqnroll del Backend):
 
-
-####  Public Tracking — Behavior-Driven Development
-
-La especificación BDD del módulo de seguimiento público se encuentra en:
-
-```text
-tests/bdd/features/customer-tracking.feature
-```
-
-La feature describe el comportamiento esperado cuando un cliente consulta una orden mediante su código público de seguimiento:
+| Escenario | Propósito |
+|---|---|
+| `Customer views the public tracking summary for a valid code` | Especificar que un código válido muestre el estado, progreso calculado por el backend, fecha estimada, historial, detalles de tareas y desglose de costos, sin acciones de pago ni datos de otras órdenes. |
+| `Customer receives clear feedback for an unknown code` | Especificar que un código inexistente genere un mensaje claro y no muestre datos de ninguna orden. |
 
 ```gherkin
 Feature: Customer tracks a work order using its public tracking code
   As a customer
   I want to search for my service using its tracking code
   So that I can see its progress without seeing another customer's order
+
+  Scenario: Customer views the public tracking summary for a valid code
+    Given the customer opens the public tracking page
+    When the customer submits a valid tracking code
+    Then the associated order status and backend-calculated service progress are displayed
+    And the estimated delivery date and service history are displayed
+    And the task details and customer-facing cost breakdown are displayed
+    And no payment action or payment receipt is offered
+    And details from unrelated orders are not displayed
+
+  Scenario: Customer receives clear feedback for an unknown code
+    Given the customer opens the public tracking page
+    When the customer submits a code that does not exist
+    Then the page displays the tracking code not found message
+    And no order details are displayed
 ```
 
-Se establece dos escenarios:
+#### Native Mobile Android — Escenarios BDD
 
-| Escenario | Propósito |
-| --- | --- |
-| `Customer views the public tracking summary for a valid code` | Especificar que un código válido muestre el estado, el progreso calculado por el backend, la fecha estimada, el historial, los detalles de las tareas y el desglose de costos para el cliente. También contempla que no se ofrezcan acciones de pago ni se muestren datos de otras órdenes. |
-| `Customer receives clear feedback for an unknown code`| Especificar que un código inexistente genere un mensaje claro y que no se muestren datos de una orden. |
-
-El escenario positivo de consulta se encuentra especificado de la siguiente manera:
-
-```gherkin
-Scenario: Customer views the public tracking summary for a valid code
-  Given the customer opens the public tracking page
-  When the customer submits a valid tracking code
-  Then the associated order status and backend-calculated service progress are displayed
-  And the estimated delivery date and service history are displayed
-  And the task details and customer-facing cost breakdown are displayed
-  And no payment action or payment receipt is offered
-  And details from unrelated orders are not displayed
-```
-
-Por otro lado, el escenario negativo verifica el comportamiento cuando el cliente ingresa un código que no corresponde a una orden:
-
-```gherkin
-Scenario: Customer receives clear feedback for an unknown code
-  Given the customer opens the public tracking page
-  When the customer submits a code that does not exist
-  Then the page displays the tracking code not found message
-  And no order details are displayed
-```
-
-Estos escenarios describen cómo el cliente consulta el avance de su servicio mediante el código público de seguimiento y cómo responde la aplicación cuando dicho código no existe.
-
-La especificación Gherkin de Public Tracking se mantiene documentada como referencia del comportamiento esperado. No se incluye dentro de los nueve escenarios automatizados con Reqnroll del Backend, cuya distribución corresponde a IAM, Fleet Management y Workshop Operations.
-
-Las verificaciones automatizadas específicas de Public Tracking se describen en los apartados de pruebas unitarias, integración y sistema, según corresponda.
-
-**Resultados adicionales de Backend y Mobile**
-
-
-**Backend**
-
-Para verificar los principales comportamientos del negocio de AutoService se utilizó el enfoque Behavior-Driven Development (BDD), que permite describir las funcionalidades del sistema mediante escenarios escritos en lenguaje Gherkin.
-
-Los escenarios fueron implementados utilizando Reqnroll, integrado con MSTest, permitiendo automatizar su ejecución dentro del proyecto `AutoServiceAW.API.Tests`.
-
-Se desarrollaron **9 escenarios BDD automatizados**, distribuidos entre tres Bounded Contexts: Workshop Operations, Fleet Management e IAM.
-
-| Bounded Context | Escenarios BDD | Funcionalidades verificadas |
-|---|---:|---|
-| Workshop Operations | 4 | Registro y actualización de tareas, avance de órdenes de trabajo y validación de tareas no aprobadas. |
-| Fleet Management | 3 | Registro, actualización y consulta de vehículos. |
-| IAM | 2 | Inicio de sesión con credenciales válidas e inválidas. |
-| **Total** | **9** | **Escenarios automatizados mediante Reqnroll.** |
-
-Los escenarios fueron organizados mediante archivos `.feature` y sus correspondientes clases de Step Definitions, donde se implementaron los pasos `Given`, `When` y `Then`.
-
-**Workshop Operations**
-
-En este Bounded Context se implementaron cuatro escenarios relacionados con la gestión de tareas de mantenimiento y el ciclo de vida de las órdenes de trabajo.
-
-Los escenarios verifican el registro de tareas, la actualización de su estado y tiempo estimado, el avance de una orden cuando se completa una tarea aprobada y la restricción que impide iniciar tareas sin aprobación.
-
-**Fleet Management**
-
-Se implementaron tres escenarios para verificar las principales operaciones de gestión de vehículos.
-
-Estos escenarios comprueban el registro de un vehículo asociado a un cliente, la actualización de su información operativa y técnica, y la consulta de vehículos mediante su identificador.
-
-**IAM**
-
-En IAM se implementaron dos escenarios relacionados con el inicio de sesión y la validación de credenciales.
-
-El primero verifica que un administrador pueda iniciar sesión correctamente y obtener un token JWT con su rol correspondiente. El segundo comprueba que una contraseña incorrecta sea rechazada y que no se entregue un token de acceso.
-
-
-**Estructura de los escenarios BDD**
-
-Los archivos Gherkin y sus implementaciones se encuentran organizados dentro de las carpetas BDD de cada Bounded Context.
-
-![Estructura BDD de Fleet Management e IAM](../assets/images/chapter-6/chapter-6-backend-bdd-structure-fleet-iam.png)
-
-*Figura 6.46. Organización de los archivos Gherkin y Step Definitions de Fleet Management e IAM.*
-
-![Estructura BDD de Workshop Operations](../assets/images/chapter-6/chapter-6-backend-bdd-structure-workshop.png)
-
-*Figura 6.47. Organización de los archivos Gherkin y Step Definitions de Workshop Operations.*
-
-**Resultados de ejecución**
-
-Los nueve escenarios fueron ejecutados mediante MSTest y Reqnroll, obteniendo resultados satisfactorios en todos los casos.
-
-![Resultados de los escenarios BDD automatizados](../assets/images/chapter-6/chapter-6-backend-bdd-results.png)
-
-*Figura 6.48. Ejecución satisfactoria de los nueve escenarios BDD automatizados del Backend de AutoService.*
-
-La ejecución registró **9 escenarios aprobados, 0 fallidos y 0 omitidos**.
-
-Los nueve escenarios BDD automatizados forman parte de la suite general del Backend, cuya ejecución más reciente documentada registra 98 pruebas aprobadas y 0 fallidas. Estos escenarios verifican comportamientos funcionales de IAM, Fleet Management y Workshop Operations mediante Reqnroll y MSTest, utilizando dependencias simuladas cuando corresponde.
-
-**Mobile — AutoService Android**
-
-En la aplicación móvil se organizaron escenarios de comportamiento mediante archivos `.feature`, redactados con la estructura Given, When y Then. La ejecución automatizada se realizó utilizando JUnit y clases Steps desarrolladas en Kotlin, que invocan los componentes reales de la aplicación con dependencias simuladas.
-
-A diferencia del Backend, donde se utilizó Reqnroll, los archivos Gherkin de Mobile cumplen una función descriptiva y no son interpretados directamente por un motor BDD.
-
-Los escenarios automatizados se distribuyeron de la siguiente manera:
+En la aplicación móvil, los archivos `.feature` documentan los escenarios y su ejecución automatizada se realiza mediante JUnit y clases `Steps` en Kotlin dentro de las pruebas instrumentadas en emulador (`:app:connectedDebugAndroidTest`). Se aprobaron **14 escenarios BDD** (más una prueba instrumentada de ejemplo, sumando las 15 pruebas instrumentadas aprobadas):
 
 | Bounded Context | Escenarios | Funcionalidades verificadas |
 |---|---:|---|
@@ -858,232 +588,85 @@ Los escenarios automatizados se distribuyeron de la siguiente manera:
 | Workshop | 3 | Escenarios de operaciones del taller desarrollados para el módulo Workshop. |
 | **Total** | **14** | **Escenarios de comportamiento automatizados.** |
 
-Los escenarios se ejecutaron como pruebas instrumentadas en un emulador Android mediante la tarea `:app:connectedDebugAndroidTest`.
-
 ![Resultados de los escenarios BDD de AutoService Mobile](../assets/images/chapter-6/mobile-bdd-scenarios.png)
 
-*Figura 6.49. Ejecución satisfactoria de los escenarios BDD automatizados de AutoService Mobile.*
+*Figura 6.53. Ejecución satisfactoria de los escenarios BDD automatizados de AutoService Mobile.*
 
-El reporte general registró **15 pruebas instrumentadas aprobadas, 0 fallidas y 0 omitidas**. De estas, 14 corresponden a los escenarios BDD y una a la prueba instrumentada de ejemplo incluida en el proyecto.
-
-Estas verificaciones complementan las pruebas locales y permiten comprobar los comportamientos seleccionados en el entorno de ejecución Android. No constituyen pruebas de navegación de interfaz de usuario de extremo a extremo.
-
-
-#### Frontend Web — Escenarios BDD
-
-Los escenarios BDD del Frontend Web expresan comportamientos esperados en archivos `.feature` y los ejecutan con definiciones de pasos mediante Vitest. En Workshop Operations se incluyen, entre otros, el registro de una tarea de mantenimiento, la consulta del progreso de una orden y la validación de una reparación antes de la entrega.
-
-La ejecución local de la suite BDD registró **12 pruebas aprobadas**. Estos escenarios complementan las verificaciones unitarias y de integración; sus resultados no deben sumarse nuevamente al total de 97 pruebas web informado en el resumen.
+---
 
 ### 6.1.4. Core System Tests
 
-Las pruebas de sistema y aceptación incluyen flujos de autenticación y autorización de la RESTful API, así como recorridos de la aplicación web verificados mediante Selenium.
+Las pruebas de sistema y aceptación validan recorridos completos de negocio: en el Backend mediante flujos HTTP compuestos con `TestServer` y en el Frontend Web mediante recorridos de interfaz en navegador con Selenium.
 
-Se implementaron dos Acceptance Tests que ejecutan flujos compuestos por múltiples pasos utilizando ASP.NET Core `TestServer`, autenticación JWT, middleware de autorización, REST controllers y el servicio de aplicación correspondiente al módulo IAM.
+#### Backend RESTful API — Pruebas de aceptación de la API
 
-Las dependencias asociadas a repositorios y persistencia son controladas mediante mocks, lo que permite validar de manera determinística el comportamiento de autenticación y autorización.
-
-Las pruebas implementadas se resumen a continuación.
-
-| Acceptance Test | Flujo validado | Resultado esperado |
-|---|---|---|
-| `RegisterWorkshop_Login_AndAccessAdminEndpoint_ShouldSucceed` | Registro de taller → Inicio de sesión → Obtención de JWT → Acceso a endpoint de administrador | `201 Created` → `200 OK` → JWT generado → `201 Created` |
-| `Mechanic_WithValidToken_ShouldNotAccessAdminSignUpEndpoint` | Inicio de sesión de mecánico → Obtención de JWT → Intento de acceso a operación exclusiva de administrador | `200 OK` → JWT generado → `403 Forbidden` |
-
-La primera prueba de aceptación valida el recorrido satisfactorio correspondiente al administrador del taller.
-
-Inicialmente se ejecuta:
-
-```text
-POST /api/v1/auth/register-workshop
-```
-
-y se verifica que la operación de registro retorne `201 Created`, genere una cuenta con rol `admin` y asocie al administrador con el identificador correspondiente al taller creado.
-
-Posteriormente, el administrador realiza el inicio de sesión mediante:
-
-```text
-POST /api/v1/auth/sign-in
-```
-
-La respuesta debe retornar `200 OK`, el rol `admin`, el `workshopId` correspondiente y un JWT válido.
-
-El token obtenido es utilizado posteriormente como Bearer Token para acceder al endpoint encargado de crear usuarios desde una cuenta administrativa.
-
-Durante esta operación, la prueba envía intencionalmente un identificador de taller inválido (`WS-INVALID`) dentro del request y verifica que dicho valor sea ignorado. El mecánico creado debe utilizar el identificador del taller perteneciente al administrador autenticado, obtenido desde el contexto proporcionado por el JWT.
-
-Este comportamiento permite verificar una medida de aislamiento entre tenants, ya que el cliente no puede asignar arbitrariamente un usuario a otro taller mediante el contenido del request.
-
-La segunda prueba de aceptación evalúa las restricciones de autorización aplicadas al rol `mechanic`.
-
-El mecánico realiza correctamente el inicio de sesión y obtiene un JWT válido. Sin embargo, cuando dicho token es utilizado para acceder al endpoint exclusivo de administradores encargado de crear nuevos usuarios, la aplicación debe responder con:
-
-```text
-403 Forbidden
-```
-
-La prueba también verifica que el método `AddAsync()` del repositorio no sea ejecutado después del rechazo de autorización. De esta manera se comprueba que una solicitud prohibida no genere efectos secundarios sobre la persistencia.
-
-Para los módulos de Workshop Operations y Mechanic se utilizaron Selenium y Vitest para automatizar recorridos en el navegador.
-
-**Instalar dependencias de Selenium**
-![](/markdown/assets/images/chapter-6/selenium-dependencies.png)
-
-*Figura 6.50 instalacion de dependencias de Selenium*
-
-**Instalar configuraciones de web driver**
-![](/markdown/assets/images/chapter-6/web-driver.png)
-
-*Figura 6.51 instalar config web driver*
-
-**Instalar Vitest**
-![](/markdown/assets/images/chapter-6/vitest.png)
-
-*Figura 6.52 instalar vitest*
-
-En Workshop Operations se verificaron el inicio de sesión del administrador, el acceso al listado de órdenes y la interacción con el formulario de creación. En Mechanic se evaluaron el ingreso al panel del mecánico y el recorrido hacia el detalle de una orden para proponer una tarea.
-
-La captura registra una ejecución anterior en la que se aprobaron cinco pruebas: tres de Workshop Operations y dos de Mechanic. Este resultado corresponde a los casos mostrados en la evidencia y no representa una ejecución de todos los archivos E2E existentes en la versión actual.
-
-**Captura de la prueba realizada para estos dos contextos**
-![](/markdown/assets/images/chapter-6/workshop-mechanic-selenium.png)
-*Figura 6.53 prueba de uso de selenium para workshop y mechanic*
-
-#### Work Orders & Tasks — API Acceptance Test
-
-La clase `WorkOrderTaskFlowAcceptanceTests` incorpora la prueba `CreateOrder_AssignAndCompleteTask_ShouldExposeFullProgress`, que ejecuta el siguiente recorrido mediante solicitudes HTTP:
-
-1. Crear una orden con el problema reportado por el cliente.
-2. Crear una tarea aprobada y asignarla a un mecánico.
-3. Actualizar la tarea a `IN_PROGRESS`.
-4. Actualizar la tarea a `COMPLETED`.
-5. Consultar las tareas asociadas a la orden.
-
-La prueba utiliza ASP.NET Core `TestServer`, controllers y servicios de aplicación reales, autenticación de prueba y repositorios sustituidos mediante Moq. Comprueba los códigos HTTP esperados, el mecánico asignado y el estado final de la tarea.
-
-A partir de la respuesta de consulta, la propia prueba calcula el porcentaje de tareas completadas y verifica un resultado del 100 % para el caso preparado.
-
-Su alcance corresponde a una prueba de aceptación del flujo de la API con persistencia simulada. No ejecuta la interfaz Web o Mobile ni comprueba visualmente el progreso mostrado al usuario.
-
-**Archivo:** `AutoServiceAW.API.Tests/WorkshopOperations/Acceptance/WorkOrderTaskFlowAcceptanceTests.cs`.
-
-![Resultados de las pruebas de Work Orders y Tasks](../assets/images/chapter-6/work-orders-tasks-tests-passed.png)
-
-*Evidencia de ejecución: CreateOrder_AssignAndCompleteTask_ShouldExposeFullProgress aparece con resultado Success.*
-
-#### Public Tracking — System Tests with Selenium
-
-Para el módulo de seguimiento público se implementaron dos pruebas de sistema con Selenium y TestNG. Estas pruebas recorren la página `/tracking` en un navegador y verifican la respuesta de la interfaz ante un código de seguimiento válido y otro inexistente.
-
-**Prueba: `customerCanViewProgressForTheirTrackingCode`**
-
-Esta prueba ingresa un código de seguimiento válido y verifica que se muestren el estado de la orden, el progreso calculado por el backend, la fecha estimada, el historial, las tareas y el desglose de costos. También comprueba que no se ofrezcan acciones de pago ni se muestre el formulario de búsqueda junto con el resumen.
-
-Es relevante para el negocio porque permite comprobar que el cliente pueda consultar el avance y los detalles de su servicio desde la aplicación web.
-
-![](/markdown/assets/images/chapter-6/tracking-sysyem-test-1.png)
-
-*Figura 6.54. Prueba Selenium para consultar una orden con un código válido.*
-
-**Prueba: `customerReceivesNotFoundMessageForUnknownTrackingCode`**
-
-Esta prueba ingresa un código que no corresponde a una orden y verifica que aparezca el mensaje de no encontrado, que el formulario de búsqueda permanezca disponible y que no se muestren los detalles de una orden.
-
-Es relevante para el negocio porque entrega una respuesta clara cuando el cliente ingresa un código incorrecto y evita mostrar información de una orden no encontrada.
-
-![](/markdown/assets/images/chapter-6/tracking-sysyem-test-2.png)
-
-*Figura 6.55. Prueba Selenium para un código de seguimiento inexistente.*
-
-**Archivo:** `tests/system/src/test/java/system/CustomerTrackingSystemTest.java`
-
-
-
-#### Consolidación de pruebas de sistema y aceptación
-
-La verificación de AutoService incluye pruebas de aceptación de la API y pruebas de sistema orientadas a comprobar los principales flujos funcionales de la aplicación.
-
-En el Backend se implementaron pruebas de aceptación utilizando ASP.NET Core `TestServer`, MSTest y dependencias simuladas mediante Moq. Estas pruebas permiten validar recorridos funcionales que involucran solicitudes HTTP, autenticación, autorización y servicios de aplicación.
-
-La documentación registra cinco pruebas de aceptación automatizadas, distribuidas de la siguiente manera:
+Se implementaron **5 pruebas de aceptación automatizadas** (0 fallidas, 0 omitidas; incluidas en el total de 98 pruebas del Backend), distribuidas entre tres Bounded Contexts:
 
 | Bounded Context | Pruebas de aceptación | Funcionalidades verificadas |
 |---|---:|---|
-| IAM | 2 | Registro de talleres, autenticación JWT y restricciones de acceso según roles. |
-| Fleet Management | 2 | Flujos funcionales relacionados con la gestión de vehículos. |
-| Workshop Operations | 1 | Creación de órdenes, asignación de tareas y actualización de su estado. |
-| **Total** | **5** | **Pruebas de aceptación automatizadas documentadas.** |
-
-Estas cinco pruebas forman parte de la suite general del Backend y no constituyen un conjunto adicional que deba sumarse al total de pruebas automatizadas.
-
-Por otro lado, las pruebas de sistema del Frontend Web utilizan herramientas de automatización como Selenium para comprobar la navegación y la respuesta de la interfaz en escenarios seleccionados de Workshop Operations, Mechanic y Public Tracking.
-
-Las pruebas ejecutadas mediante Selenium deben distinguirse de las pruebas de aceptación de la API: las primeras interactúan con la interfaz Web, mientras que las segundas verifican flujos HTTP del Backend mediante un entorno controlado.
-
-**Interpretación de los resultados**
-
-La ejecución general más reciente documentada para el Backend registra 98 pruebas aprobadas y 0 fallidas. Este resultado comprende diferentes niveles de verificación y no debe confundirse con los subtotales presentados en las secciones anteriores.
-
-Asimismo, la documentación registra nueve escenarios BDD automatizados mediante Reqnroll y MSTest, incluidos dentro de la suite del Backend.
-
-Las especificaciones Gherkin de Public Tracking se presentan como documentación del comportamiento esperado, sin atribuirles resultados automatizados adicionales que no estén respaldados por las evidencias.
-
-Las pruebas de aceptación que utilizan dependencias simuladas no constituyen por sí solas una validación completa del sistema desplegado con persistencia real en MySQL.
-
-
-**Resultados adicionales de Backend**
-
-
-**Backend**
-
-Para complementar las pruebas unitarias y de integración, se implementaron pruebas de aceptación orientadas a verificar flujos funcionales de AutoService.
-
-Estas pruebas permiten comprobar el comportamiento de diferentes componentes del backend durante la ejecución de operaciones relacionadas con el registro de usuarios, la autenticación, la gestión de vehículos y las tareas de mantenimiento.
-
-Se ejecutaron **5 pruebas de aceptación automatizadas**, distribuidas entre IAM, Fleet Management y Workshop Operations.
-
-| Bounded Context | Pruebas de aceptación | Funcionalidades verificadas |
-|---|---:|---|
-| IAM | 2 | Registro de taller, autenticación mediante JWT y restricciones de acceso según el rol del usuario. |
-| Fleet Management | 2 | Operaciones funcionales relacionadas con el registro y la gestión de vehículos. |
-| Workshop Operations | 1 | Flujo de tareas de mantenimiento asociado a órdenes de trabajo. |
-| **Total** | **5** | **Pruebas de aceptación automatizadas.** |
-
-**Pruebas de aceptación de IAM**
-
-En IAM se verificaron dos flujos relacionados con la autenticación y autorización de usuarios.
-
-El primero comprueba el registro de un taller, el inicio de sesión de su administrador y el acceso a una operación protegida mediante un token JWT.
-
-El segundo verifica que un usuario con rol de mecánico, aunque cuente con un token de autenticación válido, no pueda acceder a una operación reservada para administradores. En este caso, el sistema debe responder con el código HTTP `403 Forbidden`.
-
-**Pruebas de aceptación de Fleet Management**
-
-Las pruebas de aceptación de Fleet Management se enfocaron en verificar operaciones relacionadas con la administración de vehículos, utilizando solicitudes HTTP y comprobando las respuestas del sistema.
-
-**Pruebas de aceptación de Workshop Operations**
-
-En Workshop Operations se verificó un flujo funcional relacionado con la gestión de tareas de mantenimiento y su asociación con las órdenes de trabajo.
-
-**Resultados de ejecución**
-
-Las cinco pruebas fueron ejecutadas mediante MSTest, utilizando los componentes correspondientes del backend y dependencias simuladas cuando fue necesario.
+| IAM | 2 | Registro de taller, autenticación JWT y restricciones de acceso según rol (`403 Forbidden`). |
+| Fleet Management | 2 | Flujos funcionales de registro y gestión de vehículos mediante solicitudes HTTP. |
+| Workshop Operations | 1 | Creación de orden, asignación de tarea y avance al 100 % al completarla. |
+| **Total** | **5** | **Pruebas de aceptación automatizadas del Backend.** |
 
 ![Resultados de las pruebas de aceptación del Backend](../assets/images/chapter-6/chapter-6-backend-acceptance-tests.png)
 
-*Figura 6.56. Ejecución satisfactoria de cinco pruebas de aceptación del Backend de AutoService.*
+*Figura 6.54. Ejecución satisfactoria de cinco pruebas de aceptación del Backend de AutoService.*
 
-La ejecución obtuvo **5 pruebas aprobadas, 0 fallidas y 0 omitidas**.
+**Detalle de flujos validados:**
 
+- **IAM:**
 
-Las cinco pruebas de aceptación forman parte de la suite general del Backend, cuya ejecución más reciente documentada registra 98 pruebas aprobadas y 0 fallidas. Debido al uso de dependencias simuladas, estos resultados verifican los flujos funcionales seleccionados, pero no representan una validación completa del sistema desplegado con una base de datos MySQL real.
+| Acceptance Test | Flujo validado | Resultado esperado |
+|---|---|---|
+| `RegisterWorkshop_Login_AndAccessAdminEndpoint_ShouldSucceed` | Registro de taller (`POST /api/v1/auth/register-workshop`) → Inicio de sesión (`POST /api/v1/auth/sign-in`) → JWT → Creación de usuario ignorando `WS-INVALID` en favor del `workshopId` del JWT | `201 Created` → `200 OK` → JWT generado → `201 Created` |
+| `Mechanic_WithValidToken_ShouldNotAccessAdminSignUpEndpoint` | Inicio de sesión de mecánico → Obtención de JWT → Intento de acceso a operación exclusiva de administrador (sin ejecutar `AddAsync()`) | `200 OK` → JWT generado → `403 Forbidden` |
 
+- **Workshop Operations (`AutoServiceAW.API.Tests/WorkshopOperations/Acceptance/WorkOrderTaskFlowAcceptanceTests.cs`):**
 
-Las pruebas de interfaz de usuario y navegación del Frontend Web se documentan en este mismo apartado, incluyendo las verificaciones realizadas con Selenium para Workshop Operations, Mechanic y Public Tracking.
+La prueba `CreateOrder_AssignAndCompleteTask_ShouldExposeFullProgress` ejecuta cinco pasos HTTP consecutivos (crear orden, crear tarea aprobada asignada, actualizar a `IN_PROGRESS`, actualizar a `COMPLETED` y consultar tareas) comprobando un avance del 100 % con persistencia simulada mediante `Moq` (evidencia mostrada en la Figura 6.28).
 
-Estas pruebas permiten evaluar los flujos de interacción y la respuesta de la interfaz ante acciones del usuario. Su alcance es diferente al de las pruebas de aceptación del Backend, que utilizan ASP.NET Core TestServer para verificar recorridos funcionales mediante solicitudes HTTP.
+#### Frontend Web — Pruebas de sistema con Selenium y E2E
 
-Por esta razón, las evidencias de Web y Backend se presentan de manera diferenciada y sus resultados no se combinan en un único conteo.
+Las pruebas de sistema del Frontend Web verifican la navegación real en el navegador (a diferencia de las pruebas de `TestServer` del Backend) para Workshop Operations, Mechanic y Public Tracking.
+
+**Configuración base de automatización (Selenium, WebDriver y Vitest):**
+
+![Instalación de dependencias de Selenium](../assets/images/chapter-6/selenium-dependencies.png)
+
+*Figura 6.55. Instalación de dependencias de Selenium.*
+
+![Instalación de configuraciones de WebDriver](../assets/images/chapter-6/web-driver.png)
+
+*Figura 6.56. Instalación de configuración de WebDriver.*
+
+![Instalación de Vitest](../assets/images/chapter-6/vitest.png)
+
+*Figura 6.57. Instalación de Vitest.*
+
+**Workshop Operations y Mechanic (Selenium + Vitest):**
+
+Verifican el inicio de sesión del administrador, acceso al listado de órdenes, interacción con el formulario de creación, ingreso al panel del mecánico y propuesta de tareas. La captura corresponde a una ejecución previa con 5 pruebas aprobadas (3 de Workshop Operations y 2 de Mechanic), complementada por la ejecución de 16 pruebas E2E en GitHub Actions mostrada en la Figura 6.5.
+
+![Prueba de Selenium para Workshop Operations y Mechanic](../assets/images/chapter-6/workshop-mechanic-selenium.png)
+
+*Figura 6.58. Prueba de Selenium para Workshop Operations y Mechanic.*
+
+**Public Tracking (`tests/system/src/test/java/system/CustomerTrackingSystemTest.java`):**
+
+Implementa dos pruebas de sistema con Selenium y TestNG sobre la ruta `/tracking`:
+
+- `customerCanViewProgressForTheirTrackingCode`: verifica que un código válido muestre estado, progreso calculado por el backend, fecha estimada, historial, tareas y desglose de costos, sin acciones de pago ni el formulario de búsqueda junto al resumen.
+
+![Prueba Selenium para código de seguimiento válido](../assets/images/chapter-6/tracking-sysyem-test-1.png)
+
+*Figura 6.59. Prueba Selenium para consultar una orden con un código válido.*
+
+- `customerReceivesNotFoundMessageForUnknownTrackingCode`: verifica que un código inexistente muestre el mensaje de no encontrado, conserve el formulario de búsqueda y no muestre detalles de ninguna orden.
+
+![Prueba Selenium para código de seguimiento inexistente](../assets/images/chapter-6/tracking-sysyem-test-2.png)
+
+*Figura 6.60. Prueba Selenium para un código de seguimiento inexistente.*
 
 
 ## 6.2. Static Testing & Verification
