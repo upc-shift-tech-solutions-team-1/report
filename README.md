@@ -517,6 +517,9 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <br/>
             <i>AV2</i>
             <p>Durante el AV2 participé en la revisión de funcionalidades del Frontend y en la documentación de las pruebas asociadas a los módulos de Workshop y Mechanic. La ejecución de pruebas automatizadas y la revisión del pipeline de Vue permitieron comprobar los principales flujos de la interfaz antes de incorporar modificaciones. También contribuí al análisis de los resultados de validación de usuarios y de las evaluaciones heurísticas, considerando aspectos como la claridad de la navegación, la presentación de información y el acceso adecuado a los recursos del taller. En la planificación del capítulo VIII participé en la revisión de historias de usuario To-Be y en su relación con las necesidades identificadas, procurando diferenciar las funcionalidades existentes de las propuestas que todavía requieren evaluación.</p>
+            <br/>
+            <i>TB2</i>
+            <p>Durante el TB2 asumí la responsabilidad profesional de implementar y documentar las mejoras de EC-02 y EC-06 en el formulario web de órdenes. Identifiqué los campos obligatorios e incorporé validaciones y mensajes específicos para orientar al responsable del taller antes del envío. Verifiqué el registro con datos de prueba y documenté el alcance del recorrido, diferenciándolo de la evaluación con participantes. También participé en la integración del pipeline web con pruebas y SonarQube Cloud, y en la revisión de los cambios mediante Pull Requests. Al preparar el despliegue consideré la continuidad de la aplicación y del Backend, así como la protección de las credenciales y los datos existentes.</p>
         </td>
     </tr>
     <tr>
@@ -607,6 +610,9 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <br/>
             <i>AV2</i>
             <p>En el AV2 consideré el impacto de la calidad de la interfaz y de las pruebas del Frontend sobre los usuarios de AutoService. Las verificaciones automatizadas permiten identificar fallos que podrían afectar la consulta de información o la realización de operaciones del taller. Además, la revisión de experiencias de usuario y evaluaciones heurísticas permite reconocer problemas de navegación, comprensión y accesibilidad que podrían dificultar el uso de la aplicación. En el aspecto económico, una interfaz más clara podría disminuir errores operativos y consultas repetidas; sin embargo, estos efectos requieren mediciones. La revisión de historias To-Be y del Product Backlog permitió relacionar las necesidades identificadas con propuestas de funcionalidades, considerando su utilidad y el esfuerzo de implementación.</p>
+            <br/>
+            <i>TB2</i>
+            <p>Durante el TB2 evalué cómo las mejoras de EC-02 y EC-06 podrían ayudar a los responsables de taller a identificar los datos necesarios y corregir errores al registrar órdenes. Desde el contexto social, una interfaz más clara puede facilitar el uso a personas con distintos niveles de experiencia digital; en el económico, podría reducir consultas y reprocesos, efectos que requieren medición. Consideré también que las validaciones implementadas pertenecen al Frontend Web y no sustituyen las del Backend para otros clientes. En el proceso de entrega, las pruebas automatizadas y el Quality Gate ayudan a detectar fallos antes del despliegue, aunque la disponibilidad sigue dependiendo de los servicios utilizados. No atribuí reducciones ambientales o económicas cuantificadas sin evidencia.</p>
         </td>
     </tr>
     <tr>
