@@ -875,7 +875,7 @@ Link
 
 **Resumen**
 
-El entrevistado admite que gracias a nuestro producto se le facilita de extrema manera la organización de órdenes y actividades a realizar. Le parece útil la interfaz y lo facil de entender la web, con las que realiza de manera rápida su urganización de órdenes. Además, señala que el apartado móvil esta muy bien integrado y es versatil para su uso diario, en espcial con las tareas a realizar y el inventario de repuestos. Realizaría cambios a los apartados de  
+El entrevistado admite que gracias a nuestro producto se le facilita de extrema manera la organización de órdenes y actividades a realizar. Le parece útil la interfaz y lo facil de entender la web, con las que realiza de manera rápida su urganización de órdenes. Además, señala que el apartado móvil esta muy bien integrado y es versatil para su uso diario, en espcial con las tareas a realizar y el inventario de repuestos. Realizaría cambios a los apartados de visualización de los clientes, cambios esteticos para ser más visiblemente cómodos.
 
 **Evidencia:**
 
