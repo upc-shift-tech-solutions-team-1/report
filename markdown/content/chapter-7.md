@@ -6,8 +6,7 @@ Las prácticas DevOps de AutoService automatizan la verificación, empaquetado, 
 |---|---|---|---|---|
 | **Backend RESTful API** (`.NET 10`) | `.github/workflows/ci.yml` (**98 pruebas** aprobadas) | `.github/workflows/release.yml` (tags `v*.*.*`, `AutoServiceAW.zip` en `v1.0.0` y `v1.0.1`) | GitHub Actions → Render API → Docker (main) + Railway MySQL | Render Dashboard/Logs, `/health` (`Healthy`), GitHub Actions y SonarQube Cloud |
 | **Frontend Web** (`Vue / Vite`) | `.github/workflows/vue-ci.yml` (dependencias, E2E y `vite build`) | N/A (despliegue directo por rama) | Integrado en plataforma web | GitHub Actions y checks de Pull Request |
-| **Native Mobile Android** (`Kotlin`) | Pipeline de build y pruebas JVM/instrumentadas (ver `6.1`) | Distribución de artefactos `.apk` mediante Firebase App Distribution (ver `5.1.4`) | N/A (distribución móvil) | Registros de ejecución en CI |
-
+| **Native Mobile Android** (`Kotlin / Jetpack Compose`) | `.github/workflows/android-ci.yml` (Build, Automated Tests, SonarQube Quality Gate y Publish APK) | `.github/workflows/android-cd.yml` (generación y publicación de APK Release firmado) | Distribución manual del APK firmado; sin despliegue automático en Google Play | GitHub Actions, SonarQube Cloud, Android Lint y JaCoCo |
 ---
 
 ## 7.1. Continuous Integration
@@ -23,6 +22,13 @@ La integración continua de AutoService se implementó mediante **GitHub Actions
 | **GitFlow y Pull Requests** | Desarrollo en ramas `feature/**`, integración a `develop` y publicación en `main` tras aprobar checks |
 | **Automated Testing** | Ejecución automática de suites de pruebas antes de integrar cambios |
 | **Least-Privilege Permissions** | Restricción explícita de permisos en CI (`permissions: contents: read`) |
+| **Java 25 / Android SDK 37** | Entorno de compilación de la aplicación nativa Android. |
+| **Gradle 9.7.1 / AGP 9.4.1** | Automatización de compilación, resolución de dependencias y ejecución de pruebas. |
+| **JUnit y Mockito** | Ejecución de pruebas unitarias y validación de componentes mediante JVM. |
+| **Android Lint** | Análisis estático de recursos, configuraciones y código Android. |
+| **JaCoCo** | Generación de reportes XML y HTML de cobertura de código. |
+| **SonarQube Cloud** | Evaluación automatizada de seguridad, fiabilidad, mantenibilidad, duplicación y cobertura. |
+| **Gradle Dependency Verification** | Verificación de integridad de dependencias mediante 840 checksums SHA-256. |
 
 **Configuración de disparadores y permisos del Backend (`.github/workflows/ci.yml`):**
 
@@ -94,6 +100,67 @@ Push / Pull Request -> Checkout -> Setup Node.js 22 -> npm ci -> E2E Tests (wait
 
 ---
 
+#### Pipeline de la aplicación Native Mobile
+
+La integración continua de AutoService Mobile se implementó mediante GitHub Actions, utilizando el workflow `AutoService Mobile CI`, ubicado en `.github/workflows/android-ci.yml`.
+
+El pipeline se ejecuta automáticamente ante eventos `push` y `pull_request` sobre las ramas `develop` y `main`, permitiendo verificar la calidad del código antes y después de integrar cambios.
+
+La aplicación utiliza Kotlin, Jetpack Compose, Java 25, Android SDK 37 y Gradle como herramienta de automatización.
+
+**Componentes del pipeline:**
+
+| Orden | Etapa | Comando o acción | Propósito |
+|---:|---|---|---|
+| 1 | Build | `./gradlew :app:assembleDebug` | Compilar la aplicación y verificar la generación del APK Debug. |
+| 2 | Automated Tests | `./gradlew :app:testDebugUnitTest` | Ejecutar las pruebas automatizadas JVM y generar reportes de resultados. |
+| 3 | SonarQube Quality Gate | Android Lint, JaCoCo y Gradle Sonar Scanner | Evaluar la calidad del código y comprobar el cumplimiento del Quality Gate. |
+| 4 | Publish APK | `actions/upload-artifact@v4` | Publicar el APK Debug como artefacto descargable. |
+
+**Flujo de integración continua:**
+
+    Push / Pull Request
+           |
+         Build
+           |
+    Automated Tests
+           |
+    SonarQube Quality Gate
+           |
+       Publish APK
+
+Como mecanismos adicionales de seguridad, se incorporó la verificación de dependencias mediante SHA-256, la restricción de comunicaciones HTTP sin cifrar y la ofuscación del código Release mediante R8.
+
+**Resultados del pipeline en la rama feature:**
+
+La ejecución #30 del workflow obtuvo la aprobación de las cuatro etapas del pipeline, con una duración de reejecución de 5 minutos y 25 segundos.
+
+![Pipeline Mobile CI aprobado](../assets/images/chapter-7/Mobile_CI_30_Pipeline_Success_SonarQube.png)
+
+*Figura. Ejecución exitosa del pipeline de integración continua de AutoService Mobile con SonarQube Cloud.*
+
+**Validación del Pull Request:**
+
+El Pull Request #24, correspondiente a la rama `feature/mobile-complete-ci`, obtuvo seis comprobaciones exitosas, un Quality Gate aprobado y ausencia de conflictos con la rama `develop`.
+
+![Validación del Pull Request Mobile](../assets/images/chapter-7/Mobile_PR_24_QualityGate_AllChecks_Passed.png)
+
+*Figura. Validación de calidad y aprobación de checks del Pull Request #24 mediante GitHub Actions y SonarQube Cloud.*
+
+**Resultados finales en la rama main:**
+
+Después de integrar el Pull Request #25, la ejecución #34 del pipeline confirmó el funcionamiento de las cuatro etapas sobre la rama principal, con una duración de 10 minutos y 35 segundos y tres artefactos generados.
+
+![Pipeline Mobile CI en main](../assets/images/chapter-7/Mobile_CI_34_Main_Pipeline_Success.png)
+
+*Figura. Ejecución exitosa del pipeline Mobile CI en la rama main, commit a861169.*
+
+**Alcance de la cobertura de código:**
+
+JaCoCo permite medir la cobertura obtenida mediante las pruebas JVM. Se incorporaron siete pruebas unitarias para la clase `StockAvailability`, alcanzando el 100 % de cobertura de líneas y ramas en dicha clase.
+
+La medición excluye temporalmente los archivos `TaskPartsAvailabilityPanel.kt` y `ManagementScreen.kt`, correspondientes a interfaces Jetpack Compose. Estos archivos permanecen sujetos al análisis estático de SonarQube, quedando pendiente ampliar su cobertura mediante pruebas de interfaz.
+
 ## 7.2. Continuous Delivery
 
 La entrega continua del Backend se automatiza mediante el workflow `Build and Release ASP.NET Core` (`.github/workflows/release.yml`), encargado de compilar, publicar y empaquetar versiones distribuibles del Backend cada vez que se crea un Git Tag bajo el esquema de Semantic Versioning (`v*.*.*`).
@@ -106,6 +173,12 @@ La entrega continua del Backend se automatiza mediante el workflow `Build and Re
 | **Git Tags + Semantic Versioning** | Activación del workflow mediante etiquetas `vMAJOR.MINOR.PATCH` (`v*.*.*`) |
 | **`.NET 10` y `dotnet publish`** | Compilación en modo `Release` y generación de archivos distribuibles |
 | **GitHub Releases (`softprops/action-gh-release`)** | Publicación del artefacto comprimido `AutoServiceAW.zip` (con referencia fija por SHA y permiso `contents: write`) |
+| **Gradle Assemble Release** | Generación automatizada del APK Release de AutoService Mobile. |
+| **R8** | Optimización, reducción y ofuscación del código de la aplicación Android. |
+| **GitHub Actions Secrets** | Almacenamiento seguro de las credenciales utilizadas para firmar el APK. |
+| **Android Keystore** | Firma digital de los artefactos distribuibles de la aplicación. |
+| **APK Signer** | Verificación de la firma digital del APK generado. |
+| **GitHub Actions Artifacts** | Publicación del APK Release firmado para su descarga y distribución. |
 
 **Activación y permisos del workflow:**
 
@@ -170,6 +243,81 @@ Este proceso automatiza la generación de entregables versionados; el despliegue
 El proceso de entrega cuenta con dos mecanismos complementarios. El workflow `release.yml` genera paquetes ZIP versionados a partir de Git Tags y los distribuye mediante GitHub Releases. Por su parte, el job `Publish` de `ci.yml` produce un artefacto asociado directamente al commit verificado por las etapas anteriores del pipeline. Este último artefacto permite conservar una salida reproducible de la compilación y vincularla con la ejecución automatizada.
 
 ---
+
+#### Continuous Delivery de la aplicación Native Mobile
+
+La entrega continua de AutoService Mobile se implementó mediante el workflow `AutoService Mobile CD`, ubicado en `.github/workflows/android-cd.yml`.
+
+El pipeline se activa mediante el evento `workflow_dispatch` y restringe su ejecución a la rama `main`. Su propósito es generar una versión Release optimizada, firmada digitalmente y disponible para su distribución.
+
+**Componentes del pipeline de entrega continua:**
+
+| Orden | Etapa | Propósito |
+|---:|---|---|
+| 1 | Checkout repository | Obtener el código fuente de la rama main. |
+| 2 | Set up Java and Android SDK | Configurar Java 25 y Android SDK 37. |
+| 3 | Run unit tests | Verificar las pruebas automatizadas antes de generar la entrega. |
+| 4 | Restore signing keystore | Recuperar temporalmente el certificado de firma desde GitHub Secrets. |
+| 5 | Build signed Release APK | Compilar, optimizar, ofuscar y firmar digitalmente la aplicación. |
+| 6 | Verify APK signature | Validar la firma digital mediante la herramienta APK Signer. |
+| 7 | Upload signed Release APK | Publicar el APK firmado como artefacto descargable. |
+| 8 | Remove temporary keystore | Eliminar el archivo temporal de firma del entorno de ejecución. |
+
+**Flujo de entrega continua:**
+
+    Rama main
+        |
+    Manual workflow dispatch
+        |
+    Automated Unit Tests
+        |
+    Restore Signing Keystore
+        |
+    Build Release APK + R8
+        |
+    Digital Signature Verification
+        |
+    Publish Signed Release APK
+
+**Seguridad del proceso de firma:**
+
+Las credenciales de firma se administran mediante GitHub Actions Secrets, dentro del entorno `mobile-release`:
+
+- `AUTOSERVICE_KEYSTORE_BASE64`
+- `AUTOSERVICE_STORE_PASSWORD`
+- `AUTOSERVICE_KEY_ALIAS`
+- `AUTOSERVICE_KEY_PASSWORD`
+
+Este mecanismo evita almacenar las credenciales de firma directamente en el repositorio. El keystore temporal se elimina al finalizar la ejecución.
+
+**Evidencia de ejecución del pipeline:**
+
+La ejecución #2 del workflow AutoService Mobile CD completó satisfactoriamente las etapas de preparación del entorno, pruebas, compilación Release, firma digital, verificación y publicación del APK.
+
+![Etapas aprobadas de Mobile CD](../assets/images/chapter-7/Mobile_CD_02_All_Steps_Passed.png)
+
+*Figura. Etapas del pipeline de entrega continua de AutoService Mobile ejecutadas satisfactoriamente mediante GitHub Actions.*
+
+**Resultados de la entrega:**
+
+| Indicador | Resultado |
+|---|---|
+| Workflow | AutoService Mobile CD |
+| Ejecución | #2 |
+| Rama | main |
+| Commit | a861169 |
+| Estado | Success |
+| Duración | 4 minutos y 45 segundos |
+| Artefacto | autoservice-mobile-release-signed |
+| Tamaño del artefacto | 1.57 MB |
+| Retención | 14 días |
+| Firma digital | Verificada |
+
+![Publicación del APK Release firmado](../assets/images/chapter-7/Mobile_CD_02_Signed_Release_APK_Success.png)
+
+*Figura. Ejecución exitosa del pipeline Mobile CD y publicación del artefacto que contiene el APK Release firmado.*
+
+La implementación permite obtener versiones distribuibles de la aplicación Android de manera automatizada y reproducible, manteniendo los mecanismos de seguridad y calidad establecidos en el pipeline de integración continua.
 
 ## 7.3. Continuous Deployment
 
@@ -278,6 +426,12 @@ La ejecución #124 corresponde al commit `8967ba4`, integrado en `main`. El mism
 | **Health Check** | `https://autoservice-backend-cnbd.onrender.com/health` (respuesta: `Healthy`) |
 
 ---
+
+#### Distribución de la aplicación Native Mobile
+
+A diferencia del Backend, la aplicación Native Mobile no requiere un servicio de alojamiento permanente para su ejecución. El pipeline de Continuous Delivery genera y publica un APK Release firmado, disponible mediante GitHub Actions Artifacts.
+
+La distribución e instalación en dispositivos Android se realiza de manera manual. Actualmente no se ha implementado un despliegue automático mediante Google Play, por lo que el alcance implementado corresponde a Continuous Delivery.
 
 ## 7.4. Continuous Monitoring
 
