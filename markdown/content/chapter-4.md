@@ -17,7 +17,7 @@ Branding y tono de comunicación
 <div align="center">
   <table style="margin: auto; width: 100%; border-collapse: collapse; border: 1px solid #ddd;">
     <thead>
-      <tr style="background-color: #f2f2f2;">
+      <tr style="background-color: #444343ff;">
         <th style="padding: 12px; border: 1px solid #ddd; text-align: left;">Color</th>
         <th style="padding: 12px; border: 1px solid #ddd; text-align: center;">Hex</th>
         <th style="padding: 12px; border: 1px solid #ddd; text-align: left;">Significado y Justificación</th>
@@ -31,49 +31,49 @@ Branding y tono de comunicación
         <td style="padding: 12px; border: 1px solid #ddd; font-family: monospace; text-align: center;">#0A2540</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Representa confianza, profesionalismo y autoridad. Azul profundo que transmite estabilidad y seriedad, cualidades esenciales en un servicio técnico automotriz. Genera sensación de seguridad tanto para mecánicos como para clientes.</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Sidebar izquierdo, navbar, botones principales (CTA), encabezados del Panel de Control.</td>
-        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="/markdown/assets/images/chapter-4/primary-blue.png" alt="Primary Blue" width="60" height="60" style="border-radius: 8px;"></td>
+        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="../assets/images/chapter-4/primary-blue.png" alt="Primary Blue" width="60" height="60" style="border-radius: 8px;"></td>
       </tr>
       <tr>
         <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Secondary Teal</td>
         <td style="padding: 12px; border: 1px solid #ddd; font-family: monospace; text-align: center;">#00BFA5</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Simboliza progreso, eficiencia y modernidad. El turquesa verdoso evoca movimiento positivo y finalización exitosa. Ideal para indicar avance y estados positivos.</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Barra de progreso, badges “En curso”, indicadores de avance en tareas.</td>
-        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="/markdown/assets/images/chapter-4/secondary-teal.png" alt="Secondary Teal" width="60" height="60" style="border-radius: 8px;"></td>
+        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="../assets/images/chapter-4/secondary-teal.png" alt="Secondary Teal" width="60" height="60" style="border-radius: 8px;"></td>
       </tr>
       <tr>
         <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Accent Orange</td>
         <td style="padding: 12px; border: 1px solid #ddd; font-family: monospace; text-align: center;">#FF6B00</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Representa atención y urgencia. Color energético que capta la atención sin generar ansiedad. Reservado para elementos que requieren acción inmediata.</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Notificaciones de alta prioridad, alertas</td>
-        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="/markdown/assets/images/chapter-4/accent-orange.png" alt="Accent Orange" width="60" height="60" style="border-radius: 8px;"></td>
+        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="../assets/images/chapter-4/accent-orange.png" alt="Accent Orange" width="60" height="60" style="border-radius: 8px;"></td>
       </tr>
       <tr>
         <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Neutral Gray</td>
         <td style="padding: 12px; border: 1px solid #ddd; font-family: monospace; text-align: center;">#F4F4F5</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Proporciona calma, orden y fondo limpio. Reduce la fatiga visual y permite que los elementos importantes resalten.</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Fondo general del dashboard, tarjetas KPI y contenedores secundarios.</td>
-        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="/markdown/assets/images/chapter-4/neutral-gray.png" alt="Neutral Gray" width="60" height="60" style="border-radius: 8px;"></td>
+        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="../assets/images/chapter-4/neutral-gray.png" alt="Neutral Gray" width="60" height="60" style="border-radius: 8px;"></td>
       </tr>
       <tr>
         <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Dark Gray</td>
         <td style="padding: 12px; border: 1px solid #ddd; font-family: monospace; text-align: center;">#1F2937</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Color para texto secundario. Ofrece alto contraste con fondos claros garantizando excelente legibilidad.</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Cuerpo de texto, descripciones y etiquetas secundarias.</td>
-        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="/markdown/assets/images/chapter-4/dark-gray.png" alt="Dark Gray" width="60" height="60" style="border-radius: 8px;"></td>
+        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="../assets/images/chapter-4/dark-gray.png" alt="Dark Gray" width="60" height="60" style="border-radius: 8px;"></td>
       </tr>
       <tr>
         <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Success Green</td>
         <td style="padding: 12px; border: 1px solid #ddd; font-family: monospace; text-align: center;">#10B981</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Transmite éxito y completitud. Verde moderno que refuerza la sensación de logro al finalizar un servicio.</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Badges “Completado” y confirmaciones exitosas.</td>
-        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="/markdown/assets/images/chapter-4/success-green.png" alt="Success Green" width="60" height="60" style="border-radius: 8px;"></td>
+        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="../assets/images/chapter-4/success-green.png" alt="Success Green" width="60" height="60" style="border-radius: 8px;"></td>
       </tr>
       <tr>
         <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">White</td>
         <td style="padding: 12px; border: 1px solid #ddd; font-family: monospace; text-align: center;">#FFFFFF</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Representa claridad y espacio. Se usa como fondo principal de tarjetas y modales para maximizar legibilidad y dar sensación de orden.</td>
         <td style="padding: 12px; border: 1px solid #ddd;">Tarjetas KPI, modales y secciones principales.</td>
-        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="/markdown/assets/images/chapter-4/white.png" alt="White" width="60" height="60" style="border: 1px solid #ddd; border-radius: 8px;"></td>
+        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><img src="../assets/images/chapter-4/white.png" alt="White" width="60" height="60" style="border: 1px solid #ddd; border-radius: 8px;"></td>
       </tr>
     </tbody>
   </table>
@@ -341,7 +341,7 @@ Para AutoService, se han implementado diversos sistemas de organización que res
 
 <table style="width: 100%; border-collapse: collapse; text-align: justify;">
   <thead>
-    <tr style="background-color: #f2f2f2;">
+    <tr style="background-color: #444343ff;">
       <th style="border: 1px solid #ddd; padding: 8px;">Página</th>
       <th style="border: 1px solid #ddd; padding: 8px;">Title Tag</th>
       <th style="border: 1px solid #ddd; padding: 8px;">Meta Description</th>
@@ -423,56 +423,56 @@ Para AutoService, se han implementado diversos sistemas de organización que res
 **1. Header / Navbar**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/header-navbar-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/header-navbar-landing-wireframe.png)
 
 **2. Hero Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/hero-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/hero-section-landing-wireframe.png)
 
 **3. Key Features**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/key-features-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/key-features-landing-wireframe.png)
 
 **4. Problem + Solution Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/problem+solution-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/problem+solution-section-landing-wireframe.png)
 
 **5. Tools Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/tools-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/tools-section-landing-wireframe.png)
 
 **6. How it works Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/how-it-works-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/how-it-works-landing-wireframe.png)
 
 **7. Additional Features/ Simplicity Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/simplicity-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/simplicity-section-landing-wireframe.png)
 
 **8. Pricing Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/pricing-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/pricing-section-landing-wireframe.png)
 
 **9. Final Call To Action Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/final-call-to-action-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/final-call-to-action-landing-wireframe.png)
 
 **10. Footer Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/footer-section-landing-wireframe.png)
+![alt text](../assets/images/chapter-4/footer-section-landing-wireframe.png)
 
 **Mobile Web Browser**
 
-![alt text](/markdown/assets/images/chapter-4/Mobile%20Web%20Browser%20Wireframe.png)
+![alt text](../assets/images/chapter-4/Mobile%20Web%20Browser%20Wireframe.png)
 
 
 ## 4.3.2. Landing Page Mock-up
@@ -480,56 +480,56 @@ Para AutoService, se han implementado diversos sistemas de organización que res
 **1. Header / Navbar**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/header-landing-mockup.png)
+![alt text](../assets/images/chapter-4/header-landing-mockup.png)
 
 **2. Hero Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/hero-section-mockup.png)
+![alt text](../assets/images/chapter-4/hero-section-mockup.png)
 
 **3. Key Features**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/key-features-mockup.png)
+![alt text](../assets/images/chapter-4/key-features-mockup.png)
 
 **4. Problem + Solution Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/problem+solution-section-mockup.png)
+![alt text](../assets/images/chapter-4/problem+solution-section-mockup.png)
 
 **5. Tools Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/tools-section-mockup.png)
+![alt text](../assets/images/chapter-4/tools-section-mockup.png)
 
 **6. How it works Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/how-it-works-mockup.png)
+![alt text](../assets/images/chapter-4/how-it-works-mockup.png)
 
 **7. Additional Features/ Simplicity Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/simplicity-section-mockup.png)
+![alt text](../assets/images/chapter-4/simplicity-section-mockup.png)
 
 **8. Pricing Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/pricing-section-mockup.png)
+![alt text](../assets/images/chapter-4/pricing-section-mockup.png)
 
 **9. Final Call To Action Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/final-call-to-action-mockup.png)
+![alt text](../assets/images/chapter-4/final-call-to-action-mockup.png)
 
 **10. Footer Section**
 <br>
 
-![alt text](/markdown/assets/images/chapter-4/footer-section-mockup.png)
+![alt text](../assets/images/chapter-4/footer-section-mockup.png)
 
 **-Mobile Web Browser**
 
-![alt text](/markdown/assets/images/chapter-4/Mobile%20Web%20Browser%20Mockup.png)
+![alt text](../assets/images/chapter-4/Mobile%20Web%20Browser%20Mockup.png)
 
 # 4.4. Mobile Applications UX/UI Design
 
@@ -558,21 +558,21 @@ Se aplicaron los siguientes criterios de diseño:
 - Uso de listas, formularios, tarjetas, barras de progreso, indicadores, timelines y diálogos según la naturaleza de cada funcionalidad.
 - Navegación y contenido diferenciados de acuerdo con el rol del usuario.
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-1.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-1.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-2.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-2.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-3.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-3.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-4.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-4.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-5.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-5.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-6.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-6.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-7.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-7.png)
 
-![alt text](/markdown/assets/images/chapter-4/wireframes-autoservice-8.png)
+![alt text](../assets/images/chapter-4/wireframes-autoservice-8.png)
 
 Los wireframes fueron desarrollados en la plataforma [Figma](https://www.figma.com/design/KkLYmg0BnHdfFEopVka0Yy/AutoService-UX-UI?node-id=0-1&t=bOzvaRNnahGhcVqK-1).
 
@@ -728,21 +728,21 @@ Para transformar las estructuras monocromáticas de los wireframes en interfaces
 
 Los mock-ups mantienen una jerarquía clara entre información, estado y acción principal. También representan visualmente situaciones como carga, ausencia de datos, error y confirmación en las pantallas donde son pertinentes. Los estados se comunican mediante texto e iconografía además del color. Estas representaciones permiten evaluar la claridad de la interfaz, pero no constituyen todavía un prototipo interactivo ni demuestran que las funcionalidades estén implementadas.
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-1.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-1.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-2.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-2.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-3.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-3.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-4.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-4.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-5.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-5.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-6.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-6.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-7.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-7.png)
 
-![alt text](/markdown/assets/images/chapter-4/mockups-movil-autoservice-8.png)
+![alt text](../assets/images/chapter-4/mockups-movil-autoservice-8.png)
 
 Los mock-ups fueron desarrollados en [Figma](https://www.figma.com/design/KkLYmg0BnHdfFEopVka0Yy/AutoService-UX-UI?node-id=95-2&t=Q03gDvYFOia2LWX1-1).
 
@@ -894,7 +894,7 @@ En esta sección se presentan los wireframes desarrollados para AutoService, los
 
 Se desarrollaron wireframes tanto para el flujo del administrador como para el cliente, considerando sus diferentes objetivos dentro del sistema.
 
-<div align= center><img src="/markdown/assets/images/chapter-4/wireframes.png"></div>
+<div align= center><img src="../assets/images/chapter-4/wireframes.png"></div>
 
 <p>Trabajo hecho en figma - link: <a href="https://www.figma.com/design/rOJ6k8HLfI85lI8Xsik6TN/AUTOSERVICE-AW?node-id=2562-14849&t=wWO9xK4PqrC4tToK-1">https://www.figma.com/design/rOJ6k8HLfI85lI8Xsik6TN/AUTOSERVICE-AW?node-id=2562-14849&t=wWO9xK4PqrC4tToK-1</a><p>
 
@@ -905,15 +905,15 @@ Aunque los wireframes no incluyen color, se utilizó contraste mediante tamaños
 
 Repetición:
 Se mantuvo consistencia en la disposición de componentes como formularios, listas y botones, permitiendo que el usuario reconozca patrones de interacción a lo largo de las distintas pantallas.
-<div align= center><img src="/markdown/assets/images/chapter-4/repetition-wireframe.png" width="300"></div>
+<div align= center><img src="../assets/images/chapter-4/repetition-wireframe.png" width="300"></div>
 
 Alineación:
 Los elementos fueron organizados siguiendo estructuras de grilla, garantizando orden y facilitando la lectura. Esto es evidente en pantallas como el dashboard y los formularios de registro.
-<div align= center><img src="/markdown/assets/images/chapter-4/align-wireframe.png" width="300"></div>
+<div align= center><img src="../assets/images/chapter-4/align-wireframe.png" width="300"></div>
 
 Proximidad:
 Se agruparon elementos relacionados, como campos de formularios o información del vehículo, para mejorar la comprensión y reducir la carga cognitiva del usuario.
-<div align= center><img src="/markdown/assets/images/chapter-4/proximity-wireframe.png" width="300"></div>
+<div align= center><img src="../assets/images/chapter-4/proximity-wireframe.png" width="300"></div>
 
 2. Elementos de Diseño Utilizados
 - Formularios estructurados (registro de vehículo, datos del cliente)
@@ -942,7 +942,7 @@ Panel Administrador:
 - Navegación lateral persistente
 - Módulos organizados por funcionalidad (vehículos, órdenes, tareas, personal, reportes)
 
-<div align= center><img src="/markdown/assets/images/chapter-4/information-a.png" width="300"></div>
+<div align= center><img src="../assets/images/chapter-4/information-a.png" width="300"></div>
 Flujo de Registro de Vehículo:
 - Proceso dividido en pasos (stepper)
 - Separación de datos del cliente y del vehículo
@@ -950,7 +950,7 @@ Flujo de Registro de Vehículo:
 Panel Cliente:
 - Interfaz simplificada con acciones principales
 - Flujo directo para consultar estado o agendar cita
-<div align= center><img src="/markdown/assets/images/chapter-4/panel-client-wireframe.png" width="300"></div>
+<div align= center><img src="../assets/images/chapter-4/panel-client-wireframe.png" width="300"></div>
 
 Los wireframes sirvieron como base estructural para el desarrollo de los mock-ups, donde posteriormente se incorporaron elementos visuales como color, tipografía e identidad gráfica. Gracias a esta fase previa, se logró validar la organización de la información y los flujos antes de avanzar al diseño de alta fidelidad.
 
@@ -991,9 +991,9 @@ Con esta información, el usuario obtiene visibilidad clara y en tiempo real sob
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-1.png)
+![alt text](../assets/images/chapter-4/wireflow-1.png)
 Wireflow Diagram - 1<br><br>
-<img src="/markdown/assets/images/chapter-4/wireflow-diagram-1.png" width="600px">
+<img src="../assets/images/chapter-4/wireflow-diagram-1.png" width="600px">
 </div>
 
 <table>
@@ -1025,9 +1025,9 @@ Finalmente, el sistema procesa la solicitud y muestra una pantalla de confirmaci
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-2.png)
+![alt text](../assets/images/chapter-4/wireflow-2.png)
 Wireflow Diagram - 2<br><br>
-<img src="/markdown/assets/images/chapter-4/wireflow-diagram-2.png" width="600px">
+<img src="../assets/images/chapter-4/wireflow-diagram-2.png" width="600px">
 </div>
 
 <table>
@@ -1080,9 +1080,9 @@ El sistema regresa a la vista de tareas y actualiza la lista mostrando la nueva 
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-3.png)
+![alt text](../assets/images/chapter-4/wireflow-3.png)
 Wireflow Diagram - 3<br><br>
-<img src="/markdown/assets/images/chapter-4/wireflow-diagram-3.png" width="800px">
+<img src="../assets/images/chapter-4/wireflow-diagram-3.png" width="800px">
 </div>
 
 <table>
@@ -1136,9 +1136,9 @@ Volver al listado de vehículos</li>
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-4.png)
+![alt text](../assets/images/chapter-4/wireflow-4.png)
 Wireflow Diagram - 4<br><br>
-<img src="/markdown/assets/images/chapter-4/wireflow-diagram-4.png" width="800px">
+<img src="../assets/images/chapter-4/wireflow-diagram-4.png" width="800px">
 </div>
 
 
@@ -1186,9 +1186,9 @@ La lista de tareas se actualiza automáticamente, reflejando la eliminación sin
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-5.png)
+![alt text](../assets/images/chapter-4/wireflow-5.png)
 Wireflow Diagram - 5<br><br>
-<img src="/markdown/assets/images/chapter-4/wireflow-diagram-5.png" width="800px">
+<img src="../assets/images/chapter-4/wireflow-diagram-5.png" width="800px">
 </div>
 
 
@@ -1219,9 +1219,9 @@ Finalmente, el administrador es redirigido nuevamente al listado de personal, do
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-6.png)
+![alt text](../assets/images/chapter-4/wireflow-6.png)
 Wireflow Diagram - 6<br><br>
-<img src="/markdown/assets/images/chapter-4/wireflow-diagram-6.png" width="800px">
+<img src="../assets/images/chapter-4/wireflow-diagram-6.png" width="800px">
 </div>
 
 
@@ -1251,9 +1251,9 @@ El flujo finaliza cuando el administrador obtiene la información necesaria y re
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/wireflow-7.png)
+![alt text](../assets/images/chapter-4/wireflow-7.png)
 <p>Wireflow Diagram - 7</p><br><br>
-<img src="/markdown/assets/images/chapter-4/wireflow-diagram-7.png" width="800px">
+<img src="../assets/images/chapter-4/wireflow-diagram-7.png" width="800px">
 </div>
 
 ## 4.6.3. Web Applications Mock-ups
@@ -1263,7 +1263,7 @@ El diseño de la aplicación se ha desarrollado bajo un enfoque desktop, conside
 Asimismo, se han diferenciado claramente dos tipos de usuarios: Administrador (staff del taller): enfocado en gestión operativa y el cliente: enfocado en consulta rápida y acciones simples.
 Esta segmentación permitió diseñar experiencias específicas según las necesidades de cada tipo de usuario.
 
-![alt text](/markdown/assets/images/chapter-4/mockups-web.png)
+![alt text](../assets/images/chapter-4/mockups-web.png)
 URL del trabajo en Figma: 
 [Link del trabajo](https://www.figma.com/design/rOJ6k8HLfI85lI8Xsik6TN/AUTOSERVICE-AW?node-id=2084-72&t=apoFHJV5bqtx999h-1)
 
@@ -1276,7 +1276,7 @@ Durante el desarrollo de los mock-ups se aplicaron los siguientes principios fun
     <td>
       <strong>Contraste:</strong><br>
       El contraste fue utilizado para guiar la atención del usuario hacia los elementos más importantes de cada interfaz. Por ejemplo, los botones de acción primaria, como “Registrar vehículo”, “Crear orden” o “Consultar estado”, emplean un gradiente azul (#004AC6 – #2563EB), diferenciándose claramente de los elementos secundarios. Asimismo, los estados del sistema (Pendiente, En proceso, Completado) se representan mediante colores diferenciados acompañados de etiquetas textuales, lo que permite identificar rápidamente el estado sin depender únicamente del color. Esto mejora tanto la legibilidad como la accesibilidad.<br>
-      <div align="center"><img src="/markdown/assets/images/chapter-4/contraste-ux.png" width="500"></div>
+      <div align="center"><img src="../assets/images/chapter-4/contraste-ux.png" width="500"></div>
     </td>
   </tr>
 
@@ -1292,7 +1292,7 @@ Durante el desarrollo de los mock-ups se aplicaron los siguientes principios fun
     <td>
       <strong>Alineación:</strong><br>
       La alineación fue aplicada mediante el uso de estructuras basadas en grid en el figma, garantizando orden y organización visual. Los elementos se distribuyen de manera consistente, ya sea en layouts con sidebar (panel administrador) o en layouts centrados (panel cliente). En pantallas como la Lista de vehículos o Órdenes de trabajo, las tablas presentan una alineación clara de columnas, lo que facilita la lectura de datos. En formularios, los campos están alineados verticalmente, permitiendo un flujo de lectura natural. Esta alineación contribuye a una interfaz más limpia, profesional y fácil de usar<br>
-      <div align="center"><img src="/markdown/assets/images/chapter-4/align-ux.png" width="500"></div>
+      <div align="center"><img src="../assets/images/chapter-4/align-ux.png" width="500"></div>
     </td>
   </tr>
 
@@ -1300,7 +1300,7 @@ Durante el desarrollo de los mock-ups se aplicaron los siguientes principios fun
     <td>
       <strong>Proximidad:</strong><br>
       El principio de proximidad se utilizó para agrupar elementos relacionados y separar aquellos que cumplen funciones distintas. Esto reduce la carga cognitiva y mejora la comprensión de la interfaz. Por ejemplo, en la pantalla de Detalle del vehículo, la información se organiza en secciones claras: datos del cliente, datos del vehículo, orden de trabajo, tareas y progreso. Cada grupo está contenido en tarjetas (cards), lo que facilita la identificación de cada bloque de información. En el caso del cliente, en el Panel principal, los botones de acción (“Consultar estado” y “Agendar cita”) se agrupan visualmente, permitiendo una toma de decisión rápida
-      <div align="center"><img src="/markdown/assets/images/chapter-4/proximity-ux.png" width="300"></div>
+      <div align="center"><img src="../assets/images/chapter-4/proximity-ux.png" width="300"></div>
     </td>
   </tr>
 </table>
@@ -1309,18 +1309,18 @@ Durante el desarrollo de los mock-ups se aplicaron los siguientes principios fun
 Los mock-ups incorporan elementos de diseño modernos y reutilizables, propios de aplicaciones web tipo SaaS, los cuales fueron seleccionados para mejorar la interacción y la claridad visual:
 
 - Botones: utilizados para acciones primarias y secundarias, con estados visuales (hover, focus, disabled) que brindan retroalimentación inmediata al usuario.
-<div align= center><img src="/markdown/assets/images/chapter-4/button-hover.png" width="300"></div>
+<div align= center><img src="../assets/images/chapter-4/button-hover.png" width="300"></div>
 
 - Tarjetas (Cards): empleadas para agrupar información relacionada, especialmente en informacion de tecnicos, dashboards y vistas de detalle.
-<div align= center><img src="/markdown/assets/images/chapter-4/cards.png" width="300"></div>
+<div align= center><img src="../assets/images/chapter-4/cards.png" width="300"></div>
 
 - Tablas: utilizadas para mostrar grandes volúmenes de datos estructurados (vehículos, órdenes, tareas), optimizando la escaneabilidad.
 - Etiquetas de estado (Tags): permiten identificar rápidamente el estado de procesos (pendiente, en proceso, completado).
 Barras de progreso: representan visualmente el avance de un servicio o conjunto de tareas.
-<div align= center><img src="/markdown/assets/images/chapter-4/tags-status.png" width="300"></div>
+<div align= center><img src="../assets/images/chapter-4/tags-status.png" width="300"></div>
 
 - Modales: utilizados para acciones rápidas como crear, editar o confirmar eliminación, evitando cambios de contexto innecesarios.
-<div align= center><img src="/markdown/assets/images/chapter-4/modal.png" width="300"></div>
+<div align= center><img src="../assets/images/chapter-4/modal.png" width="300"></div>
 
 
 3. Diseño Inclusivo
@@ -1347,7 +1347,7 @@ Panel Administrador:
 - Personal
 - Reportes
 </td>
-<td> <div align="center"><img src="/markdown/assets/images/chapter-4/panel-admin.png" width="300"></div></td>
+<td> <div align="center"><img src="../assets/images/chapter-4/panel-admin.png" width="300"></div></td>
 </tr>
 
 <tr>
@@ -1361,7 +1361,7 @@ Panel principal (hub de acciones)
 
 Se priorizó una arquitectura minimalista, reduciendo opciones para facilitar la toma de decisiones.
 </td>
-<td><img src="/markdown/assets/images/chapter-4/panel-client.png" width="300"></td>
+<td><img src="../assets/images/chapter-4/panel-client.png" width="300"></td>
 </tr>
 <table>
 
@@ -1383,13 +1383,13 @@ Este sistema garantiza coherencia visual, escalabilidad y mantenibilidad del pro
 En el Dashboard, se muestran métricas en tiempo real (vehículos en proceso, tareas pendientes).
 En el Detalle del vehículo, se presenta el progreso mediante barras y estados visibles.
 En el módulo cliente, el estado del vehículo (Pendiente, En proceso, Listo) se muestra de forma clara e inmediata.
-<div align="center"><img src="/markdown/assets/images/chapter-4/dashboard-uh.png" width="300"></div>
+<div align="center"><img src="../assets/images/chapter-4/dashboard-uh.png" width="300"></div>
 
 - Correspondencia entre el sistema y el mundo real: Se utiliza lenguaje comprensible y cercano al usuario.
 
 Términos como “Vehículo”, “Tareas”, “Mecánico” y “Orden de trabajo” reflejan el contexto real de un taller.
 En el módulo cliente, se evita el uso de lenguaje técnico, facilitando la comprensión.
-<div align="center"><img src="/markdown/assets/images/chapter-4/panel-admin.png" width="300"></div>
+<div align="center"><img src="../assets/images/chapter-4/panel-admin.png" width="300"></div>
 
 - Control y libertad del usuario: El usuario puede deshacer o cancelar acciones fácilmente.
 En formularios como “Registrar vehículo” o “Crear orden”, se incluye el botón “Cancelar”.
@@ -1399,8 +1399,8 @@ En la eliminación de tareas, se implementa un modal de confirmación para evita
 Validaciones en formularios (campos obligatorios, formatos correctos).
 Confirmación antes de eliminar tareas (HU-17).
 Restricción de acciones sin datos completos (ej. no crear orden sin vehículo).
-<div align="center"><img src="/markdown/assets/images/chapter-4/prevent-bug1.png" width="300"></div>
-<div align="center"><img src="/markdown/assets/images/chapter-4/prevent-bug2.png" width="300"></div>
+<div align="center"><img src="../assets/images/chapter-4/prevent-bug1.png" width="300"></div>
+<div align="center"><img src="../assets/images/chapter-4/prevent-bug2.png" width="300"></div>
 
 Los mock-ups desarrollados para reflejan una aplicación coherente, usable y alineada a estándares profesionales de diseño UX/UI. Se evidencia la correcta integración entre funcionalidad, estética y experiencia de usuario, logrando una solución clara tanto para la gestión interna del taller como para la interacción con clientes.
 
@@ -1443,7 +1443,7 @@ Los mock-ups desarrollados para reflejan una aplicación coherente, usable y ali
   </tr>
 </table>
 <p align="center">User flow - 1</p><br>
-<div><img src="/markdown/assets/images/chapter-4/user-flow-1.jpg"></div>
+<div><img src="../assets/images/chapter-4/user-flow-1.jpg"></div>
 
 <table>
   <tr>
@@ -1480,7 +1480,7 @@ Si ocurre un error en el sistema al momento de confirmar la cita, se muestra un 
   </tr>
 </table>
 <p align="center">User flow - 2</p><br>
-<div align="center"><img src="/markdown/assets/images/chapter-4/user-flow-2.jpg""></div>
+<div align="center"><img src="../assets/images/chapter-4/user-flow-2.jpg""></div>
 
 
 <table>
@@ -1517,7 +1517,7 @@ Si ocurre un error del sistema al momento de guardar la tarea, se notifica al us
   </tr>
 </table>
 <p align="center">User flow - 3</p><br>
-<div align="center"><img src="/markdown/assets/images/chapter-4/user-flow-3.jpg""></div>
+<div align="center"><img src="../assets/images/chapter-4/user-flow-3.jpg""></div>
 
 
 <table>
@@ -1555,7 +1555,7 @@ El usuario puede abandonar el flujo antes de finalizar el registro, regresando a
   </tr>
 </table>
 <p align="center">User flow - 4</p><br>
-<div align="center"><img src="/markdown/assets/images/chapter-4/user-flow-4.jpg""></div>
+<div align="center"><img src="../assets/images/chapter-4/user-flow-4.jpg""></div>
 
 <table>
   <tr>
@@ -1589,7 +1589,7 @@ Si ocurre un problema técnico durante la eliminación, el sistema muestra un me
   </tr>
 </table>
 <p align="center">User flow - 5</p><br>
-<div align="center"><img src="/markdown/assets/images/chapter-4/user-flow-5.jpg""></div>
+<div align="center"><img src="../assets/images/chapter-4/user-flow-5.jpg""></div>
 
 
 <table>
@@ -1631,7 +1631,7 @@ Si el usuario no logra iniciar sesión, el sistema muestra un mensaje de error s
   </tr>
 </table>
 <p align="center">User flow - 6</p><br>
-<div align="center"><img src="/markdown/assets/images/chapter-4/user-flow-6.jpg""></div>
+<div align="center"><img src="../assets/images/chapter-4/user-flow-6.jpg""></div>
 
 <table>
   <tr>
@@ -1666,7 +1666,7 @@ Finalmente, el sistema muestra la vista de detalle del vehículo, donde el admin
   </tr>
 </table>
 <p align="center">User flow - 7</p><br>
-<div align="center"><img src="/markdown/assets/images/chapter-4/user-flow-7.jpg""></div>
+<div align="center"><img src="../assets/images/chapter-4/user-flow-7.jpg""></div>
 
 <p>URL de trabajo para los User Flow en miro: 
 [URL_aqui](https://miro.com/welcomeonboard/OE91Y1ZRRmR2R3lrOVJQZCtSRWZGL0d0NEduaC9SMHZYbWNQYjlpYjlzMXRiMHNaZ2JIaGVCMzE0bmw3U1N4MVRoaXhhd0FMUjJERzlUZVgvYXl4RXpSa0pvV09sVWYzaHkvMnNmemc4MWZGVVpoL3RiTWJXbms5UzhsdnQ1Y0p3VHhHVHd5UWtSM1BidUtUYmxycDRnPT0hdjE=?share_link_id=686324343058)</p>
@@ -1733,7 +1733,7 @@ En esta fase inicial, realizamos una lluvia de ideas para identificar todos los 
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/event_storming_s1.png)
+![alt text](../assets/images/chapter-4/event_storming_s1.png)
 </div>
 
 <b>Step 2: Refine Domain Events</b>
@@ -1743,7 +1743,7 @@ Organizamos los eventos identificados en una línea de tiempo horizontal para es
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/event_storming_s2.png)
+![alt text](../assets/images/chapter-4/event_storming_s2.png)
 </div>
 
 <b>Step 3: Track Causes (Process Modelling)</b>
@@ -1753,7 +1753,7 @@ En este paso, modelamos la causalidad de cada evento introduciendo <b>Actors</b>
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/event_storming_s3.png)
+![alt text](../assets/images/chapter-4/event_storming_s3.png)
 </div>
 
 <b>Step 4: Find Aggregates & Bounded Contexts (Software Modelling)</b>
@@ -1763,7 +1763,7 @@ Finalmente, agrupamos los comandos y eventos alrededor de sus <b>Aggregates</b> 
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/event_storming_s4.png)
+![alt text](../assets/images/chapter-4/event_storming_s4.png)
 </div>
 
 ## 4.8.1. Software Architecture Context Diagram
@@ -1774,7 +1774,7 @@ El diagrama de contexto representa el nivel más alto de abstracción de la solu
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/context_diagram_os.png)
+![alt text](../assets/images/chapter-4/context_diagram_os.png)
 </div>
 
 ## 4.8.2. Software Architecture Container Diagrams
@@ -1792,7 +1792,7 @@ A nivel de contenedores, la solución se descompone en aplicaciones independient
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/containers_diagram_os.png)
+![alt text](../assets/images/chapter-4/containers_diagram_os.png)
 </div>
 
 ## 4.8.3. Software Architecture Components Diagrams
@@ -1811,7 +1811,7 @@ Este diagrama profundiza en el contenedor API RESTful para exponer los bloques e
 
 <div align="center">
 
-![alt text](/markdown/assets/images/chapter-4/components_diagram_os.png)
+![alt text](../assets/images/chapter-4/components_diagram_os.png)
 </div>
 
 # 4.9. Software Object-Oriented Design
@@ -1866,7 +1866,7 @@ Los diagramas de clases muestran los elementos de implementación de cada bounde
 #### Diagrama de Clases General - AutoService
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/bounded-contexts-dc.png" width="1000">
+<img src="../assets/images/chapter-4/bounded-contexts-dc.png" width="1000">
 </div>
 
 #### 1. Tenant Management Context
@@ -1885,7 +1885,7 @@ Los diagramas de clases muestran los elementos de implementación de cada bounde
 - Los índices optimizan búsquedas frecuentes por tenant_id
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/tenant-management.png">
+<img src="../assets/images/chapter-4/tenant-management.png">
 </div>
 
 #### 2. Customer Management Context
@@ -1904,7 +1904,7 @@ Los diagramas de clases muestran los elementos de implementación de cada bounde
 - El contexto expone puertos para crear, consultar, actualizar y eliminar clientes
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/customer-management.png">
+<img src="../assets/images/chapter-4/customer-management.png">
 </div>
 
 #### 3. Fleet Management Context
@@ -1923,7 +1923,7 @@ Los diagramas de clases muestran los elementos de implementación de cada bounde
 - Los índices en plate y customer_id optimizan búsquedas operacionales
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/fleet-management.png">
+<img src="../assets/images/chapter-4/fleet-management.png">
 </div>
 
 #### 4. Staff Coordination Context
@@ -1942,7 +1942,7 @@ Los diagramas de clases muestran los elementos de implementación de cada bounde
 - El contexto es consumido por workshop_operations para asignar tareas
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/staff-coordination.png">
+<img src="../assets/images/chapter-4/staff-coordination.png">
 </div>
 
 #### 5. Inventory Management Context
@@ -1961,7 +1961,7 @@ Los diagramas de clases muestran los elementos de implementación de cada bounde
 - El contexto expone puertos para crear, consultar y actualizar ítems
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/inventory-management.png">
+<img src="../assets/images/chapter-4/inventory-management.png">
 </div>
 
 #### 6. IAM (Identity & Access Management) Context
@@ -1980,7 +1980,7 @@ Los diagramas de clases muestran los elementos de implementación de cada bounde
 - El contexto integra con tenantmanagement durante el registro de nuevas cuentas
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/iam.png">
+<img src="../assets/images/chapter-4/iam.png">
 </div>
 
 #### 7. Workshop Operations Context (Core Domain)
@@ -1999,7 +1999,7 @@ Los diagramas de clases muestran los elementos de implementación de cada bounde
 - El monto total de la orden se calcula desde los ítems y tareas relacionadas
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/workshop-operations.png" >
+<img src="../assets/images/chapter-4/workshop-operations.png" >
 </div>
 
 #### 8. Public Tracking Context (Read-Only Interface)
@@ -2018,7 +2018,7 @@ Los diagramas de clases muestran los elementos de implementación de cada bounde
 - Facilita la transparencia operacional sin comprometer la seguridad de datos sensibles
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/public-tracking.png">
+<img src="../assets/images/chapter-4/public-tracking.png">
 </div>
 
 ## 4.9.2. Class Dictionary
@@ -2222,7 +2222,7 @@ o Value Objects que todavía no forman parte de la implementación actual.
 ##### Diagrama de Base de Datos General - AutoService
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/global-database-diagram.png" width="1000">
+<img src="../assets/images/chapter-4/global-database-diagram.png" width="1000">
 </div>
 
 <p align="justify;">
@@ -2236,7 +2236,7 @@ Gestiona el registro y configuración de talleres (tenants) como entidades centr
 </p>
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/db-tenant-management.png" width="600">
+<img src="../assets/images/chapter-4/db-tenant-management.png" width="600">
 </div>
 
 ##### 2. Customer Management Context
@@ -2246,7 +2246,7 @@ Administra clientes asociados a talleres específicos con datos de identificaci�
 </p>
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/db-customer-management.png" width="600">
+<img src="../assets/images/chapter-4/db-customer-management.png" width="600">
 </div>
 
 ##### 3. Fleet Management Context
@@ -2256,7 +2256,7 @@ Registra información técnica de vehículos como placa, marca, modelo, año y c
 </p>
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/db-fleet-management.png" width="600">
+<img src="../assets/images/chapter-4/db-fleet-management.png" width="600">
 </div>
 
 ##### 4. Staff Coordination Context
@@ -2266,7 +2266,7 @@ Organiza mecánicos por taller con información de contacto, especialidades y ho
 </p>
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/db-staff-coordination.png" width="600">
+<img src="../assets/images/chapter-4/db-staff-coordination.png" width="600">
 </div>
 
 ##### 5. Inventory Management Context
@@ -2276,7 +2276,7 @@ Centraliza el control de repuestos e insumos con categorización, proveedores, S
 </p>
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/db-inventory-management.png" width="600">
+<img src="../assets/images/chapter-4/db-inventory-management.png" width="600">
 </div>
 
 ##### 6. IAM (Identity & Access Management) Context
@@ -2286,7 +2286,7 @@ Gestiona usuarios, roles, permisos y credenciales para autenticación y autoriza
 </p>
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/db-iam.png" width="600">
+<img src="../assets/images/chapter-4/db-iam.png" width="600">
 </div>
 
 ##### 7. Workshop Operations Context (Core Domain)
@@ -2296,7 +2296,7 @@ Núcleo operativo del sistema. Gestiona órdenes de trabajo (WorkOrder), tareas 
 </p>
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/db-workshop-operations.png" width="1000">
+<img src="../assets/images/chapter-4/db-workshop-operations.png" width="1000">
 </div>
 
 ##### 8. Public Tracking Context (Read-Only)
@@ -2306,5 +2306,5 @@ Proporciona una interfaz pública sin autenticación para que clientes finales c
 </p>
 
 <div align="center">
-<img src="/markdown/assets/images/chapter-4/db-public-tracking.png" width="600">
+<img src="../assets/images/chapter-4/db-public-tracking.png" width="600">
 </div>

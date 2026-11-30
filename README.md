@@ -69,7 +69,7 @@ AutoService es una aplicacion web orientada a mejorar la eficiencia de talleres 
 </div>
 
 <h3 align="center"><strong>Periodo 202620</strong></h3>
-<h3 align="center"><strong>Octubre 2026</strong></h3>
+<h3 align="center"><strong>Noviembre 2026</strong></h3>
 
 
 # Registro de Versiones del Informe
@@ -91,6 +91,11 @@ AutoService es una aplicacion web orientada a mejorar la eficiencia de talleres 
 | 3 | 09/11/26 | Soto Palacios, Brandon Wilder | **AV2:** Participación en la documentación de entrevistas de validación, evaluación de necesidades de los usuarios y revisión de los hallazgos relacionados con la experiencia de uso de AutoService. |
 | 3 | 09/11/26 | Aquino Solorzano, Daniel Jonatan | **AV2:** Revisión de las pruebas unitarias, de integración, BDD y de sistema del capítulo VI; documentación de entrevistas de validación y evaluaciones heurísticas; y estructuración de preguntas, hipótesis y criterios para los experimentos del capítulo VIII. |
 | 3 | 09/11/26 | Fernandez Seer, Mario Alonso | **AV2:** Revisión de las pruebas y validaciones de Work Orders & Tasks, evaluación de la consistencia de los procesos operativos y revisión de historias de usuario y funcionalidades propuestas para el capítulo VIII. |
+| 4 | 28/11/26 | Sanchez Cuadrado, Juan Antonio | **TB2:** Implementación de `EC-07` (priorización visible de órdenes de trabajo en Web), reorganización de las secciones 6.1 y 7, documentación de `8.3.3.5` y `8.3.3.6`, y consolidación general del informe. |
+| 4 | 28/11/26 | Flores Eusebio, Angel Thyago | **TB2:** Implementación de `EC-02` y `EC-06` en el formulario web de órdenes, actualización de User Stories y Product Backlog To-Be (`8.3.1` y `8.3.2`), documentación de evidencias Web (`8.3.3.3`) y co-redacción de `8.4.2`. |
+| 4 | 28/11/26 | Soto Palacios, Brandon Wilder | **TB2:** Implementación de `EC-01` y `EC-05` en la vista de seguimiento, revisión de `6.3` y `6.4`, documentación de entrevistas de validación To-Be (`8.3.4`), elaboración de la Matriz de Evaluación Ética y de Impacto y actualización de `8.6.1`. |
+| 4 | 28/11/26 | Aquino Solorzano, Daniel Jonatan | **TB2:** Implementación de `EC-08` en el módulo Mechanic de Android, actualización de `8.1` y `8.2`, elaboración del análisis de resultados (`8.4.1`), re-priorización del Question Backlog (`8.4.2`), documentación de Continuous Learning (`8.5.1`), actualización de `Conclusiones.md` y revisión de formato y coherencia del informe. |
+| 4 | 28/11/26 | Fernandez Seer, Mario Alonso | **TB2:** Implementación de `EC-04` en inventario Android (suficiencia de repuestos por tarea), documentación de To-Be Sprint Backlogs (`8.3.3.1`) y evidencias móviles (`8.3.3.4`), y elaboración del resumen bajo el marco GEES (`8.6.2`). |
 
 
 # Project Report Collaboration Insights
@@ -227,6 +232,73 @@ El historial permite identificar los autores, las fechas, los mensajes de commit
 El uso de GitHub permitió mantener la trazabilidad de los cambios y consultar las versiones anteriores de la documentación. Asimismo, los Pull Requests proporcionan un registro de la integración de las modificaciones en la rama `develop`, complementando la información presentada en los analíticos de contribución.
 
 
+
+## TB2
+
+Para el desarrollo del TB2, el equipo se centró en las correcciones dadas en la anterior entrega como la correción de los Experiment Cards. Por otro lado, se implementó el nuevo contenido del capítulo 8 con respecto al análisis y resultados del experimento. 
+
+Los nuevos y mejorados Experiment Cards fueron implementados en los repositorios de software del equipo con el objetivo de demostrar que estas mejoras al producto de software pueden marcar un punto significativo de mejora para el negocio.
+
+De la misma forma que en anteriores entregas, la ejecucion colaborativa de todos los artefactos de este proyecto fueron realizados usando Gitflow y Github de forma clara y organizada, usando los estándares de nombres para ramas y commits.
+
+### Contributors
+
+Se presenta a continuación los analíticos de contribución de GitHub para los repositorios utilizados durante el desarrollo del TB2.
+
+#### Project Report Contributors
+
+La siguiente captura presenta los registros de contribución del repositorio del informe, utilizado para documentar las actividades de correcciones pasadas e implentación del análisis de experimentos realizados.
+
+![TB2 Project Report Contributors](./markdown/assets/report-collaboration/tb2/tb2-report-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio Project Report durante el TB2.*
+
+#### Backend Contributors
+
+La siguiente evidencia corresponde al repositorio del Backend de AutoService, desarrollado con ASP.NET Core. En esta última entrega se realizaron las mejoras de los pipelines y demás componentes de integraciónn continua.
+
+![TB2 Backend Contributors](./markdown/assets/report-collaboration/tb2/tb2-backend-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio Backend de AutoService.*
+
+#### Mobile Contributors
+
+La siguiente captura muestra los registros de contribución del repositorio de la aplicación móvil de AutoService.
+
+En esa entrega se realizó lo correspondiente a la implementación de las experiment cards asociadas a la aplicación android de AutoService.
+
+![TB2 Mobile Contributors](./markdown/assets/report-collaboration/tb2/tb2-mobile-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio de la aplicación móvil de AutoService.*
+
+#### Web Contributors
+
+La siguiente evidencia presenta las contribuciones registradas en el repositorio de la aplicación web de AutoService, desarrollado con Vue.
+
+El historial de este repositorio permite consultar los cambios relacionados con la implementación de los experiment card y las mejoras de los pipelines de integración continua.
+
+![TB2 Web Contributors](./markdown/assets/report-collaboration/tb2/tb2-web-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio de la aplicación web de AutoService.*
+
+
+### Commit History
+
+La siguiente evidencia muestra parte del historial de commits correspondiente al repositorio del Project Report durante el TB2.
+
+![AV2 Report Commits](./markdown/assets/report-collaboration/tb2/tb2-report-commits-1.png)
+
+*Figura. Historial de commits del Project Report durante el TB2.*
+
+
+![AV2 Report Commit History](./markdown/assets/report-collaboration/tb2/tb2-report-commits-2.png)
+
+*Figura. Registro adicional de commits realizados en el repositorio Project Report.*
+
+Durante esta etapa se incorporaron modificaciones relacionadas con la reestructuración del capítulo 8.1 y 8.2. Además de la implementación de los nuevos puntos de este capítulo donde se realizó el análisis y reporte de los experimentos realizados en cada producto de software.
+
+
+
 # Contenido
 
 - [Registro de Versiones del informe](#registro-de-versiones-del-informe)
@@ -344,6 +416,9 @@ El uso de GitHub permitió mantener la trazabilidad de los cambios y consultar l
       - [7.4.2. Monitoring Pipeline Components](./markdown/content/chapter-7.md#742-monitoring-pipeline-components)
       - [7.4.3. Alerting Pipeline Components](./markdown/content/chapter-7.md#743-alerting-pipeline-components)
       - [7.4.4. Notification Pipeline Components.](./markdown/content/chapter-7.md#744-notification-pipeline-components)
+
+- [Part III: Experiment-Driven Lifecycle](./markdown/content/chapter-8.md)
+
   - [Capítulo VIII: Experiment-Driven Development](./markdown/content/chapter-8.md)
     - [8.1. Experiment Planning](./markdown/content/chapter-8.md#81-experiment-planning)
       - [8.1.1. As-Is Summary.](./markdown/content/chapter-8.md#811-as-is-summary)
@@ -363,7 +438,27 @@ El uso de GitHub permitió mantener la trazabilidad de los cambios y consultar l
     - [8.3. Experimentation](./markdown/content/chapter-8.md#83-experimentation)
       - [8.3.1. To-Be User Stories.](./markdown/content/chapter-8.md#831-to-be-user-stories)
       - [8.3.2. To-Be Product Backlog](./markdown/content/chapter-8.md#832-to-be-product-backlog)
-- [Conclusiones](./markdown/content/Conclusiones.md)
+      - [8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle](./markdown/content/chapter-8.md#833-pipeline-supported-experiment-driven-to-be-software-platform-lifecycle)
+        - [8.3.3.1. To-Be Sprint Backlogs](./markdown/content/chapter-8.md#8331-to-be-sprint-backlogs)
+        - [8.3.3.2. Implemented To-Be Landing Page Evidence](./markdown/content/chapter-8.md#8332-implemented-to-be-landing-page-evidence)
+        - [8.3.3.3. Implemented To-Be Frontend-Web Application Evidence](./markdown/content/chapter-8.md#8333-implemented-to-be-frontend-web-application-evidence)
+        - [8.3.3.4. Implemented To-Be Native-Mobile Application Evidence](./markdown/content/chapter-8.md#8334-implemented-to-be-native-mobile-application-evidence)
+        - [8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence](./markdown/content/chapter-8.md#8335-implemented-to-be-restful-api-andor-serverless-backend-evidence)
+        - [8.3.3.6. Team Collaboration Insights](./markdown/content/chapter-8.md#8336-team-collaboration-insights)
+      - [8.3.4. To-Be Validation Interviews](./markdown/content/chapter-8.md#834-to-be-validation-interviews)
+        - [8.3.4.1. Diseño de Entrevistas](./markdown/content/chapter-8.md#8341-diseño-de-entrevistas)
+        - [8.3.4.2. Registro de Entrevistas](./markdown/content/chapter-8.md#8342-registro-de-entrevistas)
+    - [8.4. Experiment Aftermath & Analysis](./markdown/content/chapter-8.md#84-experiment-aftermath--analysis)
+      - [8.4.1. Analysis and Interpretation of Results](./markdown/content/chapter-8.md#841-analysis-and-interpretation-of-results)
+      - [8.4.2. Re-scored and Re-prioritized Question Backlog](./markdown/content/chapter-8.md#842-re-scored-and-re-prioritized-question-backlog)
+    - [8.5. Continuous Learning](./markdown/content/chapter-8.md#85-continuous-learning)
+      - [8.5.1. Shareback Session Artifacts: Learning Workflow](./markdown/content/chapter-8.md#851-shareback-session-artifacts-learning-workflow)
+    - [8.6. To-Be Software Platform Pre-launch](./markdown/content/chapter-8.md#86-to-be-software-platform-pre-launch)
+      - [8.6.1. About-the-Product Intro Video](./markdown/content/chapter-8.md#861-about-the-product-intro-video)
+      - [8.6.2. Resumen usando GEES Framework](./markdown/content/chapter-8.md#862-resumen-usando-gees-framework)      
+- [Conclusiones y Recomendaciones](./markdown/content/Conclusiones.md)
+  - [Conclusiones](./markdown/content/Conclusiones.md#conclusiones)
+  - [Recomendaciones](./markdown/content/Conclusiones.md#recomendaciones)
 - [Bibliografía](./markdown/content/Bibliografía.md)
 - [Anexos](./markdown/content/Anexos.md)
 
@@ -394,6 +489,8 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <p>Durante el desarrollo del proyecto, demostré responsabilidad ética y profesional al priorizar la entrega de software robusto, confiable y seguro mediante la adopción de rigurosas prácticas de aseguramiento de calidad (QA). Diseñé e implementé pruebas unitarias, de servicio y de integración para el módulo de Workshop Operations, asegurando la consistencia lógica de las operaciones críticas y la integridad de los datos procesados. Asimismo, integré pruebas de sistema automatizadas en el frontend con Selenium para los módulos de Workshop y Mechanic, y formulé pruebas Behavior-Driven Development (BDD) en el backend, lo que garantizó que el sistema cumpla fielmente con los requerimientos y expectativas de negocio pactadas. Complementariamente, configuré un flujo de integración continua (CI) en GitHub Actions para la aplicación web, asumiendo el compromiso ético de prevenir despliegues defectuosos y mitigar riesgos técnicos de forma transparente antes de su puesta en producción.</p>
             <i>AV2</i>
             <p>En el AV2 participé en la verificación y validación del producto, principalmente en la revisión de pruebas unitarias, de integración, BDD y de sistema correspondientes al capítulo VI. La revisión de estos escenarios permitió contrastar las funcionalidades desarrolladas con las reglas de negocio y los resultados esperados, prestando especial atención a la consistencia de los datos y al comportamiento de los módulos operativos. También colaboré en la organización de la información obtenida mediante entrevistas de validación y evaluaciones heurísticas, considerando la privacidad de los participantes y la necesidad de distinguir las observaciones registradas de las interpretaciones del equipo. En el capítulo VIII contribuí a la estructuración de preguntas, hipótesis y criterios de evaluación para futuros experimentos, evitando presentar supuestos como resultados comprobados.</p>
+            <i>TB2</i>
+            <p>En el TB2 me encargué de la corrección de las experiment cards asi como de la implementación de la nueva experiment card diseñada. Además corregí el contenido del Question Backlog inicial y también realicé la formulación del nuevo y repriorizado Question Backlog. Por otro lado, me encargue de hacer el análisis de la experimentación hecha, documentandola en el report y definiendo en flujo de pasos realizados en el contenido de Coninous Learning.</p>
         </td>
         <td rowspan="5">
             <i>AV1</i>
@@ -404,6 +501,9 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <br/>
             <i>AV2</i>
             <p>El AV2 incorporó actividades de verificación estática, análisis de seguridad, revisión de código, validación con usuarios y automatización de los procesos de integración y despliegue. En el Backend se registraron 98 pruebas automatizadas aprobadas, mientras que SonarQube Cloud reportó un Quality Gate satisfactorio y una cobertura del 91.07 % sobre el código nuevo. El análisis también identificó una cobertura general del 47.7 % y problemas de confiabilidad y mantenibilidad que permanecen registrados. La publicación de versiones mediante GitHub Releases, el despliegue controlado en Render y la comprobación del endpoint de salud aportaron evidencias adicionales del funcionamiento del entorno. Las entrevistas, evaluaciones heurísticas y actividades de planificación experimental permitieron complementar la revisión técnica con criterios relacionados con los usuarios y sus necesidades. Los resultados se documentaron diferenciando las verificaciones realizadas de las limitaciones todavía presentes.</p>
+            <br/>
+            <i>TB2</i>
+            <p>Durante el TB2, el equipo fortaleció su responsabilidad ética y profesional mediante la revisión, corrección e implementación de las Experiment Cards de AutoService. Las mejoras incorporadas en las aplicaciones web y móvil respondieron a las necesidades identificadas durante el proceso de experimentación, considerando la privacidad de los usuarios, la transparencia de la información y la confiabilidad de las funcionalidades. Asimismo, se aplicaron prácticas de control de versiones, pruebas de software y revisión de cambios mediante Pull Requests, manteniendo la trazabilidad del desarrollo colaborativo. La documentación de los resultados, las entrevistas de validación y la Matriz de Evaluación Ética y de Impacto permitieron reconocer las limitaciones del producto y comunicar de manera responsable los avances alcanzados, diferenciando las funcionalidades implementadas de los beneficios que todavía requieren validación.</p>
         </td>
     </tr>
     <tr>
@@ -417,6 +517,9 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <br/>
             <i>AV2</i>
             <p>Durante el AV2 participé en la revisión de funcionalidades del Frontend y en la documentación de las pruebas asociadas a los módulos de Workshop y Mechanic. La ejecución de pruebas automatizadas y la revisión del pipeline de Vue permitieron comprobar los principales flujos de la interfaz antes de incorporar modificaciones. También contribuí al análisis de los resultados de validación de usuarios y de las evaluaciones heurísticas, considerando aspectos como la claridad de la navegación, la presentación de información y el acceso adecuado a los recursos del taller. En la planificación del capítulo VIII participé en la revisión de historias de usuario To-Be y en su relación con las necesidades identificadas, procurando diferenciar las funcionalidades existentes de las propuestas que todavía requieren evaluación.</p>
+            <br/>
+            <i>TB2</i>
+            <p>Durante el TB2 asumí la responsabilidad profesional de implementar y documentar las mejoras de EC-02 y EC-06 en el formulario web de órdenes. Identifiqué los campos obligatorios e incorporé validaciones y mensajes específicos para orientar al responsable del taller antes del envío. Verifiqué el registro con datos de prueba y documenté el alcance del recorrido, diferenciándolo de la evaluación con participantes. También participé en la integración del pipeline web con pruebas y SonarQube Cloud, y en la revisión de los cambios mediante Pull Requests. Al preparar el despliegue consideré la continuidad de la aplicación y del Backend, así como la protección de las credenciales y los datos existentes.</p>
         </td>
     </tr>
     <tr>
@@ -425,8 +528,13 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <i>AV1</i>
             <p>En este primer avance del proyecto AutoService, contribuí en las bases principales del proyecto, además a travez de valores como respeto, integridad, seguridad y empatía realicé las entrevistas del segmento numero uno, de los mecánicos independientes. Posteriormente elaboré las correctar descripciones acorde al formato establecido, y sus adecuados análisis que recopilan información importante para el proyecto. Asimismo contribuí con la realización de módulos de customer management y customer trust del apartado de aplicación móvil, tod con los lineamientos establecidos por el equipo y el curso presente.</p>
             <br/>
+            <i>TP</i>
+            <p>Durante el Trabajo Parcial asumí la responsabilidad profesional de revisar y refinar los flujos de Customer Management y Customer Trust iniciados en el AV1, contrastando los requerimientos documentados con el comportamiento esperado de la aplicación. Apoyé en la validación funcional de escenarios orientados al usuario final y en la revisión de la documentación de pruebas de aceptación, velando por la protección de los datos de clientes y mecánicos y comunicando con transparencia qué flujos se encontraban verificados y cuáles quedaban pendientes de automatización.</p>
+            <br/>
             <i>AV2</i>
             <p>En el AV2 participé en la revisión de información relacionada con la validación del producto y las necesidades de los usuarios. Las entrevistas y evaluaciones de experiencia de usuario permitieron considerar aspectos de privacidad, claridad de las preguntas y tratamiento adecuado de las observaciones. También se revisó la relación entre los hallazgos y las necesidades de los segmentos definidos para AutoService.</p>
+            <i>TB2</i>
+            <p>Durante el TB2 asumí la responsabilidad profesional de implementar las mejoras experimentales EC-01 y EC-05 en la vista de seguimiento público, asegurando que la información sobre fechas vigentes, motivos de retraso y detalle del servicio se muestre con claridad y sin exponer datos sensibles del taller o del cliente. Además, revisé las secciones 6.3 y 6.4, documenté las entrevistas de validación To-Be (8.3.4) respetando el consentimiento y las respuestas reales de los entrevistados, actualicé el video introductorio del producto (8.6.1) reflejando únicamente funcionalidades existentes y elaboré la Matriz de Evaluación Ética y de Impacto para identificar de forma transparente riesgos y medidas de mitigación del sistema.</p>
         </td>
     </tr>
     <tr>
@@ -440,6 +548,10 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <br/>
             <i>AV2</i>
             <p>En el AV2 participé principalmente en las actividades de verificación, seguridad y DevOps del Backend de AutoService. Revisé las validaciones de CustomerId y los controles que restringen el acceso a vehículos según el taller autenticado, incluyendo escenarios donde un usuario intenta consultar o modificar recursos pertenecientes a otro taller. También verifiqué la ejecución de la suite automatizada, que alcanzó 98 pruebas aprobadas sin fallos. En el análisis estático de código revisé los resultados de SonarQube Cloud, diferenciando la cobertura del código nuevo, de 91.07 %, de la cobertura general, de 47.7 %, y registrando los problemas de Reliability y Maintainability identificados. En el capítulo VII trabajé en la documentación y verificación de Continuous Integration con GitHub Actions, Continuous Delivery mediante GitHub Releases, Continuous Deployment con Docker y Render, y Continuous Monitoring mediante registros de ejecución y el endpoint /health. Se comprobó el despliegue automático después de superar los checks de CI y la respuesta Healthy del servicio en producción. Las modificaciones y evidencias se documentaron conservando la trazabilidad de los commits, los Pull Requests y los resultados obtenidos.</p>
+            <br/>
+            <i>TB2</i>
+            <p>Durante el TB2 asumí la responsabilidad profesional de implementar la mejora experimental EC-07, orientada a facilitar la identificación y priorización de órdenes de trabajo en la aplicación web de AutoService. Asimismo, participé en la reorganización de las secciones de pruebas y prácticas DevOps de los capítulos VI y VII, la documentación de las evidencias del Backend y la colaboración del equipo en el capítulo VIII. Procuré mantener la coherencia entre las funcionalidades implementadas, las evidencias técnicas y los resultados documentados, diferenciando los beneficios esperados de aquellos que requieren validación experimental.</p>
+            <br/>
         </td>
     </tr>
     <tr>
@@ -453,6 +565,9 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <br/>
             <i>AV2</i>
             <p>En el AV2 continué con la revisión de los procesos de Work Orders & Tasks y su relación con las pruebas de software documentadas en el capítulo VI. Se consideraron las validaciones de las operaciones principales, el manejo de estados y la consistencia de los datos. Asimismo, participé en la revisión de las historias de usuario y funcionalidades propuestas para el capítulo VIII, tomando como referencia los procesos operativos del taller y las necesidades previamente identificadas.</p>
+            <br/>
+            <i>TB2</i>
+            <p>Durante el TB2 implementé la mejora EC-04 en Android para comparar los repuestos requeridos por una tarea con las existencias disponibles. Como parte de mi responsabilidad profesional, incorporé advertencias que aclaran que esta consulta no reserva ni consume stock y que la disponibilidad puede cambiar. Asimismo, diferencié las evidencias obtenidas con el Backend de la demostración local con datos ficticios. Verifiqué la compilación y ejecución de la suite existente de pruebas, y mantuve la trazabilidad de los cambios mediante una rama feature y el Pull Request #23, sin presentar la demostración como una validación con usuarios.</p>
         </td>
     </tr>
     <tr>
@@ -467,6 +582,8 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <p>Al tomar decisiones técnicas sobre la arquitectura de pruebas y despliegue, evalué el impacto integral de la solución en múltiples contextos. En el ámbito económico y operativo, la automatización de pruebas con Selenium, el enfoque BDD y el pipeline de CI en GitHub Actions reducen significativamente los costos asociados a fallas imprevistas, mantenimiento correctivo y tiempos de inactividad comercial, optimizando la productividad de los talleres y mecánicos. Desde una perspectiva social y global, contar con un software validado exhaustivamente previene errores en la gestión de servicios mecánicos, lo cual contribuye a la seguridad física de los usuarios finales y conductores. Finalmente, en el contexto ambiental y de sostenibilidad, la detección temprana de defectos y la optimización en los ciclos de compilación y ejecución evitan el consumo redundante de recursos de computación e infraestructura en la nube, promoviendo un ciclo de vida de desarrollo eficiente y responsable.</p>
             <i>AV2</i>
             <p>Durante el AV2 evalué cómo las pruebas automatizadas y las actividades de validación influyen en la confiabilidad de AutoService. En el aspecto económico, detectar errores antes de integrar cambios puede reducir el tiempo dedicado a correcciones y disminuir el riesgo de interrupciones en las operaciones de los talleres. Desde la perspectiva social, la revisión de flujos, entrevistas y heurísticas permite identificar dificultades de uso y necesidades que no siempre se observan mediante pruebas técnicas. Asimismo, la planificación de experimentos del capítulo VIII permitió relacionar preguntas e hipótesis con medidas verificables, sin asumir que los beneficios esperados ya se encuentran demostrados. Esta distinción es importante para evaluar posteriormente el impacto de las decisiones de diseño con información obtenida de usuarios y resultados medibles.</p>
+            <i>TB2</i>
+            <p>Duante el TB2 evalué como la reformulación de las experiment card tenían relavancia al momento de poder definirlas. De esa forma se podía tener más clato los datos estádisticos objetivos y métricas de negocio que debían entrar en juego en cada una de las Experiment Cards. Por otro lado, la planificación del análisis de resultados de la experimentación y la elaboración del contenido de Continous Learming me ayudpo a determinar cuales serian las conclusiones que se podían rescatar de la implementación de cada Experiment Card.</p>
         </td>
         <td rowspan="5">
             <i>AV1</i>
@@ -477,6 +594,9 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <br/>
             <i>AV2</i>
             <p>El AV2 permitió considerar el impacto de AutoService tanto en el funcionamiento del producto como en su proceso de desarrollo y despliegue. Las pruebas automatizadas, el análisis estático y los controles de acceso contribuyen a reducir riesgos relacionados con errores de software y exposición de información entre talleres. La utilización de GitHub Actions y Render también permitió examinar las dependencias del servicio respecto de plataformas externas y sus costos operativos. Desde la perspectiva social, las entrevistas y evaluaciones de experiencia de usuario aportan información sobre las dificultades y expectativas de los segmentos atendidos. En el capítulo VIII, la formulación de hipótesis, métricas y preguntas de experimentación permitió establecer criterios para evaluar beneficios potenciales en eficiencia, satisfacción y uso de recursos. No se atribuyeron reducciones de costos, emisiones o tiempos de atención sin mediciones que las respalden.</p>
+            <br/>
+            <i>TB2</i>
+            <p>Durante el TB2, el equipo emitió juicios informados sobre el impacto de AutoService mediante la implementación y evaluación de las mejoras propuestas en las Experiment Cards. En el contexto económico, se consideró cómo la priorización de órdenes de trabajo, la disponibilidad de repuestos y la optimización de los procesos podrían reducir retrasos y costos operativos. En el contexto social, se valoró la transparencia del seguimiento de vehículos, la comunicación entre clientes y talleres y la facilidad de uso de las aplicaciones. En el contexto ambiental, se identificó el potencial de reducir desplazamientos, reprocesos y compras innecesarias de repuestos. Desde una perspectiva global, se consideraron la accesibilidad digital, la seguridad de la información y la capacidad de evolución del producto. El análisis de resultados, la repriorización del Question Backlog y las actividades de Continuous Learning permitieron orientar futuras decisiones de desarrollo, diferenciando los hallazgos obtenidos de los impactos potenciales que aún requieren medición.</p>
         </td>
     </tr>
     <tr>
@@ -490,6 +610,9 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <br/>
             <i>AV2</i>
             <p>En el AV2 consideré el impacto de la calidad de la interfaz y de las pruebas del Frontend sobre los usuarios de AutoService. Las verificaciones automatizadas permiten identificar fallos que podrían afectar la consulta de información o la realización de operaciones del taller. Además, la revisión de experiencias de usuario y evaluaciones heurísticas permite reconocer problemas de navegación, comprensión y accesibilidad que podrían dificultar el uso de la aplicación. En el aspecto económico, una interfaz más clara podría disminuir errores operativos y consultas repetidas; sin embargo, estos efectos requieren mediciones. La revisión de historias To-Be y del Product Backlog permitió relacionar las necesidades identificadas con propuestas de funcionalidades, considerando su utilidad y el esfuerzo de implementación.</p>
+            <br/>
+            <i>TB2</i>
+            <p>Durante el TB2 evalué cómo las mejoras de EC-02 y EC-06 podrían ayudar a los responsables de taller a identificar los datos necesarios y corregir errores al registrar órdenes. Desde el contexto social, una interfaz más clara puede facilitar el uso a personas con distintos niveles de experiencia digital; en el económico, podría reducir consultas y reprocesos, efectos que requieren medición. Consideré también que las validaciones implementadas pertenecen al Frontend Web y no sustituyen las del Backend para otros clientes. En el proceso de entrega, las pruebas automatizadas y el Quality Gate ayudan a detectar fallos antes del despliegue, aunque la disponibilidad sigue dependiendo de los servicios utilizados. No atribuí reducciones ambientales o económicas cuantificadas sin evidencia.</p>
         </td>
     </tr>
     <tr>
@@ -498,8 +621,13 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <i>AV1</i>
             <p>Para esta primera entrega del desarrollo de AutoService, se respeto el trabajo con lineamientos adecuados, esto incluye la realización y comunicación asertiva con el equipo de trabajo, con lo que conllevo la realización de los capítulos uno y dos del avance del reporte oficial. Además con las consignas claras se llevó a desarrollar las versiones preliminares de landing page, backend y frontend, posteriormente el desarrollo de la aplicación móvil inspirada en los trabajos previos y los objetivos establecidos. Conluyo este primer avance con satisfactoria realización y adecuada ejecución de labores.</p>
             <br/>
+            <i>TP</i>
+            <p>En el Trabajo Parcial evalué cómo la verificación temprana de los flujos de atención y confianza del cliente influye en la calidad percibida de AutoService. Validar la coherencia entre los requerimientos y las pruebas funcionales contribuye a prevenir errores de comunicación con el propietario del vehículo (impacto social) y a reducir retrabajos o pérdidas de tiempo operativo en el taller (impacto económico). Asimismo, detectar inconsistencias antes de las fases de despliegue ayuda a evitar reprocesos técnicos innecesarios, considerando estos efectos como mejoras potenciales sujetas a validación con usuarios reales.</p>
+            <br/>
             <i>AV2</i>
             <p>En el AV2 consideré que las entrevistas y las evaluaciones de usabilidad permiten reconocer necesidades de los mecánicos y talleres que pueden influir en la utilidad de AutoService. La claridad de los procesos y la facilidad de uso pueden contribuir a disminuir errores y mejorar la organización del trabajo. Estos beneficios se consideran posibilidades de mejora y no resultados económicos o sociales ya medidos.</p>
+            <i>TB2</i>
+            <p>En el TB2 evalué el impacto integral de las mejoras implementadas y del producto en su conjunto. Con EC-01 y EC-05 en el seguimiento público, analicé cómo informar de manera proactiva los retrasos y el detalle del servicio puede fortalecer la confianza del propietario del vehículo (impacto social), reducir llamadas repetitivas e interrupciones operativas en el taller (impacto económico) y evitar desplazamientos innecesarios para consultar el estado del auto (impacto ambiental). Asimismo, mediante la elaboración de la Matriz de Evaluación Ética y de Impacto y el contraste con las entrevistas de validación To-Be (8.3.4), emití juicios informados sobre la accesibilidad digital, la privacidad de datos y las limitaciones actuales del sistema, diferenciando los efectos observados en validación cualitativa de los impactos que aún requieren medición a mayor escala.</p>
         </td>
     </tr>
     <tr>
@@ -513,6 +641,10 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <br/>
             <i>AV2</i>
             <p>Durante el AV2 evalué las decisiones de seguridad, calidad y despliegue del Backend considerando sus posibles consecuencias sobre los usuarios y la operación de los talleres. La validación del CustomerId y el aislamiento de información mediante WorkshopId responden a la necesidad de impedir que un taller acceda a datos pertenecientes a otro. Asimismo, la ejecución de 98 pruebas automatizadas y la configuración de Render con After CI Checks Pass permiten disminuir el riesgo de publicar modificaciones que no hayan superado las verificaciones definidas. En cuanto a calidad, el análisis de SonarQube Cloud mostró una cobertura del 91.07 % en el código nuevo, pero también una cobertura general del 47.7 %, por lo que distinguí los resultados satisfactorios de las limitaciones existentes. En el aspecto económico, consideré el consumo de recursos y las condiciones del servicio de Render, así como la dependencia de una infraestructura en la nube. La comprobación del endpoint /health y la revisión del estado de los despliegues aportaron información sobre la disponibilidad observada, sin considerarla una garantía de funcionamiento permanente.</p>
+            <br/>
+            <i>TB2</i>
+            <p>Durante el TB2 evalué el impacto potencial de la mejora experimental EC-07 sobre la organización y productividad de los talleres automotrices. La visualización de prioridades en las órdenes de trabajo puede facilitar la toma de decisiones, mejorar la coordinación del personal y reducir retrasos operativos. Desde una perspectiva económica, esta funcionalidad podría contribuir a optimizar los tiempos de atención; desde una perspectiva social, favorecer una comunicación más clara entre administradores y mecánicos; y desde una perspectiva ambiental, disminuir reprocesos y el consumo innecesario de recursos. Estos beneficios fueron considerados como impactos potenciales sujetos a validación mediante las métricas definidas en el proceso de experimentación.</p>
+            <br/>
         </td>
     </tr>
     <tr>
@@ -526,6 +658,9 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <br/>
             <i>AV2</i>
             <p>Durante el AV2 consideré la relación entre la verificación de órdenes de trabajo, las necesidades del taller y las funcionalidades propuestas para el producto. La consistencia de los estados y registros puede contribuir a disminuir errores operativos y facilitar el seguimiento de los servicios. Asimismo, la revisión del Product Backlog permite valorar las funcionalidades según su utilidad para los usuarios y su impacto potencial en los recursos disponibles, sin asumir beneficios que todavía no han sido medidos.</p>
+            <br/>
+            <i>TB2</i>
+            <p>Al desarrollar EC-04 consideré que conocer la suficiencia de repuestos antes de iniciar una reparación puede apoyar la planificación del taller. En el ámbito económico, esta información podría ayudar a anticipar faltantes y reducir interrupciones; en el ámbito social, los indicadores textuales permiten comunicar con mayor claridad la disponibilidad al personal; y, en el ámbito ambiental, una mejor planificación podría evitar compras innecesarias y desperdicios. Estos beneficios son potenciales, no resultados medidos. La implementación constituye la base para evaluar posteriormente la interpretación de disponibilidad y las solicitudes de asistencia mediante las medidas M-06 y M-04.</p>
         </td>
     </tr>
 </table>

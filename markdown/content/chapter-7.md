@@ -1,1066 +1,611 @@
-﻿# 7. DevOps Practices
+# 7. DevOps Practices
 
+Las prácticas DevOps de AutoService automatizan la verificación, empaquetado, despliegue y supervisión de la plataforma. Para facilitar su consulta durante la evaluación, la siguiente tabla resume los procesos vigentes por producto y la sección donde se detallan:
+
+| Producto | Continuous Integration (`7.1`) | Continuous Delivery (`7.2`) | Continuous Deployment (`7.3`) | Monitoring (`7.4`) |
+|---|---|---|---|---|
+| **Backend RESTful API** (`.NET 10`) | `.github/workflows/ci.yml` (**98 pruebas** aprobadas) | `.github/workflows/release.yml` (tags `v*.*.*`, `AutoServiceAW.zip` en `v1.0.0` y `v1.0.1`) | GitHub Actions → Render API → Docker (main) + Railway MySQL | Render Dashboard/Logs, `/health` (`Healthy`), GitHub Actions y SonarQube Cloud |
+| **Frontend Web** (`Vue / Vite`) | `.github/workflows/vue-ci.yml` (compilación, pruebas y SonarQube Cloud) | Job `Publish`: compilación y artefacto de la ejecución | Job `Deploy to Vercel`: producción tras un `push` a `main` | Registros de GitHub Actions y resultados de SonarQube Cloud |
+| **Native Mobile Android** (`Kotlin / Jetpack Compose`) | `.github/workflows/android-ci.yml` (Build, Automated Tests, SonarQube Quality Gate y Publish APK) | `.github/workflows/android-cd.yml` (generación y publicación de APK Release firmado) | Distribución manual del APK firmado; sin despliegue automático en Google Play | GitHub Actions, SonarQube Cloud, Android Lint y JaCoCo |
+---
 
 ## 7.1. Continuous Integration
 
-La integración continua de AutoService se implementó mediante **GitHub Actions**, utilizando workflows independientes para el Backend y el Frontend. Su finalidad es verificar automáticamente que los cambios incorporados al código fuente puedan restaurar sus dependencias, compilarse correctamente y superar las pruebas automatizadas antes de integrarse en las ramas principales del proyecto.
-
-Los workflows se encuentran definidos en los siguientes archivos:
-
-**Backend:**
-```text
-.github/workflows/ci.yml
-```
-
-Nombre del workflow:
-```text
-Backend Continuous Integration
-```
-
-**Frontend:**
-```text
-.github/workflows/vue-ci.yml
-```
-
-Nombre del workflow:
-```text
-Vue Continuous Integration
-```
-
-Los procesos de integración se ejecutan mediante eventos `push` y `pull_request`, considerando las ramas `main`, `develop` y las ramas de desarrollo configuradas en cada workflow.
-
-Las verificaciones automáticas permiten identificar errores de compilación, dependencias incompatibles y fallos en las pruebas antes de que los cambios sean incorporados al código principal.
-
-En el Backend, la ejecución más reciente de GitHub Actions registró **98 pruebas automatizadas aprobadas y ninguna prueba fallida**. Por su parte, el Frontend dispone de un pipeline orientado a la instalación de dependencias, ejecución de pruebas End-to-End y compilación de la aplicación Vue.
+La integración continua de AutoService se implementó mediante **GitHub Actions** con workflows independientes para el Backend (`Backend Continuous Integration` en `.github/workflows/ci.yml`) y el Frontend (`AutoService Web CI/CD` en `.github/workflows/vue-ci.yml`). Cada workflow define sus propios eventos y ramas; la configuración web se detalla en el apartado de Frontend.
 
 ### 7.1.1. Tools and Practices
 
-La principal herramienta utilizada para Continuous Integration es **GitHub Actions**, que permite definir y ejecutar procesos automatizados mediante archivos YAML almacenados en los repositorios de AutoService.
-
-Los workflows utilizan runners de GitHub basados en `ubuntu-latest`, donde se configuran los entornos necesarios para compilar y ejecutar las pruebas de cada aplicación.
-
-Las herramientas y prácticas empleadas se presentan a continuación:
-
 | Herramienta o práctica | Aplicación en AutoService |
 |---|---|
-| GitHub Actions | Automatización de los procesos de compilación y pruebas mediante workflows |
-| GitHub | Almacenamiento del código fuente y gestión de eventos que activan los pipelines |
-| .NET 10 | Entorno de ejecución utilizado para compilar y probar el Backend |
-| Node.js 22 | Entorno utilizado para instalar dependencias y ejecutar el pipeline del Frontend |
-| Vue y Vite | Framework y herramienta de compilación utilizados en el Frontend |
-| `ubuntu-latest` | Runner empleado para ejecutar los jobs de integración continua |
-| GitFlow | Organización del desarrollo mediante ramas `feature/**`, `develop` y `main` |
-| Pull Requests | Revisión e integración de cambios después de las verificaciones automáticas |
-| Automated Testing | Ejecución de pruebas para comprobar el funcionamiento de los componentes |
-| Least-Privilege Permissions | Restricción de permisos de los workflows según las operaciones necesarias |
+| **GitHub Actions** | Ejecución automatizada de workflows en runners `ubuntu-latest` |
+| **.NET 10 / Node.js 22** | Entornos de compilación y ejecución para Backend y Frontend (`Vue` + `Vite`) |
+| **GitFlow y Pull Requests** | Desarrollo en ramas `feature/**`, integración a `develop` y publicación en `main` tras aprobar checks |
+| **Automated Testing** | Ejecución automática de suites de pruebas antes de integrar cambios |
+| **Least-Privilege Permissions** | Restricción explícita de permisos en CI (`permissions: contents: read`) |
+| **Java 25 / Android SDK 37** | Entorno de compilación de la aplicación nativa Android. |
+| **Gradle 9.7.1 / AGP 9.4.1** | Automatización de compilación, resolución de dependencias y ejecución de pruebas. |
+| **JUnit y Mockito** | Ejecución de pruebas unitarias y validación de componentes mediante JVM. |
+| **Android Lint** | Análisis estático de recursos, configuraciones y código Android. |
+| **JaCoCo** | Generación de reportes XML y HTML de cobertura de código. |
+| **SonarQube Cloud** | Evaluación automatizada de seguridad, fiabilidad, mantenibilidad, duplicación y cobertura. |
+| **Gradle Dependency Verification** | Verificación de integridad de dependencias mediante 840 checksums SHA-256. |
 
-**Configuración de los eventos del Backend**
-
-El workflow del Backend contempla la ejecución automática sobre las ramas principales y las ramas de funcionalidades configuradas:
+**Configuración de disparadores y permisos del Backend (`.github/workflows/ci.yml`):**
 
 ```yaml
 on:
   push:
-    branches:
-      - main
-      - develop
-      - 'feature/**'
-
+    branches: [main, develop, 'feature/**']
   pull_request:
-    branches:
-      - main
-      - develop
-```
+    branches: [main, develop]
 
-Esta configuración permite ejecutar verificaciones tanto durante el desarrollo como en los Pull Requests dirigidos a las ramas principales.
-
-**Permisos del workflow**
-
-El pipeline del Backend utiliza permisos limitados para acceder al contenido del repositorio:
-
-```yaml
 permissions:
   contents: read
 ```
 
-Con esta configuración, GitHub Actions puede descargar el código fuente necesario para ejecutar las verificaciones sin disponer de permisos de escritura innecesarios.
-
-Los workflows también permiten consultar los registros de ejecución, identificar pasos fallidos y verificar el resultado de las pruebas asociadas a cada cambio.
-
 ### 7.1.2. Build & Test Suite Pipeline Components
 
-El proceso de Continuous Integration comprende distintas etapas para el Backend y el Frontend, de acuerdo con las tecnologías y pruebas utilizadas en cada aplicación.
 
 #### Pipeline del Backend
 
-El workflow del Backend contiene un job denominado `build-and-test`, identificado en GitHub Actions como **Build and Test**.
+El Backend de AutoService implementa un pipeline automatizado mediante GitHub Actions, definido en `.github/workflows/ci.yml`. El proceso integra cinco jobs secuenciales que verifican la compilación, las pruebas automatizadas, la calidad del código, la generación del artefacto y el despliegue de la aplicación.
 
-Su ejecución utiliza el siguiente runner:
+La ejecución utiliza runners `ubuntu-latest` y el SDK de .NET 10. Las dependencias entre jobs se establecen mediante `needs`, de manera que una etapa requiere la finalización satisfactoria de la anterior.
 
-```yaml
-runs-on: ubuntu-latest
-```
-
-Las etapas principales del pipeline son las siguientes:
-
-| Orden | Componente | Herramienta o comando | Propósito |
+| Orden | Job | Implementación | Resultado esperado |
 |---:|---|---|---|
-| 1 | Checkout source code | `actions/checkout@v4` | Descargar el código fuente correspondiente al commit |
-| 2 | Setup .NET 10 | `actions/setup-dotnet@v4` | Configurar el SDK de .NET 10 |
-| 3 | Restore dependencies | `dotnet restore AutoServiceAW.sln` | Restaurar las dependencias NuGet |
-| 4 | Build solution | `dotnet build AutoServiceAW.sln --configuration Release --no-restore` | Compilar la solución en configuración Release |
-| 5 | Run automated tests | `dotnet test AutoServiceAW.sln --configuration Release --no-build --verbosity normal` | Ejecutar las pruebas automatizadas |
+| 1 | `Build` | Validaciones de seguridad, `dotnet restore` y `dotnet build` | Solución compilada satisfactoriamente |
+| 2 | `Automated Tests` | `dotnet test AutoServiceAW.sln --configuration Release` | Pruebas automatizadas aprobadas |
+| 3 | `SonarQube Quality Gate` | SonarScanner, análisis estático y cobertura mediante `dotnet-coverage` | Análisis y Quality Gate aprobados |
+| 4 | `Publish` | `dotnet publish` y `actions/upload-artifact@v4` | Artefacto distribuible generado |
+| 5 | `Deploy to Render` | Render API, verificación del commit y comprobación HTTP | Versión desplegada y operativa |
 
-Adicionalmente, el pipeline incluye una verificación de seguridad para detectar archivos no permitidos o ajenos al contenido esperado del repositorio.
+Las etapas de compilación y pruebas se ejecutan ante los eventos configurados de `push` y `pull_request`. El análisis de SonarQube se ejecuta en las ramas de integración y en los Pull Requests internos. El despliegue a producción se restringe a los eventos `push` sobre `main`.
 
-El proceso general puede representarse de la siguiente manera:
+La ejecución #124 de GitHub Actions, correspondiente al commit `8967ba4` de `main`, registró el estado `Success`, con los cinco jobs aprobados, un artefacto publicado y una duración total de 3 minutos y 47 segundos.
 
-```text
-Push / Pull Request
-        |
-        v
-Checkout source code
-        |
-        v
-Security file validation
-        |
-        v
-Setup .NET 10
-        |
-        v
-Restore dependencies
-        |
-        v
-Build solution (Release)
-        |
-        v
-Run automated tests
-        |
-        v
-Continuous Integration validation
-```
-
-La restauración de dependencias se realiza mediante:
-
-```bash
-dotnet restore AutoServiceAW.sln
-```
-
-Posteriormente, se ejecuta la compilación utilizando la opción `--no-restore`:
-
-```bash
-dotnet build AutoServiceAW.sln --configuration Release --no-restore
-```
-
-Esta opción evita repetir la restauración de paquetes durante la compilación.
-
-Una vez generado el proyecto, se ejecutan las pruebas con `--no-build`:
-
-```bash
-dotnet test AutoServiceAW.sln --configuration Release --no-build --verbosity normal
-```
-
-De esta manera, las pruebas utilizan los componentes compilados previamente y permiten verificar su funcionamiento antes de completar el pipeline.
-
-**Resultados de las pruebas automatizadas del Backend**
-
-La solución `AutoServiceAW.sln` comprende el proyecto principal del Backend y el proyecto de pruebas `AutoServiceAW.API.Tests`.
-
-Las pruebas incluyen verificaciones unitarias, de integración, BDD y de aceptación, correspondientes a las funcionalidades documentadas en el Capítulo VI.
-
-La documentación anterior registraba una línea base de 31 pruebas automatizadas. Después de las actualizaciones realizadas en el Backend, la ejecución registrada en GitHub Actions presentó los siguientes resultados:
-
-| Indicador | Resultado |
-|---|---|
-| Pruebas ejecutadas | 98 |
-| Pruebas aprobadas | 98 |
-| Pruebas fallidas | 0 |
-| Pruebas omitidas | 0 |
-| Estado del pipeline | Success |
-
-Entre las verificaciones incorporadas se encuentran las pruebas relacionadas con la validación de identificadores y el control de acceso a vehículos según el taller autenticado.
-
-La ejecución automatizada permitió comprobar que los cambios de seguridad no afectaron los escenarios existentes y que la solución continuaba compilando correctamente.
+La suite de pruebas automatizadas del Backend registró 98 pruebas aprobadas, sin fallos ni omisiones, incluyendo verificaciones unitarias, de integración, BDD y aceptación.
 
 ![Resultados de las pruebas automatizadas del Backend en GitHub Actions](../assets/images/chapter-7/chapter-7-backend-ci-automated-tests.png)
 
-*Figura 7.1. Ejecución del pipeline Backend Continuous Integration y resultado satisfactorio de las 98 pruebas automatizadas en GitHub Actions.*
+*Figura 7.1. Resultados de la ejecución de las pruebas automatizadas del Backend en GitHub Actions.*
 
-El resultado `Success` confirma que las etapas de compilación y pruebas finalizaron correctamente para la ejecución presentada. Estas verificaciones forman parte del proceso utilizado antes de integrar cambios en el Backend.
+
+![Pipeline completo de integración, calidad y despliegue del Backend](../assets/images/chapter-7/07-09-backend-cicd-complete.png)
+
+*Figura 7.2. Pipeline automatizado del Backend de AutoService con cinco jobs ejecutados satisfactoriamente mediante GitHub Actions.*
+
+La evidencia de pruebas unitarias, de integración y de aceptación del Backend se desarrolla en el Capítulo VI, mientras que la publicación y el despliegue se detallan en las secciones 7.2 y 7.3.
+
 
 #### Pipeline del Frontend
 
-El Frontend dispone de un workflow independiente denominado **Vue Continuous Integration**, definido en el archivo `.github/workflows/vue-ci.yml`.
+El workflow **AutoService Web CI/CD** (`.github/workflows/vue-ci.yml`) organiza tres jobs dependientes: `Continuous Integration`, `Publish` y `Deploy to Vercel`. Se activa con `push` a `main`, `master`, `develop`, `feature/**` y `fix/**`; con `pull_request` dirigido a `main`, `master` o `develop`; y mediante ejecución manual con las opciones `preview` y `production-build-only`.
 
-Este pipeline utiliza Node.js 22, Vue y Vite, además de herramientas para la ejecución de pruebas automatizadas End-to-End.
+| Orden | Actividad de Continuous Integration | Implementación |
+|---:|---|---|
+| 1 | Preparación y seguridad | Checkout con historial, Node.js 22 y comprobación de archivos y scripts de inicio |
+| 2 | Dependencias y pruebas | `npm ci` y `npm test` para las suites unitarias, de integración y BDD |
+| 3 | Compilación | `npm run build` genera la aplicación con Vite |
+| 4 | Pruebas E2E | `npm run test:e2e` ejecuta los recorridos del navegador contra una API simulada local |
+| 5 | Análisis de calidad | SonarQube Cloud analiza los Pull Requests y los `push` a `main`; el scanner espera el Quality Gate |
 
-Las principales etapas del proceso son las siguientes:
+Si una actividad de integración falla, los jobs dependientes no continúan. La ejecución del Pull Request #34 aprobó el Quality Gate y la ejecución #250 en `main` completó los tres jobs. En las evidencias se registraron 97 pruebas Vitest y 16 E2E aprobadas. Las pruebas E2E utilizan una API simulada y no verifican por sí solas la persistencia del Backend de producción.
 
-| Orden | Componente | Herramienta o comando | Propósito |
+![Ejecución de los tres jobs del pipeline web en main](../assets/images/chapter-7/web-ci-cd-main-250.png)
+
+*Figura 7.3. Ejecución #250 del pipeline web en `main`, con integración, publicación y despliegue a Vercel completados.*
+
+![Quality Gate aprobado para el Pull Request web 34](../assets/images/chapter-7/web-ci-cd-sonar-pr34.png)
+
+*Figura 7.3a. Resultado del Quality Gate de SonarQube Cloud y comprobaciones del Pull Request web #34.*
+
+---
+
+#### Pipeline de la aplicación Native Mobile
+
+La integración continua de AutoService Mobile se implementó mediante GitHub Actions, utilizando el workflow `AutoService Mobile CI`, ubicado en `.github/workflows/android-ci.yml`.
+
+El pipeline se ejecuta automáticamente ante eventos `push` y `pull_request` sobre las ramas `develop` y `main`, permitiendo verificar la calidad del código antes y después de integrar cambios.
+
+La aplicación utiliza Kotlin, Jetpack Compose, Java 25, Android SDK 37 y Gradle como herramienta de automatización.
+
+**Componentes del pipeline:**
+
+| Orden | Etapa | Comando o acción | Propósito |
 |---:|---|---|---|
-| 1 | Checkout repository | `actions/checkout@v4` | Obtener el código fuente del commit o Pull Request |
-| 2 | Setup Node.js | `actions/setup-node@v4` | Configurar Node.js 22 y la caché de dependencias |
-| 3 | Install dependencies | `npm ci` | Instalar las dependencias definidas en `package-lock.json` |
-| 4 | Run E2E tests | `npm run dev`, `npx wait-on` y `npm run test:e2e` | Ejecutar pruebas automatizadas sobre la aplicación |
-| 5 | Build Vue app | `npx vite build` | Generar los archivos optimizados para producción |
+| 1 | Build | `./gradlew :app:assembleDebug` | Compilar la aplicación y verificar la generación del APK Debug. |
+| 2 | Automated Tests | `./gradlew :app:testDebugUnitTest` | Ejecutar las pruebas automatizadas JVM y generar reportes de resultados. |
+| 3 | SonarQube Quality Gate | Android Lint, JaCoCo y Gradle Sonar Scanner | Evaluar la calidad del código y comprobar el cumplimiento del Quality Gate. |
+| 4 | Publish APK | `actions/upload-artifact@v4` | Publicar el APK Debug como artefacto descargable. |
 
-El proceso general del Frontend se organiza de la siguiente manera:
+**Flujo de integración continua:**
 
-```text
-Push / Pull Request
-        |
-        v
-Checkout repository
-        |
-        v
-Setup Node.js 22
-        |
-        v
-Install dependencies
-        |
-        v
-Run E2E tests
-        |
-        v
-Build Vue app (Vite)
-        |
-        v
-Continuous Integration validation
-```
+    Push / Pull Request
+           |
+         Build
+           |
+    Automated Tests
+           |
+    SonarQube Quality Gate
+           |
+       Publish APK
 
-**Instalación de dependencias**
+Como mecanismos adicionales de seguridad, se incorporó la verificación de dependencias mediante SHA-256, la restricción de comunicaciones HTTP sin cifrar y la ofuscación del código Release mediante R8.
 
-La instalación de dependencias se realiza mediante:
+**Resultados del pipeline en la rama feature:**
 
-```bash
-npm ci
-```
+La ejecución #30 del workflow obtuvo la aprobación de las cuatro etapas del pipeline, con una duración de reejecución de 5 minutos y 25 segundos.
 
-Este comando utiliza las versiones registradas en `package-lock.json`, permitiendo reproducir el entorno utilizado durante la ejecución del pipeline.
+![Pipeline Mobile CI aprobado](../assets/images/chapter-7/Mobile_CI_30_Pipeline_Success_SonarQube.png)
 
-**Ejecución de pruebas End-to-End**
+*Figura. Ejecución exitosa del pipeline de integración continua de AutoService Mobile con SonarQube Cloud.*
 
-La etapa de pruebas inicia el servidor de desarrollo y espera a que la aplicación se encuentre disponible antes de ejecutar los escenarios automatizados:
+**Validación del Pull Request:**
 
-```bash
-npm run dev &
-npx wait-on http://localhost:5173
-npm run test:e2e
-```
+El Pull Request #24, correspondiente a la rama `feature/mobile-complete-ci`, obtuvo seis comprobaciones exitosas, un Quality Gate aprobado y ausencia de conflictos con la rama `develop`.
 
-Las pruebas End-to-End permiten verificar el comportamiento de la interfaz y la interacción con sus componentes mediante un navegador ejecutado en modo Headless.
+![Validación del Pull Request Mobile](../assets/images/chapter-7/Mobile_PR_24_QualityGate_AllChecks_Passed.png)
 
-De acuerdo con la suite documentada para el Frontend, se contemplan **5 pruebas automatizadas End-to-End**, relacionadas con los módulos de Mechanic y Workshop Operations.
+*Figura. Validación de calidad y aprobación de checks del Pull Request #24 mediante GitHub Actions y SonarQube Cloud.*
 
-**Compilación del Frontend**
+**Resultados finales en la rama main:**
 
-Finalmente, la aplicación se compila mediante Vite:
+Después de integrar el Pull Request #25, la ejecución #34 del pipeline confirmó el funcionamiento de las cuatro etapas sobre la rama principal, con una duración de 10 minutos y 35 segundos y tres artefactos generados.
 
-```bash
-npx vite build
-```
+![Pipeline Mobile CI en main](../assets/images/chapter-7/Mobile_CI_34_Main_Pipeline_Success.png)
 
-Este proceso genera los archivos estáticos optimizados en el directorio `dist`, utilizados posteriormente durante el despliegue de la aplicación.
+*Figura. Ejecución exitosa del pipeline Mobile CI en la rama main, commit a861169.*
 
-![Ejecución del pipeline de Continuous Integration del Frontend](../assets/images/chapter-7/frontend-continous-integration-success.png)
+**Alcance de la cobertura de código:**
 
-*Figura 7.2. Ejecución satisfactoria del workflow Vue Continuous Integration mediante GitHub Actions.*
+JaCoCo permite medir la cobertura obtenida mediante las pruebas JVM. Se incorporaron siete pruebas unitarias para la clase `StockAvailability`, alcanzando el 100 % de cobertura de líneas y ramas en dicha clase.
 
-La ejecución de los workflows de Backend y Frontend permite verificar de manera independiente los componentes principales de AutoService, identificando errores de compilación y fallos en las pruebas automatizadas antes de su integración en las ramas principales.
-
+La medición excluye temporalmente los archivos `TaskPartsAvailabilityPanel.kt` y `ManagementScreen.kt`, correspondientes a interfaces Jetpack Compose. Estos archivos permanecen sujetos al análisis estático de SonarQube, quedando pendiente ampliar su cobertura mediante pruebas de interfaz.
 
 ## 7.2. Continuous Delivery
 
-La estrategia de Continuous Delivery de AutoService se implementó mediante un workflow de GitHub Actions encargado de compilar, publicar y empaquetar una versión distribuible del Backend. Las versiones se identifican mediante Git Tags, siguiendo el esquema de Semantic Versioning.
-
-El workflow se encuentra definido en el archivo:
-
-```text
-.github/workflows/release.yml
-```
-
-Y recibe el nombre:
-
-```text
-Build and Release ASP.NET Core
-```
-
-A diferencia del pipeline de Continuous Integration, este workflow no se ejecuta ante cada cambio del repositorio. Su activación ocurre cuando se publica un tag que cumple con el siguiente patrón:
-
-```text
-v*.*.*
-```
-
-Esta configuración permite identificar versiones específicas del código fuente y generar los archivos necesarios para su distribución.
-
-### Versiones publicadas
-
-La primera versión estable documentada del Backend corresponde al tag `v1.0.0`, creado a partir de un estado validado de la rama `main`.
-
-La publicación del tag activó el workflow `Build and Release ASP.NET Core`, cuya ejecución finalizó satisfactoriamente.
-
-![Ejecución satisfactoria del workflow de Continuous Delivery](../assets/images/chapter-7/chapter-7-continuous-delivery-workflow-success.png)
-
-*Figura 7.3. Ejecución satisfactoria del workflow Build and Release ASP.NET Core para la versión v1.0.0.*
-
-Como resultado, GitHub Actions generó el GitHub Release `v1.0.0`, que incluyó el archivo comprimido `AutoServiceAW.zip` con los componentes necesarios para distribuir el Backend.
-
-![GitHub Release v1.0.0 generado por el pipeline](../assets/images/chapter-7/chapter-7-continuous-delivery-github-release.png)
-
-*Figura 7.4. Publicación del GitHub Release v1.0.0 con el artefacto AutoServiceAW.zip.*
-
-Posteriormente, se publicó la versión `v1.0.1`, utilizando el mismo mecanismo automatizado de generación de releases. El workflow se ejecutó correctamente y produjo un nuevo artefacto `AutoServiceAW.zip`, de aproximadamente 4.32 MB.
-
-| Versión | Mecanismo de publicación | Artefacto generado |
-|---|---|---|
-| `v1.0.0` | Git Tag y GitHub Actions | `AutoServiceAW.zip` |
-| `v1.0.1` | Git Tag y GitHub Actions | `AutoServiceAW.zip` |
-
-![GitHub Release v1.0.1 del Backend de AutoService](../assets/images/chapter-7/chapter-7-backend-github-release-v1.0.1.png)
-
-*Figura 7.5. GitHub Release v1.0.1 con el archivo AutoServiceAW.zip generado mediante GitHub Actions.*
-
-Cada release queda asociado al commit identificado por su tag. Por esta razón, el artefacto de `v1.0.1` representa el estado del código correspondiente a esa versión y no necesariamente los cambios incorporados posteriormente en la rama `main`.
+La entrega continua del Backend se automatiza mediante el workflow `Build and Release ASP.NET Core` (`.github/workflows/release.yml`), encargado de compilar, publicar y empaquetar versiones distribuibles del Backend cada vez que se crea un Git Tag bajo el esquema de Semantic Versioning (`v*.*.*`).
 
 ### 7.2.1. Tools and Practices
 
-La implementación de Continuous Delivery utiliza GitHub Actions para automatizar la generación de versiones distribuibles y GitHub Releases para almacenar los artefactos publicados.
-
-Las herramientas y prácticas empleadas se presentan a continuación:
-
 | Herramienta o práctica | Aplicación en AutoService |
 |---|---|
-| GitHub Actions | Automatización de la compilación, publicación, empaquetado y generación de releases |
-| Git Tags | Identificación de versiones específicas del código fuente |
-| Semantic Versioning | Organización de versiones mediante el formato `vMAJOR.MINOR.PATCH` |
-| GitHub Releases | Publicación y almacenamiento de las versiones generadas |
-| .NET 10 | Entorno utilizado para compilar y publicar el Backend |
-| `dotnet publish` | Generación de los archivos distribuibles de la aplicación |
-| ZIP artifact | Empaquetado de la aplicación mediante `AutoServiceAW.zip` |
-| `softprops/action-gh-release` | Creación automática del GitHub Release y carga del artefacto |
-| `ubuntu-latest` | Runner utilizado para ejecutar el workflow |
+| **GitHub Actions** | Automatización del empaquetado y generación de releases en `ubuntu-latest` |
+| **Git Tags + Semantic Versioning** | Activación del workflow mediante etiquetas `vMAJOR.MINOR.PATCH` (`v*.*.*`) |
+| **`.NET 10` y `dotnet publish`** | Compilación en modo `Release` y generación de archivos distribuibles |
+| **GitHub Releases (`softprops/action-gh-release`)** | Publicación del artefacto comprimido `AutoServiceAW.zip` (con referencia fija por SHA y permiso `contents: write`) |
+| **Gradle Assemble Release** | Generación automatizada del APK Release de AutoService Mobile. |
+| **R8** | Optimización, reducción y ofuscación del código de la aplicación Android. |
+| **GitHub Actions Secrets** | Almacenamiento seguro de las credenciales utilizadas para firmar el APK. |
+| **Android Keystore** | Firma digital de los artefactos distribuibles de la aplicación. |
+| **APK Signer** | Verificación de la firma digital del APK generado. |
+| **GitHub Actions Artifacts** | Publicación del APK Release firmado para su descarga y distribución. |
 
-#### Activación mediante Git Tags
-
-El workflow utiliza la siguiente configuración:
+**Activación y permisos del workflow:**
 
 ```yaml
 on:
   push:
     tags:
       - 'v*.*.*'
-```
 
-De esta forma, la publicación de un tag como `v1.0.0` o `v1.0.1` activa el proceso de generación de una versión distribuible.
-
-La nomenclatura utilizada sigue el formato:
-
-```text
-vMAJOR.MINOR.PATCH
-```
-
-En este esquema, `MAJOR` identifica cambios mayores, `MINOR` corresponde a cambios funcionales compatibles y `PATCH` identifica modificaciones correctivas compatibles con la versión anterior.
-
-La relación entre el código fuente y las versiones publicadas se representa mediante el siguiente flujo:
-
-```text
-Código fuente del Backend
-          |
-          v
-Commit seleccionado en main
-          |
-          v
-Git Tag (v1.0.0 / v1.0.1)
-          |
-          v
-GitHub Actions
-          |
-          v
-Build and Release ASP.NET Core
-          |
-          v
-GitHub Release
-          |
-          v
-AutoServiceAW.zip
-```
-
-Cada versión conserva una referencia al estado del repositorio utilizado para su construcción.
-
-#### Permisos y publicación del release
-
-Para crear un GitHub Release, el workflow requiere permisos de escritura sobre el contenido del repositorio:
-
-```yaml
 permissions:
   contents: write
 ```
 
-Este permiso permite publicar una versión y adjuntar el archivo ZIP generado.
+**Versiones publicadas:**
 
-La creación del release utiliza la acción `softprops/action-gh-release`. En la configuración de seguridad del workflow se emplea una referencia fija por SHA para identificar la versión de la acción utilizada y evitar modificaciones inesperadas de la dependencia.
+| Versión | Mecanismo | Artefacto generado | Observación |
+|---|---|---|---|
+| `v1.0.0` | Git Tag en `main` + GitHub Actions | `AutoServiceAW.zip` | Primer release estable documentado del Backend |
+| `v1.0.1` | Git Tag en `main` + GitHub Actions | `AutoServiceAW.zip` (~4.32 MB) | Versión correctiva posterior asociada a su commit específico |
 
-La publicación contiene el nombre de la versión, el Git Tag correspondiente y el artefacto generado durante el pipeline.
+![Ejecución satisfactoria del workflow de Continuous Delivery](../assets/images/chapter-7/chapter-7-continuous-delivery-workflow-success.png)
+
+*Figura 7.4. Ejecución satisfactoria del workflow Build and Release ASP.NET Core para la versión v1.0.0.*
+
+![GitHub Release v1.0.0 generado por el pipeline](../assets/images/chapter-7/chapter-7-continuous-delivery-github-release.png)
+
+*Figura 7.5. Publicación del GitHub Release v1.0.0 con el artefacto AutoServiceAW.zip.*
+
+
+![GitHub Release v1.0.1 del Backend de AutoService](../assets/images/chapter-7/chapter-7-backend-github-release-v1.0.1.png)
+
+*Figura 7.6. GitHub Release v1.0.1 con el archivo AutoServiceAW.zip generado mediante GitHub Actions.*
+
+Además de la publicación versionada mediante GitHub Releases, el workflow principal incorpora el job `Publish`, ejecutado después de la aprobación del Quality Gate. Este job utiliza `dotnet publish` para generar los archivos distribuibles de la RESTful API y `actions/upload-artifact@v4` para almacenarlos como artefactos de la ejecución.
+
+![Artefacto generado por el job Publish de GitHub Actions](../assets/images/chapter-7/07-11-backend-publish-artifact.png)
+
+*Figura 7.7. Artefacto distribuible del Backend generado automáticamente durante la ejecución del pipeline de GitHub Actions.*
+
 
 ### 7.2.2. Stages Deployment Pipeline Components
 
-El pipeline de Continuous Delivery contiene un job denominado `release`, ejecutado mediante un runner `ubuntu-latest`.
+#### Continuous Delivery del Frontend Web
 
-El proceso comprende las siguientes etapas:
+El job `Publish` del workflow web requiere que `Continuous Integration` termine satisfactoriamente. Para ejecuciones de verificación genera la aplicación y conserva `dist` como artefacto. Para un `push` a `main` y las ejecuciones manuales seleccionadas, obtiene la configuración del proyecto, construye el artefacto de Vercel y verifica que incluya la URL de la API. El artefacto de la ejecución se conserva durante un día y se entrega al job de despliegue cuando corresponde.
 
-| Orden | Etapa | Herramienta o comando | Propósito |
+| Orden | Actividad de Continuous Delivery | Implementación |
+|---:|---|---|
+| 1 | Preparación | Descarga el código, configura Node.js 22 e instala dependencias con `npm ci`. |
+| 2 | Compilación de verificación | En `push` a ramas de trabajo y Pull Requests, ejecuta `npm run build` y guarda `dist` como artefacto. |
+| 3 | Configuración para Vercel | En `push` a `main` o ejecución manual, instala Vercel CLI y obtiene la configuración del entorno correspondiente. |
+| 4 | Construcción y validación | Verifica la URL de la API, ejecuta `vercel build` para el entorno seleccionado y comprueba que la URL esté incluida en el resultado. |
+| 5 | Publicación del artefacto | Conserva el resultado de Vercel como artefacto de GitHub Actions durante un día. |
+
+Las actividades de verificación y de construcción para Vercel se ejecutan según el evento; no todos los pasos de la tabla se ejecutan en una misma ejecución.
+
+#### Continuous Delivery del Backend
+
+El job `release` ejecuta ocho pasos secuenciales para construir el artefacto y adjuntarlo al GitHub Release correspondiente:
+
+| Orden | Etapa | Comando o acción | Propósito |
 |---:|---|---|---|
-| 1 | Checkout source code | `actions/checkout@v4` | Obtener el código fuente asociado al tag |
+| 1 | Checkout source code | `actions/checkout@v4` | Obtener el código asociado al tag |
 | 2 | Setup .NET 10 | `actions/setup-dotnet@v4` | Configurar el SDK de .NET 10 |
-| 3 | Restore dependencies | `dotnet restore` | Restaurar las dependencias del proyecto |
-| 4 | Build solution | `dotnet build --configuration Release --no-restore` | Compilar el Backend en modo Release |
-| 5 | Publish application | `dotnet publish --configuration Release --no-build --output publish` | Generar los archivos distribuibles |
+| 3 | Restore dependencies | `dotnet restore AutoServiceAW.API/AutoServiceAW.API.csproj` | Restaurar paquetes NuGet del proyecto API |
+| 4 | Build solution | `dotnet build AutoServiceAW.API/AutoServiceAW.API.csproj --configuration Release --no-restore` | Compilar en configuración Release |
+| 5 | Publish application | `dotnet publish AutoServiceAW.API/AutoServiceAW.API.csproj --configuration Release --no-build --output publish` | Generar los binarios distribuibles en `publish` |
 | 6 | Package artifact | `zip -r ../AutoServiceAW.zip .` | Comprimir los archivos publicados |
-| 7 | Create GitHub Release | `softprops/action-gh-release` | Crear el release correspondiente al tag |
-| 8 | Upload artifact | `files: AutoServiceAW.zip` | Adjuntar el archivo ZIP al release |
-
-#### Restauración de dependencias
-
-La restauración de dependencias se realiza sobre el proyecto principal del Backend:
-
-```bash
-dotnet restore AutoServiceAW.API/AutoServiceAW.API.csproj
-```
-
-Esta operación descarga y prepara los paquetes NuGet necesarios para compilar la aplicación.
-
-#### Compilación del Backend
-
-Posteriormente, se ejecuta la compilación en configuración `Release`:
-
-```bash
-dotnet build AutoServiceAW.API/AutoServiceAW.API.csproj \
-  --configuration Release \
-  --no-restore
-```
-
-La opción `--no-restore` evita repetir la restauración de dependencias ejecutada en la etapa anterior.
-
-#### Publicación de la aplicación
-
-Después de la compilación, el comando `dotnet publish` genera los archivos necesarios para distribuir y ejecutar la aplicación:
-
-```bash
-dotnet publish AutoServiceAW.API/AutoServiceAW.API.csproj \
-  --configuration Release \
-  --no-build \
-  --output publish
-```
-
-La opción `--no-build` permite utilizar los resultados de la compilación anterior, mientras que `--output publish` establece el directorio donde se almacenarán los archivos publicados.
-
-#### Generación del artefacto ZIP
-
-Los archivos generados se comprimen en un único artefacto:
+| 7 | Create GitHub Release | `softprops/action-gh-release` (`tag_name: ${{ github.ref_name }}`) | Crear el release con el nombre del tag |
+| 8 | Upload artifact | `files: AutoServiceAW.zip` | Adjuntar el paquete comprimido al release |
 
 ```text
-AutoServiceAW.zip
+Commit en main -> Git Tag (v*.*.*) -> Checkout -> Setup .NET 10 -> Restore -> Build Release -> dotnet publish -> zip AutoServiceAW.zip -> GitHub Release
 ```
 
-Para ello, el workflow utiliza el siguiente comando desde el directorio de publicación:
+Este proceso automatiza la generación de entregables versionados; el despliegue directo hacia el entorno de producción se gestiona por separado mediante Render, descrito en `7.3`.
 
-```bash
-zip -r ../AutoServiceAW.zip .
-```
+El proceso de entrega cuenta con dos mecanismos complementarios. El workflow `release.yml` genera paquetes ZIP versionados a partir de Git Tags y los distribuye mediante GitHub Releases. Por su parte, el job `Publish` de `ci.yml` produce un artefacto asociado directamente al commit verificado por las etapas anteriores del pipeline. Este último artefacto permite conservar una salida reproducible de la compilación y vincularla con la ejecución automatizada.
 
-El archivo resultante contiene los componentes necesarios para distribuir la aplicación ASP.NET Core.
+---
 
-#### Creación del GitHub Release
+#### Continuous Delivery de la aplicación Native Mobile
 
-La etapa final utiliza `softprops/action-gh-release` para crear una publicación asociada al Git Tag que activó el workflow.
+La entrega continua de AutoService Mobile se implementó mediante el workflow `AutoService Mobile CD`, ubicado en `.github/workflows/android-cd.yml`.
 
-La configuración de los datos del release es la siguiente:
+El pipeline se activa mediante el evento `workflow_dispatch` y restringe su ejecución a la rama `main`. Su propósito es generar una versión Release optimizada, firmada digitalmente y disponible para su distribución.
 
-```yaml
-with:
-  tag_name: ${{ github.ref_name }}
-  name: Release ${{ github.ref_name }}
-  files: AutoServiceAW.zip
-```
+**Componentes del pipeline de entrega continua:**
 
-La expresión `${{ github.ref_name }}` permite obtener el nombre del tag correspondiente a la ejecución, mientras que `files` identifica el artefacto que será adjuntado al release.
+| Orden | Etapa | Propósito |
+|---:|---|---|
+| 1 | Checkout repository | Obtener el código fuente de la rama main. |
+| 2 | Set up Java and Android SDK | Configurar Java 25 y Android SDK 37. |
+| 3 | Run unit tests | Verificar las pruebas automatizadas antes de generar la entrega. |
+| 4 | Restore signing keystore | Recuperar temporalmente el certificado de firma desde GitHub Secrets. |
+| 5 | Build signed Release APK | Compilar, optimizar, ofuscar y firmar digitalmente la aplicación. |
+| 6 | Verify APK signature | Validar la firma digital mediante la herramienta APK Signer. |
+| 7 | Upload signed Release APK | Publicar el APK firmado como artefacto descargable. |
+| 8 | Remove temporary keystore | Eliminar el archivo temporal de firma del entorno de ejecución. |
 
-De esta forma, el mismo workflow puede generar publicaciones para diferentes versiones sin modificar manualmente el nombre del archivo ni el identificador de la versión.
+**Flujo de entrega continua:**
 
-#### Flujo del pipeline
-
-El proceso de Continuous Delivery se representa de la siguiente manera:
-
-```text
-Commit seleccionado en main
-           |
-           v
-Crear Git Tag
-           |
-           v
-Push del tag a GitHub
-           |
-           v
-Checkout source code
-           |
-           v
-Setup .NET 10
-           |
-           v
-Restore dependencies
-           |
-           v
-Build Release
-           |
-           v
-dotnet publish
-           |
-           v
-Generar AutoServiceAW.zip
-           |
-           v
-Crear GitHub Release
-           |
-           v
-Adjuntar artefacto ZIP
-```
-
-Las ejecuciones documentadas para `v1.0.0` y `v1.0.1` permitieron generar correctamente los archivos distribuibles del Backend y publicarlos mediante GitHub Releases.
-
-Este proceso corresponde a **Continuous Delivery**, ya que automatiza la preparación y publicación de una versión distribuible de la aplicación.
-
-El workflow `release.yml` no realiza directamente el despliegue del Backend en Render. La actualización del entorno de producción utiliza un proceso independiente, descrito en el apartado 7.3. Continuous Deployment.
-
-
-
-## 7.3. Continuous Deployment
-
-El proceso de Continuous Deployment de AutoService se implementó mediante la integración de GitHub, GitHub Actions y Render. Esta configuración permite desplegar automáticamente las actualizaciones del Backend en el entorno de producción después de que los controles de Continuous Integration asociados al commit hayan finalizado correctamente.
-
-El Backend se encuentra desplegado como un Web Service basado en Docker dentro de Render. El servicio utiliza como fuente el repositorio:
-
-```text
-upc-shift-tech-solutions-team-1/autoservice-backend
-```
-
-La rama configurada para producción es:
-
-```text
-main
-```
-
-Render utiliza el siguiente archivo para construir la imagen de la aplicación:
-
-```text
-./AutoServiceAW.API/Dockerfile
-```
-
-La configuración del servicio permite construir y ejecutar el Backend de ASP.NET Core 10 utilizando el código disponible en la rama `main`.
-
-![Configuración del servicio de producción en Render](../assets/images/chapter-7/chapter-7-continuous-deployment-render-configuration.png)
-
-*Figura 7.6. Configuración del servicio de producción en Render utilizando la rama main y el Dockerfile del Backend.*
-
-### Configuración del despliegue automático
-
-El servicio de Render tiene habilitada la opción de Auto-Deploy con la siguiente configuración:
-
-```text
-After CI Checks Pass
-```
-
-Esta opción establece que Render debe esperar a que los checks de Continuous Integration asociados al commit finalicen satisfactoriamente antes de iniciar el despliegue.
-
-En el Backend, las verificaciones se realizan mediante GitHub Actions e incluyen la restauración de dependencias, compilación de la solución y ejecución de pruebas automatizadas.
-
-La ejecución correspondiente a los cambios recientes registró **98 pruebas aprobadas y 0 fallidas**, con el workflow de Continuous Integration finalizado correctamente.
-
-![Configuración de Auto-Deploy en Render](../assets/images/chapter-7/chapter-7-backend-render-auto-deploy.png)
-
-*Figura 7.7. Configuración de Auto-Deploy en Render mediante la opción After CI Checks Pass.*
-
-Esta configuración relaciona el proceso de integración continua con el despliegue de producción. Los cambios enviados a `main` son evaluados por GitHub Actions antes de que Render inicie la construcción de la nueva versión, siempre que los checks requeridos se encuentren configurados y se ejecuten para el commit correspondiente.
-
-### 7.3.1. Tools and Practices
-
-El proceso de Continuous Deployment utiliza herramientas de control de versiones, automatización, contenedores y servicios en la nube.
-
-| Herramienta o práctica | Aplicación en AutoService |
-|---|---|
-| GitHub | Almacena el código fuente y mantiene la rama `main` utilizada como fuente de producción |
-| GitHub Actions | Ejecuta las verificaciones de Continuous Integration asociadas a los cambios del Backend |
-| Render | Construye y despliega la RESTful API en el entorno de producción |
-| Docker | Define el entorno de construcción y ejecución de la aplicación |
-| ASP.NET Core 10 | Framework utilizado por el Backend |
-| Railway | Aloja la base de datos MySQL utilizada por la aplicación en producción |
-| Environment Variables | Permiten establecer configuraciones del entorno sin incorporarlas directamente al código fuente |
-| Auto-Deploy | Inicia el despliegue después de la aprobación de los checks de CI |
-| Health Check | Permite consultar el estado operativo del servicio desplegado |
-
-#### Integración entre GitHub Actions y Render
-
-El proceso de despliegue se inicia a partir de los cambios integrados en la rama `main`.
-
-El flujo de integración y despliegue se representa de la siguiente manera:
-
-```text
-Cambios desarrollados
+    Rama main
         |
-        v
-Pull Request hacia develop
+    Manual workflow dispatch
         |
-        v
-Integración en develop
+    Automated Unit Tests
         |
-        v
-Pull Request hacia main
+    Restore Signing Keystore
         |
-        v
-Integración en main
+    Build Release APK + R8
         |
-        v
-GitHub Actions CI
+    Digital Signature Verification
         |
-        v
-Restore dependencies
-        |
-        v
-Build solution
-        |
-        v
-Automated Tests
-        |
-        v
-CI Checks Pass
-        |
-        v
-Render Auto-Deploy
-        |
-        v
-Docker Build
-        |
-        v
-RESTful API en producción
-```
+    Publish Signed Release APK
 
-En este proceso, GitHub Actions realiza las validaciones del código, mientras que Render se encarga de construir y ejecutar la aplicación en el entorno de producción.
+**Seguridad del proceso de firma:**
 
-La actualización del Backend se realiza a partir de la rama `main`. Por tanto, el despliegue automático de Render es independiente del workflow `release.yml`, utilizado para generar los archivos ZIP documentados en Continuous Delivery.
+Las credenciales de firma se administran mediante GitHub Actions Secrets, dentro del entorno `mobile-release`:
 
-#### Configuración mediante variables de entorno
+- `AUTOSERVICE_KEYSTORE_BASE64`
+- `AUTOSERVICE_STORE_PASSWORD`
+- `AUTOSERVICE_KEY_ALIAS`
+- `AUTOSERVICE_KEY_PASSWORD`
 
-La aplicación utiliza Environment Variables para establecer valores que dependen del entorno de ejecución.
+Este mecanismo evita almacenar las credenciales de firma directamente en el repositorio. El keystore temporal se elimina al finalizar la ejecución.
 
-Entre las variables utilizadas se encuentran:
+**Evidencia de ejecución del pipeline:**
 
-```text
-ConnectionStrings__DefaultConnection
-Jwt__Secret
-Database__ApplyMigrationsOnStartup
-ASPNETCORE_ENVIRONMENT
-```
+La ejecución #2 del workflow AutoService Mobile CD completó satisfactoriamente las etapas de preparación del entorno, pruebas, compilación Release, firma digital, verificación y publicación del APK.
 
-La variable `ConnectionStrings__DefaultConnection` proporciona los datos necesarios para establecer la conexión con la base de datos MySQL alojada en Railway.
+![Etapas aprobadas de Mobile CD](../assets/images/chapter-7/Mobile_CD_02_All_Steps_Passed.png)
 
-Por su parte, `Jwt__Secret` contiene la clave utilizada por el mecanismo de autenticación JWT. Su configuración mediante variables de entorno evita incorporar directamente este valor en el código fuente versionado.
+*Figura. Etapas del pipeline de entrega continua de AutoService Mobile ejecutadas satisfactoriamente mediante GitHub Actions.*
 
-La variable `Database__ApplyMigrationsOnStartup` permite controlar la aplicación de migraciones de base de datos durante el inicio del Backend, mientras que `ASPNETCORE_ENVIRONMENT` define el entorno de ejecución de ASP.NET Core.
-
-Estas configuraciones se administran desde el servicio de Render y no requieren modificar el código fuente para establecer los valores correspondientes al entorno de producción.
-
-### 7.3.2. Production Deployment Pipeline Components
-
-Render utiliza el Dockerfile del Backend para construir una imagen ejecutable de la aplicación.
-
-El archivo se encuentra en:
-
-```text
-AutoServiceAW.API/Dockerfile
-```
-
-La construcción se realiza mediante un Dockerfile multi-stage, que separa el entorno utilizado para compilar la aplicación del entorno necesario para ejecutarla.
-
-#### Etapa de construcción
-
-La primera etapa utiliza la imagen oficial del SDK de .NET 10:
-
-```dockerfile
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
-WORKDIR /src
-```
-
-Posteriormente, se copian la solución y el archivo del proyecto para realizar la restauración de dependencias:
-
-```dockerfile
-COPY AutoServiceAW.sln ./
-COPY AutoServiceAW.API/AutoServiceAW.API.csproj ./AutoServiceAW.API/
-
-RUN dotnet restore AutoServiceAW.API/AutoServiceAW.API.csproj
-```
-
-Después de restaurar las dependencias, se copia el resto del código fuente y se genera la versión de producción mediante `dotnet publish`:
-
-```dockerfile
-COPY . .
-WORKDIR /src/AutoServiceAW.API
-
-RUN dotnet publish AutoServiceAW.API.csproj \
-    -c Release \
-    -o /app/publish
-```
-
-El comando `dotnet publish` compila la aplicación y prepara los archivos necesarios para su ejecución.
-
-#### Etapa de ejecución
-
-La segunda etapa utiliza la imagen oficial de ASP.NET Core 10:
-
-```dockerfile
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
-WORKDIR /app
-
-COPY --from=build /app/publish .
-```
-
-Esta separación permite utilizar el SDK completo durante la construcción y mantener únicamente el entorno de ejecución de ASP.NET Core en la imagen final.
-
-La configuración del contenedor también contempla la ejecución mediante un usuario sin privilegios de administrador.
-
-#### Configuración del puerto
-
-El servicio se encuentra configurado para escuchar solicitudes HTTP mediante el puerto `10000`:
-
-```dockerfile
-ENV ASPNETCORE_URLS=http://+:10000
-EXPOSE 10000
-```
-
-La variable `ASPNETCORE_URLS` establece la dirección y el puerto utilizados por la aplicación dentro del contenedor.
-
-#### Inicio del Backend
-
-La aplicación se inicia mediante el siguiente comando:
-
-```dockerfile
-ENTRYPOINT ["dotnet", "AutoServiceAW.API.dll"]
-```
-
-Este comando ejecuta el ensamblado generado durante la etapa de publicación.
-
-#### Flujo de despliegue en producción
-
-El proceso utilizado por Render puede representarse de la siguiente manera:
-
-```text
-Repositorio de GitHub
-          |
-          v
-Rama main
-          |
-          v
-GitHub Actions CI
-          |
-          v
-Build + Automated Tests
-          |
-          v
-CI Success
-          |
-          v
-Render Auto-Deploy
-          |
-          v
-Lectura del Dockerfile
-          |
-          v
-.NET 10 SDK Build Stage
-          |
-          v
-dotnet restore
-          |
-          v
-dotnet publish -c Release
-          |
-          v
-ASP.NET Core Runtime Stage
-          |
-          v
-Inicio de AutoServiceAW.API.dll
-          |
-          v
-RESTful API en producción
-          |
-          v
-Conexión con Railway MySQL
-```
-
-Durante la ejecución, el Backend utiliza las variables de entorno configuradas en Render para establecer la conexión con la base de datos y acceder a los valores necesarios para la autenticación.
-
-#### Servicio desplegado
-
-La RESTful API de AutoService se encuentra publicada mediante HTTPS en la siguiente dirección:
-
-```text
-https://autoservice-backend-cnbd.onrender.com
-```
-
-Los recursos de la API utilizan la siguiente ruta base:
-
-```text
-https://autoservice-backend-cnbd.onrender.com/api/v1
-```
-
-La documentación Swagger/OpenAPI del Backend se encuentra configurada mediante la siguiente ruta:
-
-```text
-https://autoservice-backend-cnbd.onrender.com/swagger/index.html
-```
-
-El servicio también dispone de un endpoint de comprobación de estado:
-
-```text
-https://autoservice-backend-cnbd.onrender.com/health
-```
-
-La consulta de este endpoint devolvió el siguiente resultado:
-
-```text
-Healthy
-```
-
-Este resultado confirmó que la aplicación se encontraba operativa durante la verificación realizada.
-
-El despliegue de producción correspondiente al commit `d621a48`, asociado a las verificaciones de aislamiento entre talleres, fue registrado en Render con estado `Live`.
-
-La comprobación del endpoint `/health` y la disponibilidad del servicio se desarrollan con mayor detalle en el apartado 7.4, correspondiente al monitoreo del entorno de producción.
-
-
-## 7.4. Continuous Monitoring
-
-El monitoreo de AutoService comprende la revisión del estado de los servicios desplegados, los resultados de los pipelines de integración continua y los registros generados durante la ejecución de la aplicación.
-
-Para el Backend se utilizan las herramientas de supervisión de Render, los resultados de GitHub Actions y el endpoint `/health` de la RESTful API. Estas fuentes permiten comprobar la disponibilidad del servicio, revisar el resultado de los despliegues e identificar errores durante los procesos de compilación y ejecución.
-
-De manera complementaria, SonarQube Cloud proporciona indicadores relacionados con la calidad y seguridad del código, mientras que GitHub permite consultar el estado de los checks asociados a los commits y Pull Requests.
-
-### 7.4.1. Tools and Practices
-
-Las principales herramientas utilizadas para supervisar el funcionamiento del Backend de AutoService son las siguientes:
-
-| Herramienta o práctica | Aplicación en AutoService |
-|---|---|
-| Render Dashboard | Consulta del estado del servicio desplegado y de los eventos de deployment |
-| Render Logs | Revisión de los registros generados durante la construcción y ejecución del Backend |
-| GitHub Actions | Supervisión de los resultados de compilación y pruebas automatizadas |
-| GitHub Checks | Identificación del estado de las verificaciones asociadas a commits y Pull Requests |
-| SonarQube Cloud | Seguimiento de indicadores de calidad y seguridad del código |
-| Health Check | Comprobación de la disponibilidad de la RESTful API mediante el endpoint `/health` |
-| Render Metrics | Consulta de los indicadores de uso de recursos disponibles en la plataforma |
-
-#### Supervisión del servicio desplegado
-
-El Backend se encuentra alojado en Render bajo la modalidad de Web Service. La plataforma permite consultar el estado de los despliegues, identificar el commit utilizado en cada actualización y revisar los registros de ejecución de la aplicación.
-
-Los eventos de deployment permiten diferenciar los procesos que se encuentran en construcción, aquellos que presentan errores y los que han finalizado correctamente.
-
-Durante la verificación del Backend, el despliegue correspondiente al commit `d621a48` fue registrado en Render con estado `Live`, indicando que la versión desplegada se encontraba activa.
-
-#### Verificación mediante Health Check
-
-La aplicación dispone de un endpoint destinado a comprobar su estado operativo:
-
-```text
-https://autoservice-backend-cnbd.onrender.com/health
-```
-
-La consulta realizada al endpoint devolvió la siguiente respuesta:
-
-```text
-Healthy
-```
-
-Este resultado indica que la aplicación respondió satisfactoriamente a la solicitud de comprobación de estado durante la verificación.
-
-![Comprobación del estado del Backend de AutoService](../assets/images/chapter-7/chapter-7-backend-health-check.png)
-
-*Figura 7.8. Verificación del endpoint /health del Backend desplegado en Render, con respuesta Healthy.*
-
-El endpoint permite realizar una comprobación directa del servicio sin necesidad de ejecutar operaciones sobre los módulos funcionales de la aplicación.
-
-La respuesta `Healthy` confirma el resultado de la comprobación implementada, aunque no sustituye las pruebas funcionales de todos los componentes ni garantiza por sí sola la disponibilidad de cada dependencia externa.
-
-#### Supervisión de la integración continua
-
-GitHub Actions permite consultar el resultado de cada ejecución del workflow `Backend Continuous Integration`.
-
-La ejecución analizada presentó los siguientes resultados:
+**Resultados de la entrega:**
 
 | Indicador | Resultado |
 |---|---|
-| Estado del workflow | Success |
-| Pruebas automatizadas | 98 |
-| Pruebas aprobadas | 98 |
-| Pruebas fallidas | 0 |
-| Rama verificada | `main` |
+| Workflow | AutoService Mobile CD |
+| Ejecución | #2 |
+| Rama | main |
+| Commit | a861169 |
+| Estado | Success |
+| Duración | 4 minutos y 45 segundos |
+| Artefacto | autoservice-mobile-release-signed |
+| Tamaño del artefacto | 1.57 MB |
+| Retención | 14 días |
+| Firma digital | Verificada |
 
-La evidencia correspondiente a esta ejecución se presentó en el apartado 7.1.
+![Publicación del APK Release firmado](../assets/images/chapter-7/Mobile_CD_02_Signed_Release_APK_Success.png)
 
-Los registros de GitHub Actions permiten identificar la etapa donde se produce un fallo, incluyendo la restauración de dependencias, compilación de la solución y ejecución de pruebas.
+*Figura. Ejecución exitosa del pipeline Mobile CD y publicación del artefacto que contiene el APK Release firmado.*
 
-Por otro lado, SonarQube Cloud permite consultar el cumplimiento del Quality Gate y los indicadores de cobertura, confiabilidad, mantenibilidad y seguridad del código. Los resultados de este análisis se encuentran documentados en el apartado 6.2.1.2.
+La implementación permite obtener versiones distribuibles de la aplicación Android de manera automatizada y reproducible, manteniendo los mecanismos de seguridad y calidad establecidos en el pipeline de integración continua.
+
+## 7.3. Continuous Deployment
+
+El despliegue continuo del Backend se realiza mediante la integración de **GitHub**, **GitHub Actions** y **Render**. El Backend (`upc-shift-tech-solutions-team-1/autoservice-backend`) se ejecuta como un Web Service basado en Docker a partir de la rama `main` y el archivo `./AutoServiceAW.API/Dockerfile`.
+
+
+### 7.3.1. Tools and Practices
+
+El despliegue continuo del Backend se realiza mediante GitHub Actions y Render. El proceso de producción se activa sobre la rama `main`, después de completar satisfactoriamente las etapas de compilación, pruebas, análisis de calidad y publicación.
+
+| Herramienta o práctica | Aplicación en AutoService |
+|---|---|
+| **GitHub Actions** | Orquestación secuencial del pipeline CI/CD |
+| **SonarQube Cloud** | Validación del Quality Gate antes de la publicación y el despliegue |
+| **Render API** | Inicio y seguimiento automatizado del despliegue |
+| **Docker** | Construcción y ejecución del contenedor ASP.NET Core 10 |
+| **Railway MySQL** | Persistencia de datos del Backend |
+| **GitHub Secrets** | Almacenamiento seguro de `RENDER_API_KEY` |
+| **GitHub Variables** | Identificación del servicio mediante `RENDER_SERVICE_ID` |
+| **Render Environment Variables** | Configuración de la aplicación y de su conexión a la base de datos |
+
+La opción Auto-Deploy de Render se encuentra desactivada (`Off`), de modo que el inicio de los despliegues de producción se administra desde GitHub Actions.
+
+El job `Deploy to Render` utiliza la API de Render para solicitar el despliegue del commit aprobado. Posteriormente, consulta el estado del proceso, verifica que alcance `live`, comprueba la correspondencia del identificador del commit y realiza una petición HTTP al servicio desplegado.
+
+Las credenciales de acceso y las cadenas de conexión se administran mediante variables de entorno y secretos, sin incorporarlas al código fuente.
+
+![Configuración del servicio del Backend en Render](../assets/images/chapter-7/chapter-7-continuous-deployment-render-configuration.png)
+
+*Figura 7.8. Configuración del servicio Docker de AutoService en Render, vinculado a la rama main.*
+
+![Despliegue exitoso del Backend mediante la API de Render](../assets/images/chapter-7/07-10-backend-render-deployment.png)
+
+*Figura 7.9. Despliegue automatizado del commit 8967ba4 en Render, iniciado mediante API y registrado en estado Live.*
+
+
+La configuración del entorno de ejecución del Backend contempla las siguientes variables:
+
+- `ConnectionStrings__DefaultConnection`: configuración de conexión a MySQL en Railway.
+- `Jwt__Secret`: clave de firma y validación de tokens JWT.
+- `Database__ApplyMigrationsOnStartup`: control de migraciones automáticas al iniciar la aplicación.
+- `ASPNETCORE_ENVIRONMENT`: identificación del entorno de ejecución de ASP.NET Core.
+
+Los valores sensibles se administran fuera del código fuente mediante los mecanismos de configuración de Render.
+
+### 7.3.2. Production Deployment Pipeline Components
+
+#### Continuous Deployment del Frontend Web
+
+Tras un `push` a `main`, el job `Deploy to Vercel` descarga el artefacto generado por `Publish` y lo despliega en producción mediante Vercel CLI. Los Pull Requests y los `push` a ramas de trabajo no ejecutan este job de producción. La ejecución manual con destino `preview` permite un despliegue de vista previa; `production-build-only` prepara el artefacto sin desplegarlo. El despliegue de `main` se observó en la ejecución #250 y la aplicación publicada se comprobó mediante el inicio de sesión en el dominio de producción.
+
+| Orden | Actividad de Continuous Deployment | Implementación |
+|---:|---|---|
+| 1 | Comprobación de condiciones | El job requiere que `Publish` finalice correctamente y se ejecuta para `push` a `main` o una ejecución manual `preview`. |
+| 2 | Preparación del entorno | Configura Node.js 22 e instala Vercel CLI. |
+| 3 | Recuperación del artefacto | Descarga el artefacto `web-vercel-deployment` generado en `Publish`. |
+| 4 | Despliegue | Ejecuta `vercel deploy --prebuilt --prod` para producción o `vercel deploy --prebuilt` para la vista previa manual. |
+| 5 | Consulta del resultado | GitHub Actions registra el resultado del job y Vercel permite consultar el despliegue generado. |
+
+Un `push` directo a `main` actualiza la rama antes de que se ejecuten las verificaciones. Si alguna falla, las etapas dependientes se detienen, pero el commit permanece en la rama.
+
+#### Continuous Deployment del Backend
+
+Render construye la imagen de producción utilizando `AutoServiceAW.API/Dockerfile` bajo un enfoque **multi-stage** que separa la compilación (`sdk:10.0`) de la imagen final de ejecución (`aspnet:10.0` con usuario sin privilegios):
+
+```dockerfile
+# Etapa 1: Construcción
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY AutoServiceAW.sln ./
+COPY AutoServiceAW.API/AutoServiceAW.API.csproj ./AutoServiceAW.API/
+RUN dotnet restore AutoServiceAW.API/AutoServiceAW.API.csproj
+COPY . .
+WORKDIR /src/AutoServiceAW.API
+RUN dotnet publish AutoServiceAW.API.csproj -c Release -o /app/publish
+
+# Etapa 2: Ejecución
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+WORKDIR /app
+COPY --from=build /app/publish .
+ENV ASPNETCORE_URLS=http://+:10000
+EXPOSE 10000
+ENTRYPOINT ["dotnet", "AutoServiceAW.API.dll"]
+```
+
+
+**Flujo completo de despliegue en producción:**
+
+```text
+Integración en main
+       |
+       v
+GitHub Actions
+       |
+       v
+Build -> Automated Tests -> SonarQube Quality Gate
+       |
+       v
+Publish -> Artefacto del Backend
+       |
+       v
+Deploy to Render -> Render API
+       |
+       v
+Docker Build -> ASP.NET Core 10
+       |
+       v
+Backend Live -> Railway MySQL
+```
+
+La ejecución #124 corresponde al commit `8967ba4`, integrado en `main`. El mismo identificador fue registrado por Render durante el despliegue iniciado mediante API, confirmando la correspondencia entre la versión validada por GitHub Actions y la versión puesta en ejecución.
+
+
+**Endpoints del servicio desplegado (commit `8967ba4`, estado `Live`):**
+
+
+| Recurso | URL verificada |
+|---|---|
+| **Servicio base** | `https://autoservice-backend-cnbd.onrender.com` |
+| **API REST** | `https://autoservice-backend-cnbd.onrender.com/api/v1` |
+| **Swagger / OpenAPI** | `https://autoservice-backend-cnbd.onrender.com/swagger/index.html` |
+| **Health Check** | `https://autoservice-backend-cnbd.onrender.com/health` (respuesta: `Healthy`) |
+
+---
+
+#### Distribución de la aplicación Native Mobile
+
+A diferencia del Backend, la aplicación Native Mobile no requiere un servicio de alojamiento permanente para su ejecución. El pipeline de Continuous Delivery genera y publica un APK Release firmado, disponible mediante GitHub Actions Artifacts.
+
+La distribución e instalación en dispositivos Android se realiza de manera manual. Actualmente no se ha implementado un despliegue automático mediante Google Play, por lo que el alcance implementado corresponde a Continuous Delivery.
+
+## 7.4. Continuous Monitoring
+
+**Frontend Web.** GitHub Actions permite consultar los estados y registros de integración, publicación y despliegue de cada ejecución. SonarQube Cloud presenta los hallazgos de calidad y el resultado del Quality Gate de los análisis ejecutados en Pull Requests y en `main`. La configuración documentada no incorpora un informe de cobertura de pruebas web en SonarQube; los resultados de las pruebas no deben confundirse con un porcentaje de cobertura. Estas herramientas permiten revisar los resultados, sin afirmar que exista una alerta automática de disponibilidad del frontend.
+
+El monitoreo de AutoService se realiza mediante la integración de GitHub Actions, SonarQube Cloud, Render y los mecanismos de comprobación de disponibilidad de la RESTful API. Estas herramientas permiten supervisar el proceso de integración y despliegue, consultar el estado de los servicios y analizar los registros de ejecución.
+
+La estrategia de monitoreo considera tanto las verificaciones automatizadas realizadas durante el pipeline CI/CD como las herramientas de observabilidad disponibles en el entorno de producción.
+
+### 7.4.1. Tools and Practices
+
+Las herramientas de monitoreo permiten identificar errores durante la compilación, ejecución de pruebas, análisis de calidad, publicación y despliegue, así como consultar el funcionamiento del Backend desplegado.
+
+| Herramienta o práctica | Función en AutoService |
+|---|---|
+| **GitHub Actions** | Supervisión del estado de los cinco jobs del pipeline: Build, Automated Tests, SonarQube Quality Gate, Publish y Deploy to Render. |
+| **GitHub Checks** | Visualización de resultados `Success`, `Failure` y `Skipped` asociados a commits y Pull Requests. |
+| **SonarQube Cloud** | Seguimiento del Quality Gate, cobertura, confiabilidad, mantenibilidad y seguridad del código fuente. |
+| **Render Dashboard & Metrics** | Consulta del estado `Live`, historial de despliegues, duración de las ejecuciones y métricas disponibles del servicio. |
+| **Render Logs** | Inspección de registros de inicio del contenedor, solicitudes HTTP y errores durante la ejecución. |
+| **Endpoint `/health`** | Comprobación de disponibilidad de la API mediante una respuesta de estado de salud. |
+| **GitHub Actions Artifacts** | Consulta de los artefactos generados por el job Publish y asociados a una ejecución del pipeline. |
+
+El workflow `Backend Continuous Integration` utiliza dependencias entre jobs mediante `needs`, de manera que una etapa posterior solo se ejecuta cuando la anterior finaliza satisfactoriamente.
+
+La ejecución #124 de GitHub Actions, correspondiente al commit `8967ba4` de la rama `main`, registró el estado `Success` en los cinco jobs y una duración total de 3 minutos y 47 segundos.
+
+El despliegue del mismo commit fue registrado en Render con el estado `Live`, mediante una solicitud iniciada desde GitHub Actions a través de la API de Render.
+
+![Comprobación del estado del Backend de AutoService](../assets/images/chapter-7/chapter-7-backend-health-check.png)
+
+*Figura 7.10. Verificación del endpoint /health del Backend desplegado en Render, con respuesta Healthy.*
+
+La respuesta `Healthy` permite comprobar la disponibilidad del proceso web durante la consulta realizada. Sin embargo, esta verificación no sustituye las pruebas funcionales ni garantiza por sí sola la disponibilidad de todas las dependencias externas.
 
 ### 7.4.2. Monitoring Pipeline Components
 
-El proceso de monitoreo utiliza la información generada por GitHub Actions, Render y los endpoints disponibles en la aplicación.
+La supervisión del Backend comprende el seguimiento de la integración continua, la evaluación de calidad, la generación de artefactos y la ejecución del despliegue en producción.
 
-Los principales componentes se describen a continuación:
+El pipeline utiliza los estados reportados por GitHub Actions para verificar el resultado de cada job. Por su parte, Render proporciona información sobre la construcción y ejecución del contenedor, mientras que los endpoints de salud y los registros de aplicación permiten comprobar la disponibilidad del servicio.
 
-| Componente | Fuente de información | Función |
-|---|---|---|
-| Verificación del código | GitHub Actions | Consultar el resultado de la compilación y las pruebas automatizadas |
-| Análisis de calidad | SonarQube Cloud | Revisar el Quality Gate y los indicadores de calidad del código |
-| Estado del deployment | Render | Identificar el resultado del despliegue y la versión activa |
-| Registros de ejecución | Render Logs | Consultar mensajes y errores registrados durante el funcionamiento del servicio |
-| Disponibilidad de la API | Endpoint `/health` | Comprobar la respuesta del Backend desplegado |
-| Uso de recursos | Render Dashboard | Revisar los indicadores de consumo disponibles para el servicio |
-
-#### Flujo de supervisión
-
-El monitoreo del Backend se organiza mediante las siguientes fuentes de información:
+**Flujo de integración, despliegue y monitoreo:**
 
 ```text
-Cambios en el repositorio
+Repositorio GitHub (main)
           |
           v
-GitHub Actions
+    GitHub Actions
           |
           v
-Resultado de CI
+        Build
           |
           v
-SonarQube Cloud
+   Automated Tests
           |
           v
-Indicadores de calidad
+ SonarQube Quality Gate
           |
           v
-Render Auto-Deploy
+        Publish
           |
           v
-Estado del deployment
+    Deploy to Render
           |
           v
-Backend en producción
+       Render API
           |
-          +----------------------+
-          |                      |
-          v                      v
-     Render Logs           Endpoint /health
-          |                      |
-          v                      v
- Registros de ejecución    Estado de la API
-          |                      |
-          +-----------+----------+
-                      |
-                      v
-          Revisión de resultados
+          v
+   Docker Build & Deploy
+          |
+          v
+      Backend Live
+          |
+          +-----------------------+
+          |                       |
+          v                       v
+      Render Logs           Endpoint /health
+          |                       |
+          v                       v
+   Registros y errores      Disponibilidad HTTP
 ```
 
-Este esquema representa las fuentes utilizadas para comprobar el estado del Backend. La consulta del endpoint `/health` y la revisión de los registros se realizaron como verificaciones puntuales; no se ha documentado la implementación de un sistema externo de monitoreo periódico.
+El pipeline ejecuta controles de compilación, pruebas y calidad antes de permitir el despliegue. El job `Deploy to Render` solicita la publicación del commit aprobado, consulta el estado del despliegue y realiza una comprobación HTTP del Backend.
 
-#### Comprobación del entorno de producción
+**Verificación del entorno de producción:**
 
-La verificación del entorno de producción comprendió los siguientes elementos:
+| Componente | Evidencia registrada | Resultado |
+|---|---|---|
+| GitHub Actions | Ejecución #124 del workflow Backend Continuous Integration | `Success` |
+| Build | Compilación de la solución .NET 10 | Aprobado |
+| Automated Tests | Ejecución automatizada de la suite de pruebas | Aprobado |
+| SonarQube Quality Gate | Análisis estático y control de calidad | Aprobado |
+| Publish | Generación de un artefacto distribuible | 1 artefacto |
+| Deploy to Render | Despliegue solicitado mediante Render API | Aprobado |
+| Render | Commit `8967ba4`, rama `main` | `Live` |
+| RESTful API | Comprobación HTTP del servicio desplegado mediante el pipeline | Satisfactoria |
 
-1. Revisión del estado satisfactorio del workflow de Continuous Integration en GitHub Actions.
-2. Comprobación del deployment activo en Render.
-3. Consulta del endpoint `/health` y verificación de la respuesta `Healthy`.
-4. Revisión de los registros y eventos disponibles en Render.
-5. Comprobación de las solicitudes HTTP realizadas por el Frontend hacia el Backend.
+La coincidencia del commit `8967ba4` entre GitHub Actions y Render permite identificar la correspondencia entre la versión validada por el pipeline y la versión puesta en producción.
 
-Durante la validación de la integración entre Frontend y Backend se observaron respuestas HTTP `200 OK` en solicitudes correspondientes a operaciones de autenticación y consulta de recursos, incluyendo vehículos, clientes, tareas y órdenes de trabajo.
+El monitoreo también contempla la revisión de registros de Render para identificar problemas de arranque, errores HTTP y comportamientos inesperados de la aplicación.
 
-Estas comprobaciones permitieron verificar el funcionamiento de los servicios durante las pruebas realizadas en el entorno desplegado.
+Estas verificaciones se apoyan en las herramientas nativas de las plataformas utilizadas y en las comprobaciones automatizadas del pipeline.
 
 ### 7.4.3. Alerting Pipeline Components
 
-La identificación de fallos se realiza principalmente mediante los estados y resultados proporcionados por GitHub Actions, SonarQube Cloud y Render.
+La detección de fallos se realiza mediante los estados de ejecución de GitHub Actions, los resultados de SonarQube Cloud y los eventos registrados por Render.
 
-Estas herramientas permiten reconocer problemas durante la integración del código, la evaluación de calidad y el despliegue de la aplicación.
-
-Los principales eventos que requieren revisión son los siguientes:
-
-| Evento | Herramienta | Indicador de fallo |
+| Evento observado | Plataforma | Indicador de fallo |
 |---|---|---|
-| Error de compilación | GitHub Actions | Workflow con estado `Failure` |
-| Pruebas automatizadas fallidas | GitHub Actions | Resultado de pruebas distinto al esperado |
-| Incumplimiento del Quality Gate | SonarQube Cloud | Quality Gate con estado `Failed` |
-| Error durante el deployment | Render | Deployment con estado de error |
-| Fallo durante la ejecución | Render Logs | Registros de error de la aplicación |
-| Servicio no disponible | Endpoint `/health` | Error de conexión o respuesta no satisfactoria |
+| Error durante la compilación | GitHub Actions | Estado `Failure` en el job Build. |
+| Pruebas automatizadas fallidas | GitHub Actions | Estado `Failure` en Automated Tests. |
+| Incumplimiento de criterios de calidad | SonarQube Cloud / GitHub Actions | Quality Gate no aprobado o fallo del job correspondiente. |
+| Error en la generación del artefacto | GitHub Actions | Estado `Failure` en Publish. |
+| Fallo en la construcción o publicación del contenedor | Render / GitHub Actions | Estado fallido del despliegue o error en Deploy to Render. |
+| Diferencia entre el commit aprobado y el desplegado | GitHub Actions | Fallo de la validación del identificador del commit. |
+| Indisponibilidad durante la comprobación HTTP posterior al despliegue | GitHub Actions | Fallo en la verificación HTTP del Backend. |
+| Problemas en tiempo de ejecución | Render Logs | Registros de errores o excepciones de la aplicación. |
 
-#### Identificación de fallos en Continuous Integration
+Las dependencias entre jobs impiden que se continúe con las etapas posteriores cuando alguna de las verificaciones previas falla.
 
-Cuando un workflow de GitHub Actions presenta errores, la plataforma registra el estado de la ejecución y permite revisar los logs correspondientes.
+Asimismo, el job `Deploy to Render` comprueba el estado del proceso de despliegue y el identificador del commit, lo que permite detectar problemas de publicación antes de considerar satisfactoria la ejecución.
 
-Los fallos pueden estar relacionados con dependencias, errores de compilación o pruebas que no cumplen los resultados esperados.
-
-El estado de los checks también puede consultarse desde el commit o Pull Request relacionado con la ejecución.
-
-#### Identificación de problemas de calidad
-
-SonarQube Cloud permite identificar incumplimientos de los criterios configurados en el Quality Gate.
-
-En la evaluación documentada del Backend, el Quality Gate obtuvo el estado `Passed`, con una cobertura del código nuevo de 91.07 %.
-
-Un resultado `Failed` constituye un indicador de incumplimiento de los criterios de calidad establecidos y requiere revisar los hallazgos correspondientes.
-
-#### Identificación de fallos en producción
-
-Render permite consultar los eventos relacionados con la construcción y puesta en funcionamiento de una nueva versión.
-
-Cuando ocurre un error durante el deployment, los registros de la plataforma permiten identificar la etapa afectada.
-
-La comprobación del endpoint `/health` también permite detectar si el servicio deja de responder satisfactoriamente durante una consulta.
-
-Los mecanismos documentados corresponden a indicadores de fallo disponibles en las herramientas utilizadas. No se ha registrado la configuración de un sistema independiente de alertas automáticas basado en umbrales, comprobaciones programadas o escalamiento de incidentes.
+La supervisión operativa se complementa con los registros y las métricas disponibles en Render. No se dispone de un sistema independiente de alertas por umbrales ni de escalamiento automático de incidentes.
 
 ### 7.4.4. Notification Pipeline Components
 
-La comunicación del estado de los procesos de integración y despliegue se realiza mediante la información disponible en GitHub y Render.
+Los resultados de integración, calidad y despliegue se encuentran disponibles mediante los mecanismos de notificación y consulta proporcionados por las plataformas utilizadas.
 
-Estas plataformas presentan los resultados de las ejecuciones, los estados de los checks y los eventos relacionados con el servicio desplegado.
-
-| Componente | Información disponible | Medio de consulta |
+| Plataforma | Información disponible | Canal de acceso |
 |---|---|---|
-| GitHub Actions | Resultado de los workflows y detalle de las etapas ejecutadas | Sección Actions del repositorio |
-| GitHub Checks | Estado de las verificaciones asociadas a commits y Pull Requests | Interfaz de GitHub |
-| SonarQube Cloud | Estado del Quality Gate e indicadores del análisis | Dashboard del proyecto |
-| Render | Estado de deployments y eventos del servicio | Dashboard de Render |
-| Render Logs | Mensajes de ejecución y errores de la aplicación | Sección Logs del servicio |
+| **GitHub Actions** | Resultado de los jobs, duración, advertencias y registros de ejecución. | Pestaña Actions del repositorio. |
+| **GitHub Pull Requests** | Estado de las verificaciones obligatorias y aprobación de la integración. | Sección Checks del Pull Request. |
+| **SonarQube Cloud** | Estado del Quality Gate e indicadores de calidad, seguridad y cobertura. | Dashboard del proyecto. |
+| **Render** | Estado de despliegues, historial de ejecución y eventos del servicio. | Render Dashboard, Deploys y Logs. |
+| **GitHub Actions Artifacts** | Artefactos generados por el job Publish. | Sección Artifacts de cada ejecución. |
 
-#### Notificación del resultado de integración
+GitHub Actions proporciona trazabilidad entre los commits y las verificaciones ejecutadas. La utilización de estados de los jobs permite identificar en qué etapa se produjo un fallo.
 
-GitHub permite visualizar los resultados de los workflows vinculados a un commit o Pull Request.
+Render complementa esta información mediante el historial de despliegues y los registros del contenedor, mientras que SonarQube Cloud centraliza los resultados de calidad del código.
 
-Los estados `Success` y `Failure` identifican si las verificaciones finalizaron correctamente o presentaron algún problema durante su ejecución.
+La combinación de estas herramientas permite consultar el estado del proceso completo, desde la integración de código hasta la ejecución del servicio en producción.
 
-En caso de error, los registros del job permiten consultar los pasos ejecutados y los mensajes asociados al fallo.
-
-#### Comunicación del estado del deployment
-
-Render registra los eventos generados durante la construcción y el despliegue del Backend.
-
-La interfaz de la plataforma permite consultar el resultado de cada deployment y revisar los logs correspondientes.
-
-El estado `Live` identifica la versión activa del servicio después de completar satisfactoriamente el proceso de despliegue.
-
-#### Canales de notificación
-
-La documentación del entorno utilizado permite confirmar la disponibilidad de los estados y registros en los paneles de GitHub Actions, SonarQube Cloud y Render.
-
-No se dispone de evidencia de una configuración adicional de notificaciones automáticas mediante correo electrónico, Slack, webhooks personalizados u otros servicios externos.
-
-Por tanto, el mecanismo documentado para consultar incidentes y resultados de ejecución se basa en los estados, eventos y registros proporcionados por las plataformas utilizadas.
-
-La supervisión realizada permitió comprobar una ejecución satisfactoria de Continuous Integration, un deployment activo en Render y una respuesta `Healthy` del Backend durante las verificaciones del entorno de producción.
+Los canales documentados corresponden a los mecanismos nativos de las plataformas. No se incluye una integración adicional con servicios externos de mensajería o notificaciones personalizadas.
