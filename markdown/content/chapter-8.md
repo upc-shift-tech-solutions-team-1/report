@@ -875,7 +875,7 @@ Link
 
 **Resumen**
 
-El entrevistado admite que gracias a nuestro producto se le facilita de extrema manera la organización de órdenes y actividades a realizar. Le parece útil la interfaz y lo facil de entender la web, con las que realiza de manera rápida su urganización de órdenes. Además, señala que el apartado móvil esta muy bien integrado y es versatil para su uso diario, en espcial con las tareas a realizar y el inventario de repuestos. Realizaría cambios a los apartados de  
+El entrevistado admite que gracias a nuestro producto se le facilita de extrema manera la organización de órdenes y actividades a realizar. Le parece útil la interfaz y lo facil de entender la web, con las que realiza de manera rápida su urganización de órdenes. Además, señala que el apartado móvil esta muy bien integrado y es versatil para su uso diario, en espcial con las tareas a realizar y el inventario de repuestos. Realizaría cambios a los apartados de visualización de los clientes, cambios esteticos para ser más visiblemente cómodos.
 
 **Evidencia:**
 
@@ -1420,6 +1420,17 @@ EC-08 alcanzó resultados consistentes con la hipótesis en el piloto (`M-10` ll
 El pre-lanzamiento de AutoService articula la presentación del producto, sus principales flujos operativos y la evaluación de los impactos potenciales asociados a la plataforma Web y Android.
 
 ### 8.6.1. About-the-Product Intro Video
+
+El video **About the Product** de **AutoService** presenta de forma clara y dinámica la problemática actual en la gestión de talleres automotrices pequeños y la desconfianza generada por la falta de visibilidad hacia los propietarios de vehículos. A lo largo de la presentación se muestra cómo nuestra propuesta de valor se materializa desde la captación en la **Landing Page** hasta la operación diaria en la **Aplicación Web** (registro guiado de órdenes, priorización inteligente y seguimiento público transparente con motivos de retraso), complementada por la aplicación móvil y respaldada por un testimonio real de validación.
+
+| Atributo | Detalle |
+| :--- | :--- |
+| **Título del video** | AutoService — About the Product (ShiftTech Solutions) |
+| **Duración** | 4:33 |
+| **Enlace del video** | [Ver video About the Product](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202315640_upc_edu_pe/IQD_CcIwzTFjQaG5u6hR6wBBAcqrIZPdnHT8uOIlVncGcxM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=eHKZL5) |
+
+**Captura**
+![Captura About The Product](../assets/images/chapter-8/About-The-Product-Video.png)
 
 ### 8.6.2. Resumen usando GEES Framework
 

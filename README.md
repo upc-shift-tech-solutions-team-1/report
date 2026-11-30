@@ -522,8 +522,13 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <i>AV1</i>
             <p>En este primer avance del proyecto AutoService, contribuí en las bases principales del proyecto, además a travez de valores como respeto, integridad, seguridad y empatía realicé las entrevistas del segmento numero uno, de los mecánicos independientes. Posteriormente elaboré las correctar descripciones acorde al formato establecido, y sus adecuados análisis que recopilan información importante para el proyecto. Asimismo contribuí con la realización de módulos de customer management y customer trust del apartado de aplicación móvil, tod con los lineamientos establecidos por el equipo y el curso presente.</p>
             <br/>
+            <i>TP</i>
+            <p>Durante el Trabajo Parcial asumí la responsabilidad profesional de revisar y refinar los flujos de Customer Management y Customer Trust iniciados en el AV1, contrastando los requerimientos documentados con el comportamiento esperado de la aplicación. Apoyé en la validación funcional de escenarios orientados al usuario final y en la revisión de la documentación de pruebas de aceptación, velando por la protección de los datos de clientes y mecánicos y comunicando con transparencia qué flujos se encontraban verificados y cuáles quedaban pendientes de automatización.</p>
+            <br/>
             <i>AV2</i>
             <p>En el AV2 participé en la revisión de información relacionada con la validación del producto y las necesidades de los usuarios. Las entrevistas y evaluaciones de experiencia de usuario permitieron considerar aspectos de privacidad, claridad de las preguntas y tratamiento adecuado de las observaciones. También se revisó la relación entre los hallazgos y las necesidades de los segmentos definidos para AutoService.</p>
+            <i>TB2</i>
+            <p>Durante el TB2 asumí la responsabilidad profesional de implementar las mejoras experimentales EC-01 y EC-05 en la vista de seguimiento público, asegurando que la información sobre fechas vigentes, motivos de retraso y detalle del servicio se muestre con claridad y sin exponer datos sensibles del taller o del cliente. Además, revisé las secciones 6.3 y 6.4, documenté las entrevistas de validación To-Be (8.3.4) respetando el consentimiento y las respuestas reales de los entrevistados, actualicé el video introductorio del producto (8.6.1) reflejando únicamente funcionalidades existentes y elaboré la Matriz de Evaluación Ética y de Impacto para identificar de forma transparente riesgos y medidas de mitigación del sistema.</p>
         </td>
     </tr>
     <tr>
@@ -600,8 +605,13 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <i>AV1</i>
             <p>Para esta primera entrega del desarrollo de AutoService, se respeto el trabajo con lineamientos adecuados, esto incluye la realización y comunicación asertiva con el equipo de trabajo, con lo que conllevo la realización de los capítulos uno y dos del avance del reporte oficial. Además con las consignas claras se llevó a desarrollar las versiones preliminares de landing page, backend y frontend, posteriormente el desarrollo de la aplicación móvil inspirada en los trabajos previos y los objetivos establecidos. Conluyo este primer avance con satisfactoria realización y adecuada ejecución de labores.</p>
             <br/>
+            <i>TP</i>
+            <p>En el Trabajo Parcial evalué cómo la verificación temprana de los flujos de atención y confianza del cliente influye en la calidad percibida de AutoService. Validar la coherencia entre los requerimientos y las pruebas funcionales contribuye a prevenir errores de comunicación con el propietario del vehículo (impacto social) y a reducir retrabajos o pérdidas de tiempo operativo en el taller (impacto económico). Asimismo, detectar inconsistencias antes de las fases de despliegue ayuda a evitar reprocesos técnicos innecesarios, considerando estos efectos como mejoras potenciales sujetas a validación con usuarios reales.</p>
+            <br/>
             <i>AV2</i>
             <p>En el AV2 consideré que las entrevistas y las evaluaciones de usabilidad permiten reconocer necesidades de los mecánicos y talleres que pueden influir en la utilidad de AutoService. La claridad de los procesos y la facilidad de uso pueden contribuir a disminuir errores y mejorar la organización del trabajo. Estos beneficios se consideran posibilidades de mejora y no resultados económicos o sociales ya medidos.</p>
+            <i>TB2</i>
+            <p>En el TB2 evalué el impacto integral de las mejoras implementadas y del producto en su conjunto. Con EC-01 y EC-05 en el seguimiento público, analicé cómo informar de manera proactiva los retrasos y el detalle del servicio puede fortalecer la confianza del propietario del vehículo (impacto social), reducir llamadas repetitivas e interrupciones operativas en el taller (impacto económico) y evitar desplazamientos innecesarios para consultar el estado del auto (impacto ambiental). Asimismo, mediante la elaboración de la Matriz de Evaluación Ética y de Impacto y el contraste con las entrevistas de validación To-Be (8.3.4), emití juicios informados sobre la accesibilidad digital, la privacidad de datos y las limitaciones actuales del sistema, diferenciando los efectos observados en validación cualitativa de los impactos que aún requieren medición a mayor escala.</p>
         </td>
     </tr>
     <tr>
