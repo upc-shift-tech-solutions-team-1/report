@@ -232,6 +232,73 @@ El historial permite identificar los autores, las fechas, los mensajes de commit
 El uso de GitHub permitió mantener la trazabilidad de los cambios y consultar las versiones anteriores de la documentación. Asimismo, los Pull Requests proporcionan un registro de la integración de las modificaciones en la rama `develop`, complementando la información presentada en los analíticos de contribución.
 
 
+
+## TB2
+
+Para el desarrollo del TB2, el equipo se centró en las correcciones dadas en la anterior entrega como la correción de los Experiment Cards. Por otro lado, se implementó el nuevo contenido del capítulo 8 con respecto al análisis y resultados del experimento. 
+
+Los nuevos y mejorados Experiment Cards fueron implementados en los repositorios de software del equipo con el objetivo de demostrar que estas mejoras al producto de software pueden marcar un punto significativo de mejora para el negocio.
+
+De la misma forma que en anteriores entregas, la ejecucion colaborativa de todos los artefactos de este proyecto fueron realizados usando Gitflow y Github de forma clara y organizada, usando los estándares de nombres para ramas y commits.
+
+### Contributors
+
+Se presenta a continuación los analíticos de contribución de GitHub para los repositorios utilizados durante el desarrollo del TB2.
+
+#### Project Report Contributors
+
+La siguiente captura presenta los registros de contribución del repositorio del informe, utilizado para documentar las actividades de correcciones pasadas e implentación del análisis de experimentos realizados.
+
+![TB2 Project Report Contributors](./markdown/assets/report-collaboration/tb2/tb2-report-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio Project Report durante el TB2.*
+
+#### Backend Contributors
+
+La siguiente evidencia corresponde al repositorio del Backend de AutoService, desarrollado con ASP.NET Core. En esta última entrega se realizaron las mejoras de los pipelines y demás componentes de integraciónn continua.
+
+![TB2 Backend Contributors](./markdown/assets/report-collaboration/tb2/tb2-backend-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio Backend de AutoService.*
+
+#### Mobile Contributors
+
+La siguiente captura muestra los registros de contribución del repositorio de la aplicación móvil de AutoService.
+
+En esa entrega se realizó lo correspondiente a la implementación de las experiment cards asociadas a la aplicación android de AutoService.
+
+![TB2 Mobile Contributors](./markdown/assets/report-collaboration/tb2/tb2-mobile-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio de la aplicación móvil de AutoService.*
+
+#### Web Contributors
+
+La siguiente evidencia presenta las contribuciones registradas en el repositorio de la aplicación web de AutoService, desarrollado con Vue.
+
+El historial de este repositorio permite consultar los cambios relacionados con la implementación de los experiment card y las mejoras de los pipelines de integración continua.
+
+![TB2 Web Contributors](./markdown/assets/report-collaboration/tb2/tb2-web-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio de la aplicación web de AutoService.*
+
+
+### Commit History
+
+La siguiente evidencia muestra parte del historial de commits correspondiente al repositorio del Project Report durante el TB2.
+
+![AV2 Report Commits](./markdown/assets/report-collaboration/tb2/tb2-report-commits-1.png)
+
+*Figura. Historial de commits del Project Report durante el TB2.*
+
+
+![AV2 Report Commit History](./markdown/assets/report-collaboration/tb2/tb2-report-commits-2.png)
+
+*Figura. Registro adicional de commits realizados en el repositorio Project Report.*
+
+Durante esta etapa se incorporaron modificaciones relacionadas con la reestructuración del capítulo 8.1 y 8.2. Además de la implementación de los nuevos puntos de este capítulo donde se realizó el análisis y reporte de los experimentos realizados en cada producto de software.
+
+
+
 # Contenido
 
 - [Registro de Versiones del informe](#registro-de-versiones-del-informe)
@@ -422,6 +489,8 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <p>Durante el desarrollo del proyecto, demostré responsabilidad ética y profesional al priorizar la entrega de software robusto, confiable y seguro mediante la adopción de rigurosas prácticas de aseguramiento de calidad (QA). Diseñé e implementé pruebas unitarias, de servicio y de integración para el módulo de Workshop Operations, asegurando la consistencia lógica de las operaciones críticas y la integridad de los datos procesados. Asimismo, integré pruebas de sistema automatizadas en el frontend con Selenium para los módulos de Workshop y Mechanic, y formulé pruebas Behavior-Driven Development (BDD) en el backend, lo que garantizó que el sistema cumpla fielmente con los requerimientos y expectativas de negocio pactadas. Complementariamente, configuré un flujo de integración continua (CI) en GitHub Actions para la aplicación web, asumiendo el compromiso ético de prevenir despliegues defectuosos y mitigar riesgos técnicos de forma transparente antes de su puesta en producción.</p>
             <i>AV2</i>
             <p>En el AV2 participé en la verificación y validación del producto, principalmente en la revisión de pruebas unitarias, de integración, BDD y de sistema correspondientes al capítulo VI. La revisión de estos escenarios permitió contrastar las funcionalidades desarrolladas con las reglas de negocio y los resultados esperados, prestando especial atención a la consistencia de los datos y al comportamiento de los módulos operativos. También colaboré en la organización de la información obtenida mediante entrevistas de validación y evaluaciones heurísticas, considerando la privacidad de los participantes y la necesidad de distinguir las observaciones registradas de las interpretaciones del equipo. En el capítulo VIII contribuí a la estructuración de preguntas, hipótesis y criterios de evaluación para futuros experimentos, evitando presentar supuestos como resultados comprobados.</p>
+            <i>TB2</i>
+            <p>En el TB2 me encargué de la corrección de las experiment cards asi como de la implementación de la nueva experiment card diseñada. Además corregí el contenido del Question Backlog inicial y también realicé la formulación del nuevo y repriorizado Question Backlog. Por otro lado, me encargue de hacer el análisis de la experimentación hecha, documentandola en el report y definiendo en flujo de pasos realizados en el contenido de Coninous Learning.</p>
         </td>
         <td rowspan="5">
             <i>AV1</i>
@@ -498,6 +567,8 @@ El presente apartado evidencia el cumplimiento del **ABET – EAC – Student Ou
             <p>Al tomar decisiones técnicas sobre la arquitectura de pruebas y despliegue, evalué el impacto integral de la solución en múltiples contextos. En el ámbito económico y operativo, la automatización de pruebas con Selenium, el enfoque BDD y el pipeline de CI en GitHub Actions reducen significativamente los costos asociados a fallas imprevistas, mantenimiento correctivo y tiempos de inactividad comercial, optimizando la productividad de los talleres y mecánicos. Desde una perspectiva social y global, contar con un software validado exhaustivamente previene errores en la gestión de servicios mecánicos, lo cual contribuye a la seguridad física de los usuarios finales y conductores. Finalmente, en el contexto ambiental y de sostenibilidad, la detección temprana de defectos y la optimización en los ciclos de compilación y ejecución evitan el consumo redundante de recursos de computación e infraestructura en la nube, promoviendo un ciclo de vida de desarrollo eficiente y responsable.</p>
             <i>AV2</i>
             <p>Durante el AV2 evalué cómo las pruebas automatizadas y las actividades de validación influyen en la confiabilidad de AutoService. En el aspecto económico, detectar errores antes de integrar cambios puede reducir el tiempo dedicado a correcciones y disminuir el riesgo de interrupciones en las operaciones de los talleres. Desde la perspectiva social, la revisión de flujos, entrevistas y heurísticas permite identificar dificultades de uso y necesidades que no siempre se observan mediante pruebas técnicas. Asimismo, la planificación de experimentos del capítulo VIII permitió relacionar preguntas e hipótesis con medidas verificables, sin asumir que los beneficios esperados ya se encuentran demostrados. Esta distinción es importante para evaluar posteriormente el impacto de las decisiones de diseño con información obtenida de usuarios y resultados medibles.</p>
+            <i>TB2</i>
+            <p>Duante el TB2 evalué como la reformulación de las experiment card tenían relavancia al momento de poder definirlas. De esa forma se podía tener más clato los datos estádisticos objetivos y métricas de negocio que debían entrar en juego en cada una de las Experiment Cards. Por otro lado, la planificación del análisis de resultados de la experimentación y la elaboración del contenido de Continous Learming me ayudpo a determinar cuales serian las conclusiones que se podían rescatar de la implementación de cada Experiment Card.</p>
         </td>
         <td rowspan="5">
             <i>AV1</i>
