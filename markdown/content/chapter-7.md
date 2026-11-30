@@ -5,13 +5,13 @@ Las prácticas DevOps de AutoService automatizan la verificación, empaquetado, 
 | Producto | Continuous Integration (`7.1`) | Continuous Delivery (`7.2`) | Continuous Deployment (`7.3`) | Monitoring (`7.4`) |
 |---|---|---|---|---|
 | **Backend RESTful API** (`.NET 10`) | `.github/workflows/ci.yml` (**98 pruebas** aprobadas) | `.github/workflows/release.yml` (tags `v*.*.*`, `AutoServiceAW.zip` en `v1.0.0` y `v1.0.1`) | GitHub Actions → Render API → Docker (main) + Railway MySQL | Render Dashboard/Logs, `/health` (`Healthy`), GitHub Actions y SonarQube Cloud |
-| **Frontend Web** (`Vue / Vite`) | `.github/workflows/vue-ci.yml` (dependencias, E2E y `vite build`) | N/A (despliegue directo por rama) | Integrado en plataforma web | GitHub Actions y checks de Pull Request |
+| **Frontend Web** (`Vue / Vite`) | `.github/workflows/vue-ci.yml` (compilación, pruebas y SonarQube Cloud) | Job `Publish`: compilación y artefacto de la ejecución | Job `Deploy to Vercel`: producción tras un `push` a `main` | Registros de GitHub Actions y resultados de SonarQube Cloud |
 | **Native Mobile Android** (`Kotlin / Jetpack Compose`) | `.github/workflows/android-ci.yml` (Build, Automated Tests, SonarQube Quality Gate y Publish APK) | `.github/workflows/android-cd.yml` (generación y publicación de APK Release firmado) | Distribución manual del APK firmado; sin despliegue automático en Google Play | GitHub Actions, SonarQube Cloud, Android Lint y JaCoCo |
 ---
 
 ## 7.1. Continuous Integration
 
-La integración continua de AutoService se implementó mediante **GitHub Actions** con workflows independientes para el Backend (`Backend Continuous Integration` en `.github/workflows/ci.yml`) y el Frontend (`Vue Continuous Integration` en `.github/workflows/vue-ci.yml`). Su finalidad es restaurar dependencias, compilar y ejecutar las pruebas automatizadas ante eventos `push` y `pull_request` sobre `main`, `develop` y ramas `feature/**`.
+La integración continua de AutoService se implementó mediante **GitHub Actions** con workflows independientes para el Backend (`Backend Continuous Integration` en `.github/workflows/ci.yml`) y el Frontend (`AutoService Web CI/CD` en `.github/workflows/vue-ci.yml`). Cada workflow define sus propios eventos y ramas; la configuración web se detalla en el apartado de Frontend.
 
 ### 7.1.1. Tools and Practices
 
@@ -80,23 +80,25 @@ La evidencia de pruebas unitarias, de integración y de aceptación del Backend 
 
 #### Pipeline del Frontend
 
-El workflow **Vue Continuous Integration** (`.github/workflows/vue-ci.yml`) utiliza Node.js 22, Vue y Vite para validar la interfaz web antes de integrar cambios:
+El workflow **AutoService Web CI/CD** (`.github/workflows/vue-ci.yml`) organiza tres jobs dependientes: `Continuous Integration`, `Publish` y `Deploy to Vercel`. Se activa con `push` a `main`, `master`, `develop`, `feature/**` y `fix/**`; con `pull_request` dirigido a `main`, `master` o `develop`; y mediante ejecución manual con las opciones `preview` y `production-build-only`.
 
-| Orden | Etapa | Comando o acción | Propósito |
-|---:|---|---|---|
-| 1 | Checkout repository | `actions/checkout@v4` | Obtener el código fuente del commit o Pull Request |
-| 2 | Setup Node.js | `actions/setup-node@v4` | Configurar Node.js 22 y caché de dependencias |
-| 3 | Install dependencies | `npm ci` | Instalar versiones exactas definidas en `package-lock.json` |
-| 4 | Run E2E tests | `npm run dev & npx wait-on http://localhost:5173 && npm run test:e2e` | Levantar la app en modo desarrollo y ejecutar pruebas E2E en navegador headless |
-| 5 | Build Vue app | `npx vite build` | Generar los archivos estáticos optimizados en el directorio `dist` |
+| Orden | Actividad de Continuous Integration | Implementación |
+|---:|---|---|
+| 1 | Preparación y seguridad | Checkout con historial, Node.js 22 y comprobación de archivos y scripts de inicio |
+| 2 | Dependencias y pruebas | `npm ci` y `npm test` para las suites unitarias, de integración y BDD |
+| 3 | Compilación | `npm run build` genera la aplicación con Vite |
+| 4 | Pruebas E2E | `npm run test:e2e` ejecuta los recorridos del navegador contra una API simulada local |
+| 5 | Análisis de calidad | SonarQube Cloud analiza los Pull Requests y los `push` a `main`; el scanner espera el Quality Gate |
 
-```text
-Push / Pull Request -> Checkout -> Setup Node.js 22 -> npm ci -> E2E Tests (wait-on + Selenium/Vitest) -> Vite Build (dist)
-```
+Si una actividad de integración falla, los jobs dependientes no continúan. La ejecución del Pull Request #34 aprobó el Quality Gate y la ejecución #250 en `main` completó los tres jobs. En las evidencias se registraron 97 pruebas Vitest y 16 E2E aprobadas. Las pruebas E2E utilizan una API simulada y no verifican por sí solas la persistencia del Backend de producción.
 
-![Ejecución del pipeline de Continuous Integration del Frontend](../assets/images/chapter-7/frontend-continous-integration-success.png)
+![Ejecución de los tres jobs del pipeline web en main](../assets/images/chapter-7/web-ci-cd-main-250.png)
 
-*Figura 7.3. Ejecución satisfactoria del workflow Vue Continuous Integration mediante GitHub Actions.*
+*Figura 7.3. Ejecución #250 del pipeline web en `main`, con integración, publicación y despliegue a Vercel completados.*
+
+![Quality Gate aprobado para el Pull Request web 34](../assets/images/chapter-7/web-ci-cd-sonar-pr34.png)
+
+*Figura 7.3a. Resultado del Quality Gate de SonarQube Cloud y comprobaciones del Pull Request web #34.*
 
 ---
 
@@ -220,6 +222,22 @@ Además de la publicación versionada mediante GitHub Releases, el workflow prin
 
 
 ### 7.2.2. Stages Deployment Pipeline Components
+
+#### Continuous Delivery del Frontend Web
+
+El job `Publish` del workflow web requiere que `Continuous Integration` termine satisfactoriamente. Para ejecuciones de verificación genera la aplicación y conserva `dist` como artefacto. Para un `push` a `main` y las ejecuciones manuales seleccionadas, obtiene la configuración del proyecto, construye el artefacto de Vercel y verifica que incluya la URL de la API. El artefacto de la ejecución se conserva durante un día y se entrega al job de despliegue cuando corresponde.
+
+| Orden | Actividad de Continuous Delivery | Implementación |
+|---:|---|---|
+| 1 | Preparación | Descarga el código, configura Node.js 22 e instala dependencias con `npm ci`. |
+| 2 | Compilación de verificación | En `push` a ramas de trabajo y Pull Requests, ejecuta `npm run build` y guarda `dist` como artefacto. |
+| 3 | Configuración para Vercel | En `push` a `main` o ejecución manual, instala Vercel CLI y obtiene la configuración del entorno correspondiente. |
+| 4 | Construcción y validación | Verifica la URL de la API, ejecuta `vercel build` para el entorno seleccionado y comprueba que la URL esté incluida en el resultado. |
+| 5 | Publicación del artefacto | Conserva el resultado de Vercel como artefacto de GitHub Actions durante un día. |
+
+Las actividades de verificación y de construcción para Vercel se ejecutan según el evento; no todos los pasos de la tabla se ejecutan en una misma ejecución.
+
+#### Continuous Delivery del Backend
 
 El job `release` ejecuta ocho pasos secuenciales para construir el artefacto y adjuntarlo al GitHub Release correspondiente:
 
@@ -365,6 +383,22 @@ Los valores sensibles se administran fuera del código fuente mediante los mecan
 
 ### 7.3.2. Production Deployment Pipeline Components
 
+#### Continuous Deployment del Frontend Web
+
+Tras un `push` a `main`, el job `Deploy to Vercel` descarga el artefacto generado por `Publish` y lo despliega en producción mediante Vercel CLI. Los Pull Requests y los `push` a ramas de trabajo no ejecutan este job de producción. La ejecución manual con destino `preview` permite un despliegue de vista previa; `production-build-only` prepara el artefacto sin desplegarlo. El despliegue de `main` se observó en la ejecución #250 y la aplicación publicada se comprobó mediante el inicio de sesión en el dominio de producción.
+
+| Orden | Actividad de Continuous Deployment | Implementación |
+|---:|---|---|
+| 1 | Comprobación de condiciones | El job requiere que `Publish` finalice correctamente y se ejecuta para `push` a `main` o una ejecución manual `preview`. |
+| 2 | Preparación del entorno | Configura Node.js 22 e instala Vercel CLI. |
+| 3 | Recuperación del artefacto | Descarga el artefacto `web-vercel-deployment` generado en `Publish`. |
+| 4 | Despliegue | Ejecuta `vercel deploy --prebuilt --prod` para producción o `vercel deploy --prebuilt` para la vista previa manual. |
+| 5 | Consulta del resultado | GitHub Actions registra el resultado del job y Vercel permite consultar el despliegue generado. |
+
+Un `push` directo a `main` actualiza la rama antes de que se ejecuten las verificaciones. Si alguna falla, las etapas dependientes se detienen, pero el commit permanece en la rama.
+
+#### Continuous Deployment del Backend
+
 Render construye la imagen de producción utilizando `AutoServiceAW.API/Dockerfile` bajo un enfoque **multi-stage** que separa la compilación (`sdk:10.0`) de la imagen final de ejecución (`aspnet:10.0` con usuario sin privilegios):
 
 ```dockerfile
@@ -434,6 +468,8 @@ A diferencia del Backend, la aplicación Native Mobile no requiere un servicio d
 La distribución e instalación en dispositivos Android se realiza de manera manual. Actualmente no se ha implementado un despliegue automático mediante Google Play, por lo que el alcance implementado corresponde a Continuous Delivery.
 
 ## 7.4. Continuous Monitoring
+
+**Frontend Web.** GitHub Actions permite consultar los estados y registros de integración, publicación y despliegue de cada ejecución. SonarQube Cloud presenta los hallazgos de calidad y el resultado del Quality Gate de los análisis ejecutados en Pull Requests y en `main`. La configuración documentada no incorpora un informe de cobertura de pruebas web en SonarQube; los resultados de las pruebas no deben confundirse con un porcentaje de cobertura. Estas herramientas permiten revisar los resultados, sin afirmar que exista una alerta automática de disponibilidad del frontend.
 
 El monitoreo de AutoService se realiza mediante la integración de GitHub Actions, SonarQube Cloud, Render y los mecanismos de comprobación de disponibilidad de la RESTful API. Estas herramientas permiten supervisar el proceso de integración y despliegue, consultar el estado de los servicios y analizar los registros de ejecución.
 
