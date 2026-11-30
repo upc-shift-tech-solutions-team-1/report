@@ -232,6 +232,73 @@ El historial permite identificar los autores, las fechas, los mensajes de commit
 El uso de GitHub permitió mantener la trazabilidad de los cambios y consultar las versiones anteriores de la documentación. Asimismo, los Pull Requests proporcionan un registro de la integración de las modificaciones en la rama `develop`, complementando la información presentada en los analíticos de contribución.
 
 
+
+## TB2
+
+Para el desarrollo del TB2, el equipo se centró en las correcciones dadas en la anterior entrega como la correción de los Experiment Cards. Por otro lado, se implementó el nuevo contenido del capítulo 8 con respecto al análisis y resultados del experimento. 
+
+Los nuevos y mejorados Experiment Cards fueron implementados en los repositorios de software del equipo con el objetivo de demostrar que estas mejoras al producto de software pueden marcar un punto significativo de mejora para el negocio.
+
+De la misma forma que en anteriores entregas, la ejecucion colaborativa de todos los artefactos de este proyecto fueron realizados usando Gitflow y Github de forma clara y organizada, usando los estándares de nombres para ramas y commits.
+
+### Contributors
+
+Se presenta a continuación los analíticos de contribución de GitHub para los repositorios utilizados durante el desarrollo del TB2.
+
+#### Project Report Contributors
+
+La siguiente captura presenta los registros de contribución del repositorio del informe, utilizado para documentar las actividades de correcciones pasadas e implentación del análisis de experimentos realizados.
+
+![TB2 Project Report Contributors](./markdown/assets/report-collaboration/tb2/tb2-report-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio Project Report durante el TB2.*
+
+#### Backend Contributors
+
+La siguiente evidencia corresponde al repositorio del Backend de AutoService, desarrollado con ASP.NET Core. En esta última entrega se realizaron las mejoras de los pipelines y demás componentes de integraciónn continua.
+
+![TB2 Backend Contributors](./markdown/assets/report-collaboration/tb2/tb2-backend-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio Backend de AutoService.*
+
+#### Mobile Contributors
+
+La siguiente captura muestra los registros de contribución del repositorio de la aplicación móvil de AutoService.
+
+En esa entrega se realizó lo correspondiente a la implementación de las experiment cards asociadas a la aplicación android de AutoService.
+
+![TB2 Mobile Contributors](./markdown/assets/report-collaboration/tb2/tb2-mobile-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio de la aplicación móvil de AutoService.*
+
+#### Web Contributors
+
+La siguiente evidencia presenta las contribuciones registradas en el repositorio de la aplicación web de AutoService, desarrollado con Vue.
+
+El historial de este repositorio permite consultar los cambios relacionados con la implementación de los experiment card y las mejoras de los pipelines de integración continua.
+
+![TB2 Web Contributors](./markdown/assets/report-collaboration/tb2/tb2-web-contributors.png)
+
+*Figura. Analíticos de contribución del repositorio de la aplicación web de AutoService.*
+
+
+### Commit History
+
+La siguiente evidencia muestra parte del historial de commits correspondiente al repositorio del Project Report durante el TB2.
+
+![AV2 Report Commits](./markdown/assets/report-collaboration/tb2/tb2-report-commits-1.png)
+
+*Figura. Historial de commits del Project Report durante el TB2.*
+
+
+![AV2 Report Commit History](./markdown/assets/report-collaboration/tb2/tb2-report-commits-2.png)
+
+*Figura. Registro adicional de commits realizados en el repositorio Project Report.*
+
+Durante esta etapa se incorporaron modificaciones relacionadas con la reestructuración del capítulo 8.1 y 8.2. Además de la implementación de los nuevos puntos de este capítulo donde se realizó el análisis y reporte de los experimentos realizados en cada producto de software.
+
+
+
 # Contenido
 
 - [Registro de Versiones del informe](#registro-de-versiones-del-informe)
